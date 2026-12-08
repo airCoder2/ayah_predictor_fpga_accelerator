@@ -1,0 +1,83 @@
+# Vivado project-generated files
+.Xil/
+**/.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+
+# Vivado logs, journals, reports, and temporary files
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.wdf
+*.backup.*
+*.tmp
+*.vds
+
+# Generated FPGA programming and implementation outputs
+*.bit
+*.bin
+*.mcs
+*.ltx
+*.dcp
+*.rpt
+*.mmi
+*.elf
+
+# Simulation and waveform outputs
+*.wcfg
+*.vcd
+*.vpd
+*.fsdb
+xsim.dir/
+questa_work/
+modelsim_work/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*~
+.DS_Store
+Thumbs.db
+
+# C++ build outputs
+build/
+*.o
+
+# Vitis / Vivado SDK workspaces (generated)
+software_integration/vitis_ws/
+software_integration/workspace/
+.metadata/
+.analytics/
+RemoteSystemsTempFiles/
+.sdk/
+IDE.log
+
+# Exported hardware platforms (generated, large binaries)
+*.xsa
+software_integration/xsas/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Vivado crash dumps
+hs_err_pid*.log
+hs_err_pid*.jou
+
+# Accuracy-test copy of cpp_stuff: Vitis workspaces are generated and use absolute-path symlinks
+cpp_stuff/workspace/
+cpp_stuff/workspace_file_transfer/
+
