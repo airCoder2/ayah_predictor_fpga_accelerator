@@ -1,84 +1,55 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.430325",
-   "Default View_TopLeft":"-35,-453",
+   "Default View_ScaleFactor":"0.579884",
+   "Default View_TopLeft":"-209,2",
    "ExpandedHierarchyInLayout":"",
-   "comment_0":"This is the collection of all memory modules
-Each BRAM unit contains an AXI interface for 
-debugging and DMA access and a raw BRAM
-interface for hardware access to feed the MAC
-units. Each BRAM unit is double-buffered, one
-buffer is connected to the AXI bus and the other
-is connected to the BRAM interface. Use invert_banks
-to switch buffers.
-
-Filter buffers are sized to 2kB, enough to hold the 800
-bytes required to store a single filter channel. 
-
-Input buffers are sized to 128kB, enough to store the entire
-input for a single convolution. 
-
-Output buffers are sized to 16kB, enough to store 4 channels
-of output data at a time.
-
-If you want to compute more at once, increase the number of
-filter elements and increase the size of the output buffers. But
-beware timing and place and route restrictions.
-
-These are also locked to physical resources in the Implemented
-Design using pblocks, you may have to change that if these are
-modified.",
-   "comment_1":"Enter Comments here",
-   "commentid":"comment_1|comment_0|",
-   "font_comment_0":"14",
-   "font_comment_1":"14",
+   "commentid":"",
    "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 8 -x 2620 -y 380 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 8 -x 2620 -y 400 -defaultsOSRD
-preplace inst axi_cdma_0 -pg 1 -lvl 4 -x 1250 -y 390 -defaultsOSRD
-preplace inst axi_crossbar_0 -pg 1 -lvl 3 -x 850 -y 350 -defaultsOSRD
-preplace inst axi_crossbar_1 -pg 1 -lvl 5 -x 1670 -y 400 -defaultsOSRD
-preplace inst axi_protocol_convert_0 -pg 1 -lvl 2 -x 550 -y 330 -defaultsOSRD
-preplace inst axi_protocol_convert_3 -pg 1 -lvl 6 -x 1990 -y 410 -defaultsOSRD
-preplace inst bram -pg 1 -lvl 6 -x 1990 -y 190 -defaultsOSRD
-preplace inst processing_system7_0 -pg 1 -lvl 7 -x 2360 -y 420 -defaultsOSRD
-preplace inst rst_ps7_0_200M -pg 1 -lvl 1 -x 200 -y 430 -defaultsOSRD
-preplace inst conv_accelerator_wra_0 -pg 1 -lvl 4 -x 1250 -y 140 -defaultsOSRD
-preplace netloc conv_accelerator_0_swap_banks 1 4 2 1490 280 NJ
-preplace netloc conv_accelerator_wra_0_ps_controls_activation_bram 1 4 2 1510 250 1830J
-preplace netloc conv_accelerator_wra_0_swap_activations 1 4 2 1500 260 NJ
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 8 20 330 380 410 700 430 1000 300 1510 300 1820 490 2140 530 2590
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 8 20 540 NJ 540 NJ 540 NJ 540 NJ 540 NJ 540 NJ 540 2580
-preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 5 390 420 710 440 1010 480 1500 480 1840
-preplace netloc axi_crossbar_0_M00_AXI 1 3 1 990 120n
-preplace netloc axi_crossbar_1_M00_AXI 1 5 1 N 390
-preplace netloc processing_system7_0_FIXED_IO 1 7 1 NJ 400
-preplace netloc axi_protocol_convert_3_M_AXI 1 6 1 N 410
-preplace netloc axi_crossbar_1_M01_AXI 1 5 1 1810 200n
-preplace netloc processing_system7_0_M_AXI_GP0 1 1 7 400 520 NJ 520 NJ 520 NJ 520 NJ 520 NJ 520 2600
+preplace port DDR -pg 1 -lvl 8 -x 2650 -y 550 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 8 -x 2650 -y 570 -defaultsOSRD
+preplace inst axi_cdma_0 -pg 1 -lvl 4 -x 1270 -y 410 -defaultsOSRD
+preplace inst axi_crossbar_0 -pg 1 -lvl 3 -x 860 -y 520 -defaultsOSRD
+preplace inst axi_crossbar_1 -pg 1 -lvl 5 -x 1680 -y 420 -defaultsOSRD
+preplace inst axi_protocol_convert_0 -pg 1 -lvl 2 -x 560 -y 500 -defaultsOSRD
+preplace inst axi_protocol_convert_3 -pg 1 -lvl 6 -x 2000 -y 430 -defaultsOSRD
+preplace inst bram -pg 1 -lvl 6 -x 2000 -y 190 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 7 -x 2390 -y 590 -defaultsOSRD
+preplace inst rst_ps7_0_200M -pg 1 -lvl 1 -x 210 -y 410 -defaultsOSRD
+preplace inst conv_accelerator_wra_0 -pg 1 -lvl 4 -x 1270 -y 140 -defaultsOSRD
+preplace inst axi_cdma_1 -pg 1 -lvl 4 -x 1270 -y 570 -defaultsOSRD
+preplace inst axi_crossbar_2 -pg 1 -lvl 5 -x 1680 -y 580 -defaultsOSRD
+preplace inst axi_protocol_convert_4 -pg 1 -lvl 6 -x 2000 -y 590 -defaultsOSRD
+preplace netloc conv_accelerator_0_swap_banks 1 4 2 1510 280 NJ
+preplace netloc conv_accelerator_wra_0_ps_controls_activation_bram 1 4 2 1530 250 1830J
+preplace netloc conv_accelerator_wra_0_swap_activations 1 4 2 1520 260 NJ
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 8 20 510 400 420 710 420 1010 660 1520 660 1840 510 2170 470 2610
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 8 30 680 NJ 680 NJ 680 NJ 680 NJ 680 NJ 680 2150J 460 2630
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 5 390 410 720 410 1020 670 1540 500 1850
+preplace netloc axi_crossbar_0_M00_AXI 1 3 1 1000 120n
+preplace netloc axi_crossbar_1_M00_AXI 1 5 1 N 410
+preplace netloc processing_system7_0_FIXED_IO 1 7 1 NJ 570
+preplace netloc axi_protocol_convert_3_M_AXI 1 6 1 2160 430n
+preplace netloc axi_crossbar_1_M01_AXI 1 5 1 1820 200n
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 7 410 710 NJ 710 NJ 710 NJ 710 NJ 710 NJ 710 2620
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER2 1 4 2 N 120 NJ
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER3 1 4 2 N 140 NJ
-preplace netloc axi_cdma_0_M_AXI 1 4 1 N 380
-preplace netloc processing_system7_0_DDR 1 7 1 NJ 380
-preplace netloc axi_protocol_convert_0_M_AXI 1 2 1 N 330
-preplace netloc BRAM_PORT_OUTPUT_0_1 1 4 2 1520 180 NJ
-preplace netloc conv_accelerator_wra_0_BRAM_INPUT 1 4 2 1520 70 1810J
-preplace netloc axi_crossbar_0_M01_AXI 1 3 1 N 360
+preplace netloc axi_cdma_0_M_AXI 1 4 1 N 400
+preplace netloc processing_system7_0_DDR 1 7 1 NJ 550
+preplace netloc axi_protocol_convert_0_M_AXI 1 2 1 N 500
+preplace netloc BRAM_PORT_OUTPUT_0_1 1 4 2 1540 180 NJ
+preplace netloc conv_accelerator_wra_0_BRAM_INPUT 1 4 2 1540 70 1820J
+preplace netloc axi_crossbar_0_M01_AXI 1 3 1 1030 380n
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER0 1 4 2 N 80 NJ
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER1 1 4 2 N 100 NJ
-preplace cgraphic comment_1 place left 0 0 textcolor 4 linecolor 3
-preplace cgraphic comment_0 place left 0 0 textcolor 4 linecolor 3
-levelinfo -pg 1 0 200 550 850 1250 1670 1990 2360 2620
-pagesize -pg 1 -db -bbox -sgen 0 0 2740 550
-",
-   "linktoobj_comment_0":"",
-   "linktoobj_comment_1":"",
-   "linktotype_comment_0":"bd_design",
-   "linktotype_comment_1":"bd_design"
+preplace netloc axi_crossbar_0_M02_AXI 1 3 1 N 540
+preplace netloc axi_crossbar_2_M00_AXI 1 5 1 NJ 570
+preplace netloc axi_protocol_convert_4_M_AXI 1 6 1 NJ 590
+preplace netloc axi_cdma_1_M_AXI 1 4 1 NJ 560
+levelinfo -pg 1 0 210 560 860 1270 1680 2000 2390 2650
+pagesize -pg 1 -db -bbox -sgen 0 0 2770 720
+"
 }
-0
 {
-   "/comment_2":"comment_1",
-   "/comment_3":"comment_0"
+   "da_clkrst_cnt":"3"
 }

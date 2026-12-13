@@ -57,7 +57,10 @@
       },
       "processing_system7_0": "",
       "rst_ps7_0_200M": "",
-      "conv_accelerator_wra_0": ""
+      "conv_accelerator_wra_0": "",
+      "axi_cdma_1": "",
+      "axi_crossbar_2": "",
+      "axi_protocol_convert_4": ""
     },
     "interface_ports": {
       "DDR": {
@@ -111,6 +114,9 @@
         "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
         "xci_name": "conv_accelerator_bd_axi_crossbar_0_0",
         "parameters": {
+          "NUM_MI": {
+            "value": "3"
+          },
           "STRATEGY": {
             "value": "1"
           }
@@ -121,7 +127,8 @@
               "mode": "Slave",
               "bridges": [
                 "M00_AXI",
-                "M01_AXI"
+                "M01_AXI",
+                "M02_AXI"
               ]
             }
           }
@@ -563,6 +570,12 @@
               }
             },
             "interface_nets": {
+              "bram_switch_0_BLK_MEM_PORTA0": {
+                "interface_ports": [
+                  "blk_mem_gen_0/BRAM_PORTA",
+                  "bram_switch_1/BLK_MEM_PORT0"
+                ]
+              },
               "BRAM_PORT_1": {
                 "interface_ports": [
                   "BRAM_PORT",
@@ -579,12 +592,6 @@
                 "interface_ports": [
                   "blk_mem_gen_1/BRAM_PORTA",
                   "bram_switch_1/BLK_MEM_PORT1"
-                ]
-              },
-              "bram_switch_0_BLK_MEM_PORTA0": {
-                "interface_ports": [
-                  "blk_mem_gen_0/BRAM_PORTA",
-                  "bram_switch_1/BLK_MEM_PORT0"
                 ]
               }
             },
@@ -3624,6 +3631,24 @@
           }
         },
         "interface_nets": {
+          "bram_connect_0_M_BRAM1": {
+            "interface_ports": [
+              "bram_connect_0/M_BRAM1",
+              "bram_read_delay_1/M_BRAM"
+            ]
+          },
+          "bram_connect_0_M_BRAM0": {
+            "interface_ports": [
+              "bram_connect_0/M_BRAM0",
+              "bram_read_delay_0/M_BRAM"
+            ]
+          },
+          "axi_bram_ctrl_BRAM_PORTA": {
+            "interface_ports": [
+              "axi_bram_ctrl/BRAM_PORTA",
+              "bram_connect_4/S_BRAM"
+            ]
+          },
           "bram_connect_3_M_BRAM1": {
             "interface_ports": [
               "bram_connect_1/S_BRAM",
@@ -3706,24 +3731,6 @@
             "interface_ports": [
               "BRAM_PORT_FILTER_2",
               "bram_filter_2/BRAM_PORT"
-            ]
-          },
-          "bram_connect_0_M_BRAM1": {
-            "interface_ports": [
-              "bram_connect_0/M_BRAM1",
-              "bram_read_delay_1/M_BRAM"
-            ]
-          },
-          "bram_connect_0_M_BRAM0": {
-            "interface_ports": [
-              "bram_connect_0/M_BRAM0",
-              "bram_read_delay_0/M_BRAM"
-            ]
-          },
-          "axi_bram_ctrl_BRAM_PORTA": {
-            "interface_ports": [
-              "axi_bram_ctrl/BRAM_PORTA",
-              "bram_connect_4/S_BRAM"
             ]
           },
           "BRAM_PORT_OUTPUT_0_1": {
@@ -4285,6 +4292,9 @@
           },
           "PCW_INCLUDE_ACP_TRANS_CHECK": {
             "value": "0"
+          },
+          "PCW_IRQ_F2P_MODE": {
+            "value": "DIRECT"
           },
           "PCW_MIO_0_IOTYPE": {
             "value": "LVCMOS 3.3V"
@@ -5048,6 +5058,15 @@
           "PCW_S_AXI_HP0_ID_WIDTH": {
             "value": "6"
           },
+          "PCW_S_AXI_HP2_DATA_WIDTH": {
+            "value": "32"
+          },
+          "PCW_S_AXI_HP2_ID_WIDTH": {
+            "value": "6"
+          },
+          "PCW_S_AXI_HP3_DATA_WIDTH": {
+            "value": "64"
+          },
           "PCW_TPIU_PERIPHERAL_CLKSRC": {
             "value": "External"
           },
@@ -5391,7 +5410,7 @@
             "value": "0"
           },
           "PCW_USE_S_AXI_HP2": {
-            "value": "0"
+            "value": "1"
           },
           "PCW_USE_S_AXI_HP3": {
             "value": "0"
@@ -5434,6 +5453,10 @@
             "S_AXI_HP0": {
               "mode": "Slave",
               "memory_map_ref": "S_AXI_HP0"
+            },
+            "S_AXI_HP2": {
+              "mode": "Slave",
+              "memory_map_ref": "S_AXI_HP2"
             }
           }
         }
@@ -5926,6 +5949,72 @@
             "direction": "O"
           }
         }
+      },
+      "axi_cdma_1": {
+        "vlnv": "xilinx.com:ip:axi_cdma:4.1",
+        "xci_name": "conv_accelerator_bd_axi_cdma_0_3",
+        "parameters": {
+          "C_INCLUDE_DRE": {
+            "value": "1"
+          },
+          "C_INCLUDE_SG": {
+            "value": "0"
+          },
+          "C_M_AXI_MAX_BURST_LEN": {
+            "value": "256"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "Data": {
+              "range": "4G",
+              "width": "32"
+            }
+          },
+          "interface_ports": {
+            "M_AXI": {
+              "mode": "Master",
+              "address_space_ref": "Data",
+              "base_address": {
+                "minimum": "0x00000000",
+                "maximum": "0xFFFFFFFF"
+              }
+            },
+            "S_AXI_LITE": {
+              "mode": "Slave",
+              "memory_map_ref": "S_AXI_LITE"
+            }
+          }
+        }
+      },
+      "axi_crossbar_2": {
+        "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
+        "xci_name": "conv_accelerator_bd_axi_crossbar_1_2",
+        "addressing": {
+          "interface_ports": {
+            "S00_AXI": {
+              "mode": "Slave",
+              "bridges": [
+                "M00_AXI",
+                "M01_AXI"
+              ]
+            }
+          }
+        }
+      },
+      "axi_protocol_convert_4": {
+        "vlnv": "xilinx.com:ip:axi_protocol_converter:2.1",
+        "xci_name": "conv_accelerator_bd_axi_protocol_convert_3_1",
+        "addressing": {
+          "interface_ports": {
+            "S_AXI": {
+              "mode": "Slave",
+              "bridges": [
+                "M_AXI"
+              ]
+            }
+          }
+        }
       }
     },
     "interface_nets": {
@@ -6024,6 +6113,30 @@
           "bram/BRAM_PORT_FILTER_1",
           "conv_accelerator_wra_0/BRAM_FILTER1"
         ]
+      },
+      "axi_protocol_convert_4_M_AXI": {
+        "interface_ports": [
+          "axi_protocol_convert_4/M_AXI",
+          "processing_system7_0/S_AXI_HP2"
+        ]
+      },
+      "axi_cdma_1_M_AXI": {
+        "interface_ports": [
+          "axi_crossbar_2/S00_AXI",
+          "axi_cdma_1/M_AXI"
+        ]
+      },
+      "axi_crossbar_2_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_2/M00_AXI",
+          "axi_protocol_convert_4/S_AXI"
+        ]
+      },
+      "axi_crossbar_0_M02_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M02_AXI",
+          "axi_cdma_1/S_AXI_LITE"
+        ]
       }
     },
     "nets": {
@@ -6058,7 +6171,12 @@
           "processing_system7_0/M_AXI_GP0_ACLK",
           "processing_system7_0/S_AXI_HP0_ACLK",
           "rst_ps7_0_200M/slowest_sync_clk",
-          "conv_accelerator_wra_0/S_AXI_LITE_ACLK"
+          "conv_accelerator_wra_0/S_AXI_LITE_ACLK",
+          "axi_cdma_1/m_axi_aclk",
+          "axi_crossbar_2/aclk",
+          "axi_cdma_1/s_axi_lite_aclk",
+          "axi_protocol_convert_4/aclk",
+          "processing_system7_0/S_AXI_HP2_ACLK"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -6076,17 +6194,15 @@
           "axi_protocol_convert_0/aresetn",
           "axi_protocol_convert_3/aresetn",
           "bram/aresetn_0",
-          "conv_accelerator_wra_0/S_AXI_LITE_ARESETN"
+          "conv_accelerator_wra_0/S_AXI_LITE_ARESETN",
+          "axi_crossbar_2/aresetn",
+          "axi_cdma_1/s_axi_lite_aresetn",
+          "axi_protocol_convert_4/aresetn"
         ]
       }
     },
     "comments": {
       "/": {
-        "comment_1": "This block creates an AXI interface to our BRAM. Read latency = 2 is specified in there.",
-        "comment_0": "This is the collection of all memory modules\nEach BRAM unit contains an AXI interface for \ndebugging and DMA access and a raw BRAM\ninterface for hardware access to feed the MAC\nunits. Each BRAM unit is double-buffered, one\nbuffer is connected to the AXI bus and the other\nis connected to the BRAM interface. Use invert_banks\nto switch buffers.\n\nFilter buffers are sized to 2kB (2048 bytes) , enough to hold the 800\nbytes required to store a single filter channel. \n\nInput/output buffers are sized to 128kB, enough to store the entire\ninput for a single convolution. \n\n\nIf you want to compute more at once, increase the number of\nfilter elements and increase the size of the output buffers. But\nbeware timing and place and route restrictions.\n\nThese are also locked to physical resources in the Implemented\nDesign using pblocks, you may have to change that if these are\nmodified."
-      },
-      "/bram": {
-        "comment_0": "This is the collection of all memory modules\nEach BRAM unit contains an AXI interface for \ndebugging and DMA access and a raw BRAM\ninterface for hardware access to feed the MAC\nunits. Each BRAM unit is double-buffered, one\nbuffer is connected to the AXI bus and the other\nis connected to the BRAM interface. Use invert_banks\nto switch buffers.\n\nFilter buffers are sized to 2kB (2048 bytes) , enough to hold the 800\nbytes required to store a single filter channel. \n\nInput/output buffers are sized to 128kB, enough to store the entire\ninput for a single convolution. \n\n\nIf you want to compute more at once, increase the number of\nfilter elements and increase the size of the output buffers. But\nbeware timing and place and route restrictions.\n\nThese are also locked to physical resources in the Implemented\nDesign using pblocks, you may have to change that if these are\nmodified.",
         "comment_1": "This block creates an AXI interface to our BRAM. Read latency = 2 is specified in there."
       }
     },
@@ -6128,6 +6244,14 @@
                 "range": "64K"
               }
             }
+          }
+        }
+      },
+      "/axi_cdma_1": {
+        "address_spaces": {
+          "Data": {
+            "range": "4G",
+            "width": "32"
           }
         }
       }

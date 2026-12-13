@@ -177,6 +177,7 @@ END COMPONENT;
 -- COMP_TAG_END ------ End COMPONENT Declaration ------------
 
     signal s_bram_en : std_logic;
+    signal s_conv_complete : std_logic;
     
     signal s_index_gen_m_axis_tready : std_logic;
     signal s_index_gen_m_axis_tdata_input_addr : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
@@ -234,6 +235,9 @@ END COMPONENT;
     signal mac0_debug_S_AXIS_TDATA_AB : std_logic_vector(MAC_DATA_WIDTH*2-1 downto 0);
     signal mac0_debug_bias_C          : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal mac0_debug_S_AXIS_TVALID   : std_logic;
+    signal mac0_debug_S_AXIS_TREADY   : std_logic; -- I wanna see if we are ready every cycle.
+    signal mac0_debug_S_AXIS_TLAST    : std_logic; -- I would like to see what happens after TLAST. Do we start a new transaction immediately?
+
     signal mac1_debug_S_AXIS_TDATA_AB : std_logic_vector(MAC_DATA_WIDTH*2-1 downto 0);
     signal mac1_debug_bias_C          : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal mac1_debug_S_AXIS_TVALID   : std_logic;
@@ -244,10 +248,15 @@ END COMPONENT;
     signal mac3_debug_bias_C          : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal mac3_debug_S_AXIS_TVALID   : std_logic;
 
+    signal debug_conv_complete : std_logic;
+
+
     attribute mark_debug : string;
     attribute mark_debug of mac0_debug_S_AXIS_TDATA_AB : signal is "true";
-    attribute mark_debug of mac0_debug_bias_C : signal is "true";
-    attribute mark_debug of mac0_debug_S_AXIS_TVALID : signal is "true";
+    attribute mark_debug of mac0_debug_bias_C          : signal is "true";
+    attribute mark_debug of mac0_debug_S_AXIS_TVALID   : signal is "true";
+    attribute mark_debug of mac0_debug_S_AXIS_TREADY   : signal is "true"; -- I wanna see if we are ready every cycle.
+    attribute mark_debug of mac0_debug_S_AXIS_TLAST    : signal is "true"; -- I would like to see what happens after TLAST. Do we start a new transaction immediately?
 
     attribute mark_debug of mac1_debug_S_AXIS_TDATA_AB : signal is "true";
     attribute mark_debug of mac1_debug_bias_C : signal is "true";
@@ -261,11 +270,20 @@ END COMPONENT;
     attribute mark_debug of mac3_debug_bias_C : signal is "true";
     attribute mark_debug of mac3_debug_S_AXIS_TVALID : signal is "true";
 
+    attribute mark_debug of debug_conv_complete : signal is "true";
+
 begin
 
-    mac0_debug_S_AXIS_TDATA_AB <= s_mac0_s_axis_tdata;
+    conv_complete <= s_conv_complete; -- connect conv_complete of downstream to upstream
+    debug_conv_complete <= s_conv_complete;
+
     mac0_debug_bias_C          <= mac0_bias;
+    mac0_debug_S_AXIS_TDATA_AB <= s_mac0_s_axis_tdata;
     mac0_debug_S_AXIS_TVALID   <= s_mac0_s_axis_tvalid;
+    mac0_debug_S_AXIS_TREADY   <= s_mac0_s_axis_tready;
+    mac0_debug_S_AXIS_TLAST    <= s_mac0_s_axis_tlast;
+
+
     mac1_debug_S_AXIS_TDATA_AB <= s_mac1_s_axis_tdata;
     mac1_debug_bias_C          <= mac1_bias;
     mac1_debug_S_AXIS_TVALID   <= s_mac1_s_axis_tvalid;
@@ -443,93 +461,6 @@ begin
             clk => clk
         );
 
---    my_mac0: entity work.staged_mac
---      generic map(
---          C_DATA_WIDTH => 8
---        )
---        port map(
---            ACLK	=> clk,
---            ARESETN => rst,
---
---            S_AXIS_TREADY	=> s_mac0_s_axis_tready, 
---            S_AXIS_TDATA	=> s_mac0_s_axis_tdata,
---            S_AXIS_TLAST	=> s_mac0_s_axis_tlast,
---            S_AXIS_TVALID	=> s_mac0_s_axis_tvalid,
---
---            bias => mac0_bias,
---
---            M_AXIS_TVALID   =>	s_mac0_m_axis_tvalid,
---            M_AXIS_TDATA    =>  s_mac0_m_axis_tdata, 
---            M_AXIS_TLAST    =>  s_mac0_m_axis_tlast, 
---            M_AXIS_TREADY   =>	s_mac0_m_axis_tready
---        );
---
---    my_mac1: entity work.staged_mac
---      generic map(
---          C_DATA_WIDTH => 8
---        )
---        port map(
---            ACLK	=> clk,
---            ARESETN => rst,
---
---            S_AXIS_TREADY	=> s_mac1_s_axis_tready, 
---            S_AXIS_TDATA	=> s_mac1_s_axis_tdata,
---            S_AXIS_TLAST	=> s_mac1_s_axis_tlast,
---            S_AXIS_TVALID	=> s_mac1_s_axis_tvalid,
---
---            bias => mac1_bias,
---
---            M_AXIS_TVALID   =>	s_mac1_m_axis_tvalid,
---            M_AXIS_TDATA    =>  s_mac1_m_axis_tdata, 
---            M_AXIS_TLAST    =>  s_mac1_m_axis_tlast, 
---            M_AXIS_TREADY   =>	s_mac1_m_axis_tready
---        );
---
---
---    my_mac2: entity work.staged_mac
---      generic map(
---          C_DATA_WIDTH => 8
---        )
---        port map(
---            ACLK	=> clk,
---            ARESETN => rst,
---
---            S_AXIS_TREADY	=> s_mac2_s_axis_tready, 
---            S_AXIS_TDATA	=> s_mac2_s_axis_tdata,
---            S_AXIS_TLAST	=> s_mac2_s_axis_tlast,
---            S_AXIS_TVALID	=> s_mac2_s_axis_tvalid,
---
---            bias => mac2_bias,
---
---            M_AXIS_TVALID   =>	s_mac2_m_axis_tvalid,
---            M_AXIS_TDATA    =>  s_mac2_m_axis_tdata, 
---            M_AXIS_TLAST    =>  s_mac2_m_axis_tlast, 
---            M_AXIS_TREADY   =>	s_mac2_m_axis_tready
---        );
---
---
---
---    my_mac3: entity work.staged_mac
---      generic map(
---          C_DATA_WIDTH => 8
---        )
---        port map(
---            ACLK	=> clk,
---            ARESETN => rst,
---
---            S_AXIS_TREADY	=> s_mac3_s_axis_tready, 
---            S_AXIS_TDATA	=> s_mac3_s_axis_tdata,
---            S_AXIS_TLAST	=> s_mac3_s_axis_tlast,
---            S_AXIS_TVALID	=> s_mac3_s_axis_tvalid,
---
---            bias => mac3_bias,
---
---            M_AXIS_TVALID   =>	s_mac3_m_axis_tvalid,
---            M_AXIS_TDATA    =>  s_mac3_m_axis_tdata, 
---            M_AXIS_TLAST    =>  s_mac3_m_axis_tlast, 
---            M_AXIS_TREADY   =>	s_mac3_m_axis_tready
---        );
-
 
 
     dsp_mac_0 : axis_dsp_mac_0
@@ -703,9 +634,7 @@ begin
             output_h => output_h,
             initial_offset => output_initial_offset,
             
-            -- doing this so index_gen can drive conv_complete for testing
-            -- conv_complete => conv_complete,
-            conv_complete => conv_complete,
+            conv_complete => s_conv_complete,
             conv_idle => conv_idle,
             clk => clk,
             rst => rst

@@ -81,3 +81,5 @@ hs_err_pid*.jou
 cpp_stuff/workspace/
 cpp_stuff/workspace_file_transfer/
 
+# Some file
+model/Interactions.txt

@@ -205,7 +205,7 @@ namespace ML
             // free the unquantized since we don't need it anymore
             unquantized_img.freeData();
 
-            Timer timer("Full Inference Accell");
+            Timer timer("Full ACCELL Inference");
 
             // Run inference on the model
             //-----------------------------------------------------------------------------------------------------
@@ -218,17 +218,32 @@ namespace ML
             printf("The year is: %d\n",2005 + 21);
             timer.start();
 
-            // setting conv_idle = 1
-            Xil_Out32(MLP_CONV_IDLE_REG, MLP_CONV_IDLE_ON_MASK); 
 
-            // putting the inputs into BRAM
-            memcpy_dma(MLP_INPUTS, quantized_reordered_image.raw(), quantized_reordered_image.getParams().byte_size()); // gets the byte size
 
 
             // 0 1 2 3 4 5 6 7
 
+            Timer layer_timer("layer_timer");
+            float layer_timer_counts[layer_count] = {0};
+
             for (size_t layer_num = 0; layer_num < layer_count; layer_num++)
             {
+                layer_timer.start();
+
+                // if it is the first layer, load the inputs into BRAM
+                if (layer_num == 0)
+                {
+                    // setting conv_idle = 1
+                    Xil_Out32(MLP_CONV_IDLE_REG, MLP_CONV_IDLE_ON_MASK);
+
+                    // start the timer and set all the other fields to 0
+                    Xil_Out32(MLP_CTRL, MLP_CTRL_TIMER_START);
+
+
+                    memcpy_dma(MLP_INPUTS, quantized_reordered_image.raw(), quantized_reordered_image.getParams().byte_size()); // gets the byte size
+                }
+                
+
                 bool max_pool = 0;
                 const ConvolutionalLayer &conv = static_cast<const ConvolutionalLayer &>(model[layer_num]);
 
@@ -319,61 +334,82 @@ namespace ML
                 const auto* filters = static_cast<const uint8_t*>(conv.getWeightData().raw());
                 u32 ctrl_reg = 0x0;
 
+                // load the weights of the first layer
+                memcpy_dma(MLP_FILTER0, filters + (0 * single_filter_size), single_filter_size);
+                memcpy_dma(MLP_FILTER1, filters + (1 * single_filter_size), single_filter_size);
+                memcpy_dma(MLP_FILTER2, filters + (2 * single_filter_size), single_filter_size);
+                memcpy_dma(MLP_FILTER3, filters + (3 * single_filter_size), single_filter_size);
+
                 for (size_t b = 0; b < kernel_b; b+=CHANNEL_NUM_TO_COMPUTE_AT_ONCE){  // BEGINNING OF BATCH IF. Doing this so I can compare one channel output
 
-                    memcpy_dma(MLP_FILTER0, filters + ((b+0) * single_filter_size), single_filter_size);
-                    memcpy_dma(MLP_FILTER1, filters + ((b+1) * single_filter_size), single_filter_size);
-                    memcpy_dma(MLP_FILTER2, filters + ((b+2) * single_filter_size), single_filter_size);
-                    memcpy_dma(MLP_FILTER3, filters + ((b+3) * single_filter_size), single_filter_size);
-
-
-//                    printf("First four channel Dma copy is done!!!\n");
-
-                    // HERE
-                    //Xil_Out32(MLP_CTRL, 0x0000000); // so basically everyhing is off. not swaaping filters/inputs, maxpooling/relu are both off
+                    // ALL the conv layrs have RELU on. SO read prev settings and set RELU bit to high
                     ctrl_reg = Xil_In32(MLP_CTRL) | MLP_CTRL_RELU;
-                    ctrl_reg ^= 1U; // Xoring the last bit to toggle it. This is for swapping filters
+
+                    // AHHHHHH I needed to swap filters after writing
+                    // Xoring the last bit to toggle it. This is for swapping filters
+                    // Because, because because DMA interface is connected to the bank that is not connected to the accelerator
+                    // Soo by switching, I connect the filled bank to the accelerator.
+                    ctrl_reg ^= 1U; 
+
                     if(max_pool){
                         ctrl_reg |= MLP_CTRL_MAX_POOLING; //and then add RELU, and if max pooling is on, then do max pooling
                     }
                     else{
                         ctrl_reg = ctrl_reg & (~MLP_CTRL_MAX_POOLING); //and then add RELU, and if max pooling is on, then do max pooling
                     }
-
-
+                    // write the configs for this layer to CTRL register
                     Xil_Out32(MLP_CTRL, ctrl_reg); 
 
-                    Xil_Out32(MLP_OUTPUT_INITIAL_OFFSET      , single_output_size * b); // set the initial offset to single_output_size * b
-                    Xil_Out32(MLP_MAC0_BIAS                  , static_cast<ui32>(conv.getBiasData().get<i32>(b)));
-                    Xil_Out32(MLP_MAC1_BIAS                  , static_cast<ui32>(conv.getBiasData().get<i32>(b+1)));
-                    Xil_Out32(MLP_MAC2_BIAS                  , static_cast<ui32>(conv.getBiasData().get<i32>(b+2)));
-                    Xil_Out32(MLP_MAC3_BIAS                  , static_cast<ui32>(conv.getBiasData().get<i32>(b+3)));
+                    // set the initial offset to single_output_size * b
+                    Xil_Out32(MLP_OUTPUT_INITIAL_OFFSET      , single_output_size * b);
 
+                    // set biasses to all the filters
+                    Xil_Out32(MLP_MAC0_BIAS, static_cast<ui32>(conv.getBiasData().get<i32>(b)));
+                    Xil_Out32(MLP_MAC1_BIAS, static_cast<ui32>(conv.getBiasData().get<i32>(b+1)));
+                    Xil_Out32(MLP_MAC2_BIAS, static_cast<ui32>(conv.getBiasData().get<i32>(b+2)));
+                    Xil_Out32(MLP_MAC3_BIAS, static_cast<ui32>(conv.getBiasData().get<i32>(b+3)));
 
-                    // AHHHHHH I needed to swap filters after writing
-                    // Because, because because DMA interface is connected to the bank that is not connected to the accelerator
-                    // Soo by switching, I connect the filled bank to the accelerator.
+                    // set idle off, so compuation starts
                     Xil_Out32(MLP_CONV_IDLE_REG, MLP_CONV_IDLE_OFF_MASK);
+
+                    // load the weights of the next filters while this layer is being computed
+                    if (b + CHANNEL_NUM_TO_COMPUTE_AT_ONCE + 1 < kernel_b)
+                    {
+                        memcpy_dma(MLP_FILTER0, filters + ((b+CHANNEL_NUM_TO_COMPUTE_AT_ONCE+0) * single_filter_size), single_filter_size);
+                        memcpy_dma(MLP_FILTER1, filters + ((b+CHANNEL_NUM_TO_COMPUTE_AT_ONCE+1) * single_filter_size), single_filter_size);
+                        memcpy_dma(MLP_FILTER2, filters + ((b+CHANNEL_NUM_TO_COMPUTE_AT_ONCE+2) * single_filter_size), single_filter_size);
+                        memcpy_dma(MLP_FILTER3, filters + ((b+CHANNEL_NUM_TO_COMPUTE_AT_ONCE+3) * single_filter_size), single_filter_size);
+                    }
 
                     while (!Xil_In32(MLP_CONV_IDLE_REG)){} // pause here until channel is computed
                 }
 
-                if (layer_num != 7){ // so basically if this is not the last layer, then keep swapping activations
+                // if it isn't the final layer then swap activaitons. So inputs become outputs, outputs become inputs 
+                if (layer_num != 7){ 
                     ui32 ctrl_reg = Xil_In32(MLP_CTRL);
                     ctrl_reg ^= MLP_CTRL_SWAP_ACTIVATIONS; // swap activations
-                    Xil_Out32(MLP_CTRL, ctrl_reg); // if it is not the final layer then swap activaitons. So inputs become outputs, outputs become inputs 
+                    ctrl_reg |= MLP_CTRL_LAYER_DONE;
+                    Xil_Out32(MLP_CTRL, ctrl_reg); 
                 }
 
-                if(max_pool) {layer_num += 1;} // if the next layer is max pooling just skip. Since convs account for max pooling
+                layer_timer.stop();
+                // store how much time this layer took to compute
+                layer_timer_counts[layer_num] = layer_timer.milliseconds;
 
+                if(max_pool) {layer_num += 1;} // if the next layer is max pooling just skip. Since convs account for max pooling
             }
 
             memcpy_dma(output_layer_data.raw(), MLP_OUTPUTS, output_layer_data.getParams().byte_size()); // gets the byte size
             timer.stop();
+            std::cout << "Timer " + timer.name + ": elapsed=" + std::to_string(timer.milliseconds) + "ms\n";
+
+            for (size_t i = 0; i < layer_count; i++)
+            {
+                std::cout << "LAYER " + std::to_string(i) + ": elapsed=" + std::to_string(layer_timer_counts[i]) + "ms\n";
+            }
+            
             Xil_DCacheEnable();
     }
-
-
 
     void runInferenceTest(const Model &model, const Path& input_image_bin, const Path& ground_truth_pred_path)
     {
@@ -418,7 +454,7 @@ namespace ML
             }
             unquantized_img.freeData();
 
-            Timer timer("Full Inference");
+            Timer timer("Full SOFTWARE Inference");
 
             // Run inference on the model
             timer.start();
@@ -553,10 +589,14 @@ namespace ML
         LayerData accel_out_data(model[ACCEL_LAYERS - 1].getOutputParams()); // making LayerData to store the output of the accel (4x4x128, D H W)
         accel_out_data.allocData();
 
+        // we first run a test using software
         runInferenceTest(model, basePath / "test_input"/"test_input_image.bin", basePath / "test_input_feature_maps" / "dense_1_feature.bin");
         // localize any mismatch: last max pool (layer 8), then dense 1 (layer 10). Output scale of layer N is the input scale of the next compute layer
         checkLayerAgainstFile("max_pooling2d_2 (L8)", model[8].getOutputData(), basePath / "test_input_feature_maps" / "max_pooling2d_2_feature.bin", SI_VALS[10], SZ_VALS[10], true);
+
         checkLayerAgainstFile("dense (L10)", model[10].getOutputData(), basePath / "test_input_feature_maps" / "dense_feature.bin", SI_VALS[11], SZ_VALS[11], false);
+
+        // then run on the accelerator
         run_accel_inferance(accel_model, basePath / "test_input"/"test_input_image.bin", accel_out_data, ACCEL_LAYERS);
 
         // software flatten + dense + dense on the accelerator's output. flatten already reads D H W, which is what the accelerator writes
@@ -588,8 +628,6 @@ namespace ML
             if (soft_out.get<fp32>(i) > soft_out.get<fp32>(soft_best)) soft_best = i;
             if (accel_out.get<fp32>(i) > accel_out.get<fp32>(accel_best)) accel_best = i;
         }
-        std::cout << "Predicted class SOFT: " << soft_best << " (" << soft_out.get<fp32>(soft_best)
-                  << ")  HARD: " << accel_best << " (" << accel_out.get<fp32>(accel_best) << ")\n";
 
         float cosine_similarity = 0;
         cosine_similarity = dot_product / (std::max(a_magnitude_sq, b_magnitude_sq));
@@ -600,11 +638,6 @@ namespace ML
         << " ("
         << cosine_similarity
         << ")\n";
-
-
-        std::cout << "CONVOLUTION is done for LAYER\n" << std::endl;
-
-
 
         // Clean up 
         model.freeLayers();

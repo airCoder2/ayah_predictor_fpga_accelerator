@@ -1,0 +1,23 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-596,-366",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
+#  -string -flagsOSRD
+preplace port BRAM_PORT -pg 1 -lvl 0 -x -20 -y 70 -defaultsOSRD
+preplace port BRAM_PORT0 -pg 1 -lvl 0 -x -20 -y 50 -defaultsOSRD
+preplace port invert_banks -pg 1 -lvl 0 -x -20 -y 90 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 2 -x 450 -y 60 -defaultsOSRD
+preplace inst blk_mem_gen_1 -pg 1 -lvl 2 -x 450 -y 160 -defaultsOSRD
+preplace inst bram_switch_1 -pg 1 -lvl 1 -x 170 -y 70 -defaultsOSRD
+preplace netloc invert_banks_0_2 1 0 1 NJ 90
+preplace netloc BRAM_PORT_1 1 0 1 NJ 70
+preplace netloc bram_switch_0_BLK_MEM_PORTA1 1 1 1 340J 80n
+preplace netloc bram_switch_0_BLK_MEM_PORTA0 1 1 1 NJ 60
+preplace netloc Conn1 1 0 1 NJ 50
+levelinfo -pg 1 -20 170 450 570
+pagesize -pg 1 -db -bbox -sgen -170 -10 570 220
+"
+}
+

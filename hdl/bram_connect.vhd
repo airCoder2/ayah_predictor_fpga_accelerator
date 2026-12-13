@@ -86,8 +86,11 @@ begin
     process(S_BRAM_clk)
     begin
         if rising_edge(S_BRAM_clk) then
+            -- ME: idk, this signal name is confusing, but I suspect this is 
+            -- basically controlling which one of the BRAMS should be connected
+            -- to output. Since there can only be one read and one write at a time
+            -- we are fine with only letting one of them be routed to the output.
             s_read_delay <= S_BRAM_addr(M_ADDR_WIDTH downto M_ADDR_WIDTH);
-            -- & s_read_delay(READ_DELAY-1 downto 1);
         end if;
     end process;
 

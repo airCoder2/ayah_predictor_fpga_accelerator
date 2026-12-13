@@ -8,6 +8,7 @@
 library work;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use ieee.numeric_std.all;
 use IEEE.math_real.all;
 
 entity conv_config is
@@ -113,10 +114,33 @@ architecture Behavioral of conv_config is
     signal s_q_scale : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_q_zero : std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
 
+    -- MY SIGNAL
+    signal s_start_timer : std_logic;
+
+    signal debug_timer : unsigned(63 downto 0);
+    signal debug_layer_done : std_logic;
+
+    attribute mark_debug : string;
+    attribute mark_debug of debug_timer : signal is "true";
+    attribute mark_debug of debug_layer_done : signal is "true";
+
 begin
+    -- TIMER. SO I can read how long has passed since an even in ILA
+    process(S_AXI_LITE_ACLK) is
+    begin
+        if rising_edge(S_AXI_LITE_ACLK) then
+            if (S_AXI_LITE_ARESETN = '0') then
+                debug_timer <= (others => '0');
+            else
+                -- advance timer each clock cycle after s_start_timer has been set
+                if (s_start_timer = '1') then
+                    debug_timer <= debug_timer + 1;
+                end if;
+            end if;
+        end if;
+    end process;
 
     -- Write signaling
-
     process(S_AXI_LITE_ACLK) is
     begin
         if rising_edge(S_AXI_LITE_ACLK) then
@@ -186,6 +210,9 @@ begin
                 s_q_scale <= (others => '0');
                 s_q_zero <= (others => '0');
 
+                s_start_timer <= '0';
+                debug_layer_done <= '0';
+
             elsif (axil_write_ready = '1') then
                 case axil_write_reg_index is
 
@@ -203,6 +230,10 @@ begin
                         s_max_pooling <= S_AXI_LITE_WDATA(2);
                         s_swap_activations <= S_AXI_LITE_WDATA(1);
                         s_swap_filters <= S_AXI_LITE_WDATA(0);
+
+                        -- When this is set, I start a free running timer. Starts out as 0
+                        s_start_timer <= S_AXI_LITE_WDATA(4);
+                        debug_layer_done <= S_AXI_LITE_WDATA(5);
                     -- when "000010" =>
                     when "000011" =>
                         s_filter_w <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
@@ -264,6 +295,10 @@ begin
                         axil_read_data(2) <= s_max_pooling;
                         axil_read_data(1) <= s_swap_activations;
                         axil_read_data(0) <= s_swap_filters;
+
+                        -- MINE
+                        axil_read_data(4) <= s_start_timer;
+                        axil_read_data(5) <= debug_layer_done;
                     -- when "000010" =>
                     when "000011" =>
                         axil_read_data(DIM_WIDTH-1 downto 0) <= s_filter_w;

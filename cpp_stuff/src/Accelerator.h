@@ -40,6 +40,8 @@ using namespace ML;
 #define MLP_CTRL_SWAP_ACTIVATIONS      (1 << 1)
 #define MLP_CTRL_MAX_POOLING           (1 << 2)
 #define MLP_CTRL_RELU                  (1 << 3)
+#define MLP_CTRL_TIMER_START           (1 << 4)
+#define MLP_CTRL_LAYER_DONE            (1 << 5)
 // #define MLP_RESERVED                   (MLP_CONV_BASEADDR + 0x08)
 #define MLP_FILTER_W                    (MLP_CONV_BASEADDR + 0x0C)
 #define MLP_FILTER_H                    (MLP_CONV_BASEADDR + 0x10)
