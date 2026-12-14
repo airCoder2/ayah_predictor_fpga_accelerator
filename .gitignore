@@ -22,6 +22,7 @@
 # Generated FPGA programming and implementation outputs
 *.bit
 *.bin
+!quantized_data/**/*.bin #exclude the binary inside quantized_data
 *.mcs
 *.ltx
 *.dcp
