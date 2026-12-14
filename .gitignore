@@ -83,3 +83,10 @@ cpp_stuff/workspace_file_transfer/
 
 # Some file
 model/Interactions.txt
+
+#python stuff
+.venv/*
+venv/*
+
+# custom dataset
+model/customDataset/

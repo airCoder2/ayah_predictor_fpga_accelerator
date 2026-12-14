@@ -38,6 +38,9 @@ class AyahClassifier(nn.Module):
         for layer in self.encoder.layers:
             layer.activation_fn = nn.ReLU()
 
+        # Activation after conv1 and conv2 (used in encode() below)
+        self.conv_activation = F.relu
+
         self.num_segments = NUM_SEGMENTS
 
         self.dropout = nn.Dropout(p=0.2)
@@ -47,11 +50,23 @@ class AyahClassifier(nn.Module):
             num_classes
         )
 
+    def encode(self, input_features):
+        # Same steps as WhisperEncoder.forward in eval mode. Written out
+        # because it calls GELU directly after the two convs.
+        encoder = self.encoder
+
+        x = self.conv_activation(encoder.conv1(input_features))
+        x = self.conv_activation(encoder.conv2(x))
+        x = x.permute(0, 2, 1) + encoder.embed_positions.weight
+
+        for layer in encoder.layers:
+            x = layer(x, attention_mask=None, layer_head_mask=None)[0]
+
+        return encoder.layer_norm(x)
+
     def forward(self, input_features, valid_lengths):
 
-        hidden = self.encoder(
-            input_features=input_features
-        ).last_hidden_state
+        hidden = self.encode(input_features)
 
         pooled_features = []
 

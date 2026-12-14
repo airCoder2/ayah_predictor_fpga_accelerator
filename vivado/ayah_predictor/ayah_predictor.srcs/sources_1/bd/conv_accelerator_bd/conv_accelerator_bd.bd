@@ -3631,6 +3631,12 @@
           }
         },
         "interface_nets": {
+          "BRAM_PORT_FILTER_2_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_2",
+              "bram_filter_2/BRAM_PORT"
+            ]
+          },
           "bram_connect_0_M_BRAM1": {
             "interface_ports": [
               "bram_connect_0/M_BRAM1",
@@ -3725,12 +3731,6 @@
             "interface_ports": [
               "BRAM_PORT_FILTER_3",
               "bram_filter_3/BRAM_PORT"
-            ]
-          },
-          "BRAM_PORT_FILTER_2_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_2",
-              "bram_filter_2/BRAM_PORT"
             ]
           },
           "BRAM_PORT_OUTPUT_0_1": {
@@ -6018,6 +6018,12 @@
       }
     },
     "interface_nets": {
+      "axi_protocol_convert_4_M_AXI": {
+        "interface_ports": [
+          "axi_protocol_convert_4/M_AXI",
+          "processing_system7_0/S_AXI_HP2"
+        ]
+      },
       "axi_crossbar_0_M00_AXI": {
         "interface_ports": [
           "axi_crossbar_0/M00_AXI",
@@ -6114,12 +6120,6 @@
           "conv_accelerator_wra_0/BRAM_FILTER1"
         ]
       },
-      "axi_protocol_convert_4_M_AXI": {
-        "interface_ports": [
-          "axi_protocol_convert_4/M_AXI",
-          "processing_system7_0/S_AXI_HP2"
-        ]
-      },
       "axi_cdma_1_M_AXI": {
         "interface_ports": [
           "axi_crossbar_2/S00_AXI",
@@ -6203,6 +6203,9 @@
     },
     "comments": {
       "/": {
+        "comment_1": "This block creates an AXI interface to our BRAM. Read latency = 2 is specified in there."
+      },
+      "/bram": {
         "comment_1": "This block creates an AXI interface to our BRAM. Read latency = 2 is specified in there."
       }
     },
