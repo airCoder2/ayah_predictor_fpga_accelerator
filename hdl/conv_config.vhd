@@ -347,6 +347,8 @@ begin
 
     relu <= s_relu;
     max_pooling <= s_max_pooling;
+    --  if we are not idle, let accelerator control acivaiton BRAM.
+    -- while we are idle, DMA has acces to it.
     accelerator_controls_activation_bram <= not s_conv_idle;
     swap_activations <= s_swap_activations;
     swap_filters <= s_swap_filters;
