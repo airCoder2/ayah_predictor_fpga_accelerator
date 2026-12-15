@@ -22,7 +22,6 @@
 # Generated FPGA programming and implementation outputs
 *.bit
 *.bin
-!quantized_data/**/*.bin #exclude the binary inside quantized_data
 *.mcs
 *.ltx
 *.dcp
@@ -84,6 +83,7 @@ cpp_stuff/workspace_file_transfer/
 
 # Some file
 model/Interactions.txt
+hdl/Hardware_interactions.txt
 
 #python stuff
 .venv/*

@@ -1,0 +1,85 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.727273",
+   "Default View_TopLeft":"-653,7",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
+#  -string -flagsOSRD
+preplace port S_BRAM -pg 1 -lvl 0 -x -20 -y 440 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_0 -pg 1 -lvl 0 -x -20 -y 50 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_1 -pg 1 -lvl 0 -x -20 -y 70 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_2 -pg 1 -lvl 0 -x -20 -y 90 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_3 -pg 1 -lvl 0 -x -20 -y 110 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_4 -pg 1 -lvl 0 -x -20 -y 130 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_5 -pg 1 -lvl 0 -x -20 -y 150 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_6 -pg 1 -lvl 0 -x -20 -y 170 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_7 -pg 1 -lvl 0 -x -20 -y 190 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_8 -pg 1 -lvl 0 -x -20 -y 210 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_9 -pg 1 -lvl 0 -x -20 -y 230 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_10 -pg 1 -lvl 0 -x -20 -y 250 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_11 -pg 1 -lvl 0 -x -20 -y 270 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_12 -pg 1 -lvl 0 -x -20 -y 290 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_13 -pg 1 -lvl 0 -x -20 -y 310 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_14 -pg 1 -lvl 0 -x -20 -y 330 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_15 -pg 1 -lvl 0 -x -20 -y 350 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_16 -pg 1 -lvl 0 -x -20 -y 370 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_17 -pg 1 -lvl 0 -x -20 -y 510 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_18 -pg 1 -lvl 0 -x -20 -y 530 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_19 -pg 1 -lvl 0 -x -20 -y 550 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_20 -pg 1 -lvl 0 -x -20 -y 570 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_21 -pg 1 -lvl 0 -x -20 -y 590 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_22 -pg 1 -lvl 0 -x -20 -y 610 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_23 -pg 1 -lvl 0 -x -20 -y 630 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_24 -pg 1 -lvl 0 -x -20 -y 650 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_25 -pg 1 -lvl 0 -x -20 -y 670 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_26 -pg 1 -lvl 0 -x -20 -y 690 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_27 -pg 1 -lvl 0 -x -20 -y 710 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_28 -pg 1 -lvl 0 -x -20 -y 730 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_29 -pg 1 -lvl 0 -x -20 -y 750 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_30 -pg 1 -lvl 0 -x -20 -y 770 -defaultsOSRD
+preplace port BRAM_PORT_FILTER_31 -pg 1 -lvl 0 -x -20 -y 790 -defaultsOSRD
+preplace port invert_banks -pg 1 -lvl 0 -x -20 -y 820 -defaultsOSRD
+preplace inst bram_connect_0 -pg 1 -lvl 1 -x 140 -y 440 -defaultsOSRD
+preplace inst SIXTEEN_FILTERS -pg 1 -lvl 2 -x 450 -y 210 -defaultsOSRD
+preplace inst SIXTEEN_FILTERS1 -pg 1 -lvl 2 -x 450 -y 650 -defaultsOSRD
+preplace netloc invert_banks_1 1 0 2 NJ 820 310
+preplace netloc BRAM_PORT_FILTER_8_1 1 0 2 NJ 210 290J
+preplace netloc BRAM_PORT_FILTER_7_1 1 0 2 NJ 190 290J
+preplace netloc BRAM_PORT_FILTER_9_1 1 0 2 0J 220 NJ
+preplace netloc BRAM_PORT_FILTER_10_1 1 0 2 0J 240 NJ
+preplace netloc BRAM_PORT_FILTER_14_1 1 0 2 0J 320 NJ
+preplace netloc BRAM_PORT_FILTER_13_1 1 0 2 0J 300 NJ
+preplace netloc BRAM_PORT_FILTER_18_1 1 0 2 NJ 530 280J
+preplace netloc BRAM_PORT_FILTER_17_1 1 0 2 NJ 510 280J
+preplace netloc BRAM_PORT_FILTER_16_1 1 0 2 NJ 370 300J
+preplace netloc BRAM_PORT_FILTER_21_1 1 0 2 NJ 590 300J
+preplace netloc BRAM_PORT_FILTER_20_1 1 0 2 NJ 570 300J
+preplace netloc BRAM_PORT_FILTER_19_1 1 0 2 NJ 550 300J
+preplace netloc BRAM_PORT_FILTER_24_1 1 0 2 NJ 650 320J
+preplace netloc BRAM_PORT_FILTER_23_1 1 0 2 NJ 630 300J
+preplace netloc BRAM_PORT_FILTER_22_1 1 0 2 NJ 610 300J
+preplace netloc BRAM_PORT_FILTER_5_1 1 0 2 NJ 150 290J
+preplace netloc BRAM_PORT_FILTER_6_1 1 0 2 NJ 170 290J
+preplace netloc BRAM_PORT_FILTER_25_1 1 0 2 NJ 670 320J
+preplace netloc BRAM_PORT_FILTER_26_1 1 0 2 NJ 690 320J
+preplace netloc BRAM_PORT_FILTER_27_1 1 0 2 NJ 710 320J
+preplace netloc BRAM_PORT_FILTER_28_1 1 0 2 NJ 730 320J
+preplace netloc BRAM_PORT_FILTER_29_1 1 0 2 NJ 750 320J
+preplace netloc BRAM_PORT_FILTER_30_1 1 0 2 NJ 770 320J
+preplace netloc BRAM_PORT_FILTER_31_1 1 0 2 NJ 790 320J
+preplace netloc BRAM_PORT_FILTER_12_1 1 0 2 0J 280 NJ
+preplace netloc BRAM_PORT_FILTER_11_1 1 0 2 0J 260 NJ
+preplace netloc S_BRAM_1 1 1 1 290 360n
+preplace netloc BRAM_PORT_FILTER_15_1 1 0 2 0J 340 NJ
+preplace netloc S_BRAM_2 1 1 1 290 450n
+preplace netloc S_BRAM_3 1 0 1 NJ 440
+preplace netloc BRAM_PORT_FILTER_0_1 1 0 2 0J 40 NJ
+preplace netloc BRAM_PORT_FILTER_1_1 1 0 2 NJ 70 290J
+preplace netloc BRAM_PORT_FILTER_2_1 1 0 2 NJ 90 290J
+preplace netloc BRAM_PORT_FILTER_3_1 1 0 2 NJ 110 290J
+preplace netloc BRAM_PORT_FILTER_4_1 1 0 2 NJ 130 290J
+levelinfo -pg 1 -20 140 450 590
+pagesize -pg 1 -db -bbox -sgen -240 -20 590 870
+"
+}
+0

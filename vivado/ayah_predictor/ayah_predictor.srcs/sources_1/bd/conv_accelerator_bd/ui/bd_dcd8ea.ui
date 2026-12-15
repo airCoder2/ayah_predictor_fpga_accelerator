@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"1.0",
-   "Default View_TopLeft":"-304,-141",
+   "Default View_TopLeft":"-506,-291",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
 #  -string -flagsOSRD
@@ -27,7 +27,7 @@ preplace netloc bram_switch_1_BLK_MEM_PORT0 1 2 1 600J 60n
 preplace netloc BRAM_OUTPUTS_1 1 0 1 NJ 250
 preplace netloc Conn2 1 0 1 NJ 70
 levelinfo -pg 1 -80 100 430 710 830
-pagesize -pg 1 -db -bbox -sgen -250 0 830 470
+pagesize -pg 1 -db -bbox -sgen -250 -60 830 640
 "
 }
 0

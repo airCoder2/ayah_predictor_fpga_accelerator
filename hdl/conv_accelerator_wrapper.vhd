@@ -12,7 +12,7 @@ use IEEE.MATH_REAL.ALL;
 
 entity conv_accelerator_wrapper is
     generic(
-        C_AXI_ADDR_WIDTH : integer := 8; -- 2^(C_AXI_ADDR_WIDTH-2) registers
+        C_AXI_ADDR_WIDTH : integer := 9; -- 2^(C_AXI_ADDR_WIDTH-2) registers
         C_AXI_DATA_WIDTH : integer := 32; -- Fixed by AXI-lite spec
         DIM_WIDTH : integer := 12; -- Max dim size is 2048 in a dense layer
         INPUT_ADDR_WIDTH : integer := 17; -- Max input size is 60*60*32 < 2^17
@@ -587,8 +587,8 @@ entity conv_accelerator_wrapper is
         BRAM_OUTPUT_clk : out std_logic;
 
         accelerator_controls_activation_bram : out std_logic;
-        swap_activations : out std_logic;
-        swap_filters : out std_logic
+        invert_output_banks : out std_logic;
+        invert_filter_banks : out std_logic
     );    
 end conv_accelerator_wrapper;
 
@@ -1219,10 +1219,70 @@ architecture Behavioral of conv_accelerator_wrapper is
     signal s_input_end_diff_ow : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
     signal s_output_elements_per_channel : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
     signal s_output_initial_offset : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
-    signal s_mac0_bias : std_logic_vector(31 downto 0);
-    signal s_mac1_bias : std_logic_vector(31 downto 0);
-    signal s_mac2_bias : std_logic_vector(31 downto 0);
-    signal s_mac3_bias : std_logic_vector(31 downto 0);
+    signal s_mac00_bias : std_logic_vector(31 downto 0);
+    signal s_mac01_bias : std_logic_vector(31 downto 0);
+    signal s_mac02_bias : std_logic_vector(31 downto 0);
+    signal s_mac03_bias : std_logic_vector(31 downto 0);
+    signal s_mac04_bias : std_logic_vector(31 downto 0);
+    signal s_mac05_bias : std_logic_vector(31 downto 0);
+    signal s_mac06_bias : std_logic_vector(31 downto 0);
+    signal s_mac07_bias : std_logic_vector(31 downto 0);
+    signal s_mac08_bias : std_logic_vector(31 downto 0);
+    signal s_mac09_bias : std_logic_vector(31 downto 0);
+    signal s_mac10_bias : std_logic_vector(31 downto 0);
+    signal s_mac11_bias : std_logic_vector(31 downto 0);
+    signal s_mac12_bias : std_logic_vector(31 downto 0);
+    signal s_mac13_bias : std_logic_vector(31 downto 0);
+    signal s_mac14_bias : std_logic_vector(31 downto 0);
+    signal s_mac15_bias : std_logic_vector(31 downto 0);
+    signal s_mac16_bias : std_logic_vector(31 downto 0);
+    signal s_mac17_bias : std_logic_vector(31 downto 0);
+    signal s_mac18_bias : std_logic_vector(31 downto 0);
+    signal s_mac19_bias : std_logic_vector(31 downto 0);
+    signal s_mac20_bias : std_logic_vector(31 downto 0);
+    signal s_mac21_bias : std_logic_vector(31 downto 0);
+    signal s_mac22_bias : std_logic_vector(31 downto 0);
+    signal s_mac23_bias : std_logic_vector(31 downto 0);
+    signal s_mac24_bias : std_logic_vector(31 downto 0);
+    signal s_mac25_bias : std_logic_vector(31 downto 0);
+    signal s_mac26_bias : std_logic_vector(31 downto 0);
+    signal s_mac27_bias : std_logic_vector(31 downto 0);
+    signal s_mac28_bias : std_logic_vector(31 downto 0);
+    signal s_mac29_bias : std_logic_vector(31 downto 0);
+    signal s_mac30_bias : std_logic_vector(31 downto 0);
+    signal s_mac31_bias : std_logic_vector(31 downto 0);
+    signal s_mac32_bias : std_logic_vector(31 downto 0);
+    signal s_mac33_bias : std_logic_vector(31 downto 0);
+    signal s_mac34_bias : std_logic_vector(31 downto 0);
+    signal s_mac35_bias : std_logic_vector(31 downto 0);
+    signal s_mac36_bias : std_logic_vector(31 downto 0);
+    signal s_mac37_bias : std_logic_vector(31 downto 0);
+    signal s_mac38_bias : std_logic_vector(31 downto 0);
+    signal s_mac39_bias : std_logic_vector(31 downto 0);
+    signal s_mac40_bias : std_logic_vector(31 downto 0);
+    signal s_mac41_bias : std_logic_vector(31 downto 0);
+    signal s_mac42_bias : std_logic_vector(31 downto 0);
+    signal s_mac43_bias : std_logic_vector(31 downto 0);
+    signal s_mac44_bias : std_logic_vector(31 downto 0);
+    signal s_mac45_bias : std_logic_vector(31 downto 0);
+    signal s_mac46_bias : std_logic_vector(31 downto 0);
+    signal s_mac47_bias : std_logic_vector(31 downto 0);
+    signal s_mac48_bias : std_logic_vector(31 downto 0);
+    signal s_mac49_bias : std_logic_vector(31 downto 0);
+    signal s_mac50_bias : std_logic_vector(31 downto 0);
+    signal s_mac51_bias : std_logic_vector(31 downto 0);
+    signal s_mac52_bias : std_logic_vector(31 downto 0);
+    signal s_mac53_bias : std_logic_vector(31 downto 0);
+    signal s_mac54_bias : std_logic_vector(31 downto 0);
+    signal s_mac55_bias : std_logic_vector(31 downto 0);
+    signal s_mac56_bias : std_logic_vector(31 downto 0);
+    signal s_mac57_bias : std_logic_vector(31 downto 0);
+    signal s_mac58_bias : std_logic_vector(31 downto 0);
+    signal s_mac59_bias : std_logic_vector(31 downto 0);
+    signal s_mac60_bias : std_logic_vector(31 downto 0);
+    signal s_mac61_bias : std_logic_vector(31 downto 0);
+    signal s_mac62_bias : std_logic_vector(31 downto 0);
+    signal s_mac63_bias : std_logic_vector(31 downto 0);
     signal s_q_scale : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_q_zero : std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
 
@@ -1240,10 +1300,10 @@ architecture Behavioral of conv_accelerator_wrapper is
     attribute mark_debug of s_input_end_diff_ow: signal is "true"; 
     attribute mark_debug of s_output_elements_per_channel: signal is "true";
     attribute mark_debug of s_output_initial_offset: signal is "true";
-    attribute mark_debug of s_mac0_bias: signal is "true";
-    attribute mark_debug of s_mac1_bias: signal is "true";
-    attribute mark_debug of s_mac2_bias: signal is "true";
-    attribute mark_debug of s_mac3_bias: signal is "true";
+    attribute mark_debug of s_mac00_bias: signal is "true";
+    attribute mark_debug of s_mac01_bias: signal is "true";
+    attribute mark_debug of s_mac02_bias: signal is "true";
+    attribute mark_debug of s_mac03_bias: signal is "true";
     attribute mark_debug of s_q_scale: signal is "true";
     attribute mark_debug of s_q_zero: signal is "true";
 begin
@@ -1291,8 +1351,8 @@ begin
             -- Configuration signals
             conv_idle => s_conv_idle,
             accelerator_controls_activation_bram => accelerator_controls_activation_bram,
-            swap_activations => swap_activations,
-            swap_filters => swap_filters,
+            swap_activations => invert_output_banks,
+            swap_filters => invert_filter_banks,
             relu => s_relu,
             max_pooling => s_max_pooling,
             filter_w => s_filter_w,
@@ -1306,10 +1366,70 @@ begin
             input_end_diff_ow => s_input_end_diff_ow,
             output_elements_per_channel => s_output_elements_per_channel,
             output_initial_offset => s_output_initial_offset,
-            mac0_bias => s_mac0_bias,
-            mac2_bias => s_mac2_bias,
-            mac1_bias => s_mac1_bias,
-            mac3_bias => s_mac3_bias,
+            mac00_bias => s_mac00_bias,
+            mac02_bias => s_mac02_bias,
+            mac01_bias => s_mac01_bias,
+            mac03_bias => s_mac03_bias,
+            mac04_bias => s_mac04_bias,
+            mac05_bias => s_mac05_bias,
+            mac06_bias => s_mac06_bias,
+            mac07_bias => s_mac07_bias,
+            mac08_bias => s_mac08_bias,
+            mac09_bias => s_mac09_bias,
+            mac10_bias => s_mac10_bias,
+            mac11_bias => s_mac11_bias,
+            mac12_bias => s_mac12_bias,
+            mac13_bias => s_mac13_bias,
+            mac14_bias => s_mac14_bias,
+            mac15_bias => s_mac15_bias,
+            mac16_bias => s_mac16_bias,
+            mac17_bias => s_mac17_bias,
+            mac18_bias => s_mac18_bias,
+            mac19_bias => s_mac19_bias,
+            mac20_bias => s_mac20_bias,
+            mac21_bias => s_mac21_bias,
+            mac22_bias => s_mac22_bias,
+            mac23_bias => s_mac23_bias,
+            mac24_bias => s_mac24_bias,
+            mac25_bias => s_mac25_bias,
+            mac26_bias => s_mac26_bias,
+            mac27_bias => s_mac27_bias,
+            mac28_bias => s_mac28_bias,
+            mac29_bias => s_mac29_bias,
+            mac30_bias => s_mac30_bias,
+            mac31_bias => s_mac31_bias,
+            mac32_bias => s_mac32_bias,
+            mac33_bias => s_mac33_bias,
+            mac34_bias => s_mac34_bias,
+            mac35_bias => s_mac35_bias,
+            mac36_bias => s_mac36_bias,
+            mac37_bias => s_mac37_bias,
+            mac38_bias => s_mac38_bias,
+            mac39_bias => s_mac39_bias,
+            mac40_bias => s_mac40_bias,
+            mac41_bias => s_mac41_bias,
+            mac42_bias => s_mac42_bias,
+            mac43_bias => s_mac43_bias,
+            mac44_bias => s_mac44_bias,
+            mac45_bias => s_mac45_bias,
+            mac46_bias => s_mac46_bias,
+            mac47_bias => s_mac47_bias,
+            mac48_bias => s_mac48_bias,
+            mac49_bias => s_mac49_bias,
+            mac50_bias => s_mac50_bias,
+            mac51_bias => s_mac51_bias,
+            mac52_bias => s_mac52_bias,
+            mac53_bias => s_mac53_bias,
+            mac54_bias => s_mac54_bias,
+            mac55_bias => s_mac55_bias,
+            mac56_bias => s_mac56_bias,
+            mac57_bias => s_mac57_bias,
+            mac58_bias => s_mac58_bias,
+            mac59_bias => s_mac59_bias,
+            mac60_bias => s_mac60_bias,
+            mac61_bias => s_mac61_bias,
+            mac62_bias => s_mac62_bias,
+            mac63_bias => s_mac63_bias,
             q_scale => s_q_scale,
             q_zero => s_q_zero,
             
@@ -1347,10 +1467,70 @@ begin
             input_end_diff_ow => s_input_end_diff_ow,
             output_elements_per_channel => s_output_elements_per_channel,
             output_initial_offset => s_output_initial_offset,
-            mac0_bias => s_mac0_bias,
-            mac1_bias => s_mac1_bias,
-            mac2_bias => s_mac2_bias,
-            mac3_bias => s_mac3_bias,
+            mac00_bias => s_mac00_bias,
+            mac01_bias => s_mac01_bias,
+            mac02_bias => s_mac02_bias,
+            mac03_bias => s_mac03_bias,
+            mac04_bias => s_mac04_bias,
+            mac05_bias => s_mac05_bias,
+            mac06_bias => s_mac06_bias,
+            mac07_bias => s_mac07_bias,
+            mac08_bias => s_mac08_bias,
+            mac09_bias => s_mac09_bias,
+            mac10_bias => s_mac10_bias,
+            mac11_bias => s_mac11_bias,
+            mac12_bias => s_mac12_bias,
+            mac13_bias => s_mac13_bias,
+            mac14_bias => s_mac14_bias,
+            mac15_bias => s_mac15_bias,
+            mac16_bias => s_mac16_bias,
+            mac17_bias => s_mac17_bias,
+            mac18_bias => s_mac18_bias,
+            mac19_bias => s_mac19_bias,
+            mac20_bias => s_mac20_bias,
+            mac21_bias => s_mac21_bias,
+            mac22_bias => s_mac22_bias,
+            mac23_bias => s_mac23_bias,
+            mac24_bias => s_mac24_bias,
+            mac25_bias => s_mac25_bias,
+            mac26_bias => s_mac26_bias,
+            mac27_bias => s_mac27_bias,
+            mac28_bias => s_mac28_bias,
+            mac29_bias => s_mac29_bias,
+            mac30_bias => s_mac30_bias,
+            mac31_bias => s_mac31_bias,
+            mac32_bias => s_mac32_bias,
+            mac33_bias => s_mac33_bias,
+            mac34_bias => s_mac34_bias,
+            mac35_bias => s_mac35_bias,
+            mac36_bias => s_mac36_bias,
+            mac37_bias => s_mac37_bias,
+            mac38_bias => s_mac38_bias,
+            mac39_bias => s_mac39_bias,
+            mac40_bias => s_mac40_bias,
+            mac41_bias => s_mac41_bias,
+            mac42_bias => s_mac42_bias,
+            mac43_bias => s_mac43_bias,
+            mac44_bias => s_mac44_bias,
+            mac45_bias => s_mac45_bias,
+            mac46_bias => s_mac46_bias,
+            mac47_bias => s_mac47_bias,
+            mac48_bias => s_mac48_bias,
+            mac49_bias => s_mac49_bias,
+            mac50_bias => s_mac50_bias,
+            mac51_bias => s_mac51_bias,
+            mac52_bias => s_mac52_bias,
+            mac53_bias => s_mac53_bias,
+            mac54_bias => s_mac54_bias,
+            mac55_bias => s_mac55_bias,
+            mac56_bias => s_mac56_bias,
+            mac57_bias => s_mac57_bias,
+            mac58_bias => s_mac58_bias,
+            mac59_bias => s_mac59_bias,
+            mac60_bias => s_mac60_bias,
+            mac61_bias => s_mac61_bias,
+            mac62_bias => s_mac62_bias,
+            mac63_bias => s_mac63_bias,
             q_scale => s_q_scale,
             q_zero => s_q_zero,
 
@@ -1362,37 +1542,517 @@ begin
             BRAM_INPUT_rst => BRAM_INPUT_rst,
             BRAM_INPUT_clk => BRAM_INPUT_clk,
 
-            BRAM_FILTER0_addr => BRAM_FILTER0_addr,
-            BRAM_FILTER0_din => BRAM_FILTER0_din,
-            BRAM_FILTER0_dout => BRAM_FILTER0_dout,
-            BRAM_FILTER0_en => BRAM_FILTER0_en,
-            BRAM_FILTER0_we => BRAM_FILTER0_we,
-            BRAM_FILTER0_rst => BRAM_FILTER0_rst,
-            BRAM_FILTER0_clk => BRAM_FILTER0_clk,
+            BRAM_FILTER00_addr => BRAM_FILTER00_addr,
+            BRAM_FILTER00_din => BRAM_FILTER00_din,
+            BRAM_FILTER00_dout => BRAM_FILTER00_dout,
+            BRAM_FILTER00_en => BRAM_FILTER00_en,
+            BRAM_FILTER00_we => BRAM_FILTER00_we,
+            BRAM_FILTER00_rst => BRAM_FILTER00_rst,
+            BRAM_FILTER00_clk => BRAM_FILTER00_clk,
 
-            BRAM_FILTER1_addr => BRAM_FILTER1_addr,
-            BRAM_FILTER1_din => BRAM_FILTER1_din,
-            BRAM_FILTER1_dout => BRAM_FILTER1_dout,
-            BRAM_FILTER1_en => BRAM_FILTER1_en,
-            BRAM_FILTER1_we => BRAM_FILTER1_we,
-            BRAM_FILTER1_rst => BRAM_FILTER1_rst,
-            BRAM_FILTER1_clk => BRAM_FILTER1_clk,
+            BRAM_FILTER01_addr => BRAM_FILTER01_addr,
+            BRAM_FILTER01_din => BRAM_FILTER01_din,
+            BRAM_FILTER01_dout => BRAM_FILTER01_dout,
+            BRAM_FILTER01_en => BRAM_FILTER01_en,
+            BRAM_FILTER01_we => BRAM_FILTER01_we,
+            BRAM_FILTER01_rst => BRAM_FILTER01_rst,
+            BRAM_FILTER01_clk => BRAM_FILTER01_clk,
 
-            BRAM_FILTER2_addr => BRAM_FILTER2_addr,
-            BRAM_FILTER2_din => BRAM_FILTER2_din,
-            BRAM_FILTER2_dout => BRAM_FILTER2_dout,
-            BRAM_FILTER2_en => BRAM_FILTER2_en,
-            BRAM_FILTER2_we => BRAM_FILTER2_we,
-            BRAM_FILTER2_rst => BRAM_FILTER2_rst,
-            BRAM_FILTER2_clk => BRAM_FILTER2_clk,
+            BRAM_FILTER02_addr => BRAM_FILTER02_addr,
+            BRAM_FILTER02_din => BRAM_FILTER02_din,
+            BRAM_FILTER02_dout => BRAM_FILTER02_dout,
+            BRAM_FILTER02_en => BRAM_FILTER02_en,
+            BRAM_FILTER02_we => BRAM_FILTER02_we,
+            BRAM_FILTER02_rst => BRAM_FILTER02_rst,
+            BRAM_FILTER02_clk => BRAM_FILTER02_clk,
 
-            BRAM_FILTER3_addr => BRAM_FILTER3_addr,
-            BRAM_FILTER3_din => BRAM_FILTER3_din,
-            BRAM_FILTER3_dout => BRAM_FILTER3_dout,
-            BRAM_FILTER3_en => BRAM_FILTER3_en,
-            BRAM_FILTER3_we => BRAM_FILTER3_we,
-            BRAM_FILTER3_rst => BRAM_FILTER3_rst,
-            BRAM_FILTER3_clk => BRAM_FILTER3_clk,
+            BRAM_FILTER03_addr => BRAM_FILTER03_addr,
+            BRAM_FILTER03_din => BRAM_FILTER03_din,
+            BRAM_FILTER03_dout => BRAM_FILTER03_dout,
+            BRAM_FILTER03_en => BRAM_FILTER03_en,
+            BRAM_FILTER03_we => BRAM_FILTER03_we,
+            BRAM_FILTER03_rst => BRAM_FILTER03_rst,
+            BRAM_FILTER03_clk => BRAM_FILTER03_clk,
+
+            BRAM_FILTER04_addr => BRAM_FILTER04_addr,
+            BRAM_FILTER04_din => BRAM_FILTER04_din,
+            BRAM_FILTER04_dout => BRAM_FILTER04_dout,
+            BRAM_FILTER04_en => BRAM_FILTER04_en,
+            BRAM_FILTER04_we => BRAM_FILTER04_we,
+            BRAM_FILTER04_rst => BRAM_FILTER04_rst,
+            BRAM_FILTER04_clk => BRAM_FILTER04_clk,
+
+            BRAM_FILTER05_addr => BRAM_FILTER05_addr,
+            BRAM_FILTER05_din => BRAM_FILTER05_din,
+            BRAM_FILTER05_dout => BRAM_FILTER05_dout,
+            BRAM_FILTER05_en => BRAM_FILTER05_en,
+            BRAM_FILTER05_we => BRAM_FILTER05_we,
+            BRAM_FILTER05_rst => BRAM_FILTER05_rst,
+            BRAM_FILTER05_clk => BRAM_FILTER05_clk,
+
+            BRAM_FILTER06_addr => BRAM_FILTER06_addr,
+            BRAM_FILTER06_din => BRAM_FILTER06_din,
+            BRAM_FILTER06_dout => BRAM_FILTER06_dout,
+            BRAM_FILTER06_en => BRAM_FILTER06_en,
+            BRAM_FILTER06_we => BRAM_FILTER06_we,
+            BRAM_FILTER06_rst => BRAM_FILTER06_rst,
+            BRAM_FILTER06_clk => BRAM_FILTER06_clk,
+
+            BRAM_FILTER07_addr => BRAM_FILTER07_addr,
+            BRAM_FILTER07_din => BRAM_FILTER07_din,
+            BRAM_FILTER07_dout => BRAM_FILTER07_dout,
+            BRAM_FILTER07_en => BRAM_FILTER07_en,
+            BRAM_FILTER07_we => BRAM_FILTER07_we,
+            BRAM_FILTER07_rst => BRAM_FILTER07_rst,
+            BRAM_FILTER07_clk => BRAM_FILTER07_clk,
+
+            BRAM_FILTER08_addr => BRAM_FILTER08_addr,
+            BRAM_FILTER08_din => BRAM_FILTER08_din,
+            BRAM_FILTER08_dout => BRAM_FILTER08_dout,
+            BRAM_FILTER08_en => BRAM_FILTER08_en,
+            BRAM_FILTER08_we => BRAM_FILTER08_we,
+            BRAM_FILTER08_rst => BRAM_FILTER08_rst,
+            BRAM_FILTER08_clk => BRAM_FILTER08_clk,
+
+            BRAM_FILTER09_addr => BRAM_FILTER09_addr,
+            BRAM_FILTER09_din => BRAM_FILTER09_din,
+            BRAM_FILTER09_dout => BRAM_FILTER09_dout,
+            BRAM_FILTER09_en => BRAM_FILTER09_en,
+            BRAM_FILTER09_we => BRAM_FILTER09_we,
+            BRAM_FILTER09_rst => BRAM_FILTER09_rst,
+            BRAM_FILTER09_clk => BRAM_FILTER09_clk,
+
+            BRAM_FILTER10_addr => BRAM_FILTER10_addr,
+            BRAM_FILTER10_din => BRAM_FILTER10_din,
+            BRAM_FILTER10_dout => BRAM_FILTER10_dout,
+            BRAM_FILTER10_en => BRAM_FILTER10_en,
+            BRAM_FILTER10_we => BRAM_FILTER10_we,
+            BRAM_FILTER10_rst => BRAM_FILTER10_rst,
+            BRAM_FILTER10_clk => BRAM_FILTER10_clk,
+
+            BRAM_FILTER11_addr => BRAM_FILTER11_addr,
+            BRAM_FILTER11_din => BRAM_FILTER11_din,
+            BRAM_FILTER11_dout => BRAM_FILTER11_dout,
+            BRAM_FILTER11_en => BRAM_FILTER11_en,
+            BRAM_FILTER11_we => BRAM_FILTER11_we,
+            BRAM_FILTER11_rst => BRAM_FILTER11_rst,
+            BRAM_FILTER11_clk => BRAM_FILTER11_clk,
+
+            BRAM_FILTER12_addr => BRAM_FILTER12_addr,
+            BRAM_FILTER12_din => BRAM_FILTER12_din,
+            BRAM_FILTER12_dout => BRAM_FILTER12_dout,
+            BRAM_FILTER12_en => BRAM_FILTER12_en,
+            BRAM_FILTER12_we => BRAM_FILTER12_we,
+            BRAM_FILTER12_rst => BRAM_FILTER12_rst,
+            BRAM_FILTER12_clk => BRAM_FILTER12_clk,
+
+            BRAM_FILTER13_addr => BRAM_FILTER13_addr,
+            BRAM_FILTER13_din => BRAM_FILTER13_din,
+            BRAM_FILTER13_dout => BRAM_FILTER13_dout,
+            BRAM_FILTER13_en => BRAM_FILTER13_en,
+            BRAM_FILTER13_we => BRAM_FILTER13_we,
+            BRAM_FILTER13_rst => BRAM_FILTER13_rst,
+            BRAM_FILTER13_clk => BRAM_FILTER13_clk,
+
+            BRAM_FILTER14_addr => BRAM_FILTER14_addr,
+            BRAM_FILTER14_din => BRAM_FILTER14_din,
+            BRAM_FILTER14_dout => BRAM_FILTER14_dout,
+            BRAM_FILTER14_en => BRAM_FILTER14_en,
+            BRAM_FILTER14_we => BRAM_FILTER14_we,
+            BRAM_FILTER14_rst => BRAM_FILTER14_rst,
+            BRAM_FILTER14_clk => BRAM_FILTER14_clk,
+
+            BRAM_FILTER15_addr => BRAM_FILTER15_addr,
+            BRAM_FILTER15_din => BRAM_FILTER15_din,
+            BRAM_FILTER15_dout => BRAM_FILTER15_dout,
+            BRAM_FILTER15_en => BRAM_FILTER15_en,
+            BRAM_FILTER15_we => BRAM_FILTER15_we,
+            BRAM_FILTER15_rst => BRAM_FILTER15_rst,
+            BRAM_FILTER15_clk => BRAM_FILTER15_clk,
+
+            BRAM_FILTER16_addr => BRAM_FILTER16_addr,
+            BRAM_FILTER16_din => BRAM_FILTER16_din,
+            BRAM_FILTER16_dout => BRAM_FILTER16_dout,
+            BRAM_FILTER16_en => BRAM_FILTER16_en,
+            BRAM_FILTER16_we => BRAM_FILTER16_we,
+            BRAM_FILTER16_rst => BRAM_FILTER16_rst,
+            BRAM_FILTER16_clk => BRAM_FILTER16_clk,
+
+            BRAM_FILTER17_addr => BRAM_FILTER17_addr,
+            BRAM_FILTER17_din => BRAM_FILTER17_din,
+            BRAM_FILTER17_dout => BRAM_FILTER17_dout,
+            BRAM_FILTER17_en => BRAM_FILTER17_en,
+            BRAM_FILTER17_we => BRAM_FILTER17_we,
+            BRAM_FILTER17_rst => BRAM_FILTER17_rst,
+            BRAM_FILTER17_clk => BRAM_FILTER17_clk,
+
+            BRAM_FILTER18_addr => BRAM_FILTER18_addr,
+            BRAM_FILTER18_din => BRAM_FILTER18_din,
+            BRAM_FILTER18_dout => BRAM_FILTER18_dout,
+            BRAM_FILTER18_en => BRAM_FILTER18_en,
+            BRAM_FILTER18_we => BRAM_FILTER18_we,
+            BRAM_FILTER18_rst => BRAM_FILTER18_rst,
+            BRAM_FILTER18_clk => BRAM_FILTER18_clk,
+
+            BRAM_FILTER19_addr => BRAM_FILTER19_addr,
+            BRAM_FILTER19_din => BRAM_FILTER19_din,
+            BRAM_FILTER19_dout => BRAM_FILTER19_dout,
+            BRAM_FILTER19_en => BRAM_FILTER19_en,
+            BRAM_FILTER19_we => BRAM_FILTER19_we,
+            BRAM_FILTER19_rst => BRAM_FILTER19_rst,
+            BRAM_FILTER19_clk => BRAM_FILTER19_clk,
+
+            BRAM_FILTER20_addr => BRAM_FILTER20_addr,
+            BRAM_FILTER20_din => BRAM_FILTER20_din,
+            BRAM_FILTER20_dout => BRAM_FILTER20_dout,
+            BRAM_FILTER20_en => BRAM_FILTER20_en,
+            BRAM_FILTER20_we => BRAM_FILTER20_we,
+            BRAM_FILTER20_rst => BRAM_FILTER20_rst,
+            BRAM_FILTER20_clk => BRAM_FILTER20_clk,
+
+            BRAM_FILTER21_addr => BRAM_FILTER21_addr,
+            BRAM_FILTER21_din => BRAM_FILTER21_din,
+            BRAM_FILTER21_dout => BRAM_FILTER21_dout,
+            BRAM_FILTER21_en => BRAM_FILTER21_en,
+            BRAM_FILTER21_we => BRAM_FILTER21_we,
+            BRAM_FILTER21_rst => BRAM_FILTER21_rst,
+            BRAM_FILTER21_clk => BRAM_FILTER21_clk,
+
+            BRAM_FILTER22_addr => BRAM_FILTER22_addr,
+            BRAM_FILTER22_din => BRAM_FILTER22_din,
+            BRAM_FILTER22_dout => BRAM_FILTER22_dout,
+            BRAM_FILTER22_en => BRAM_FILTER22_en,
+            BRAM_FILTER22_we => BRAM_FILTER22_we,
+            BRAM_FILTER22_rst => BRAM_FILTER22_rst,
+            BRAM_FILTER22_clk => BRAM_FILTER22_clk,
+
+            BRAM_FILTER23_addr => BRAM_FILTER23_addr,
+            BRAM_FILTER23_din => BRAM_FILTER23_din,
+            BRAM_FILTER23_dout => BRAM_FILTER23_dout,
+            BRAM_FILTER23_en => BRAM_FILTER23_en,
+            BRAM_FILTER23_we => BRAM_FILTER23_we,
+            BRAM_FILTER23_rst => BRAM_FILTER23_rst,
+            BRAM_FILTER23_clk => BRAM_FILTER23_clk,
+
+            BRAM_FILTER24_addr => BRAM_FILTER24_addr,
+            BRAM_FILTER24_din => BRAM_FILTER24_din,
+            BRAM_FILTER24_dout => BRAM_FILTER24_dout,
+            BRAM_FILTER24_en => BRAM_FILTER24_en,
+            BRAM_FILTER24_we => BRAM_FILTER24_we,
+            BRAM_FILTER24_rst => BRAM_FILTER24_rst,
+            BRAM_FILTER24_clk => BRAM_FILTER24_clk,
+
+            BRAM_FILTER25_addr => BRAM_FILTER25_addr,
+            BRAM_FILTER25_din => BRAM_FILTER25_din,
+            BRAM_FILTER25_dout => BRAM_FILTER25_dout,
+            BRAM_FILTER25_en => BRAM_FILTER25_en,
+            BRAM_FILTER25_we => BRAM_FILTER25_we,
+            BRAM_FILTER25_rst => BRAM_FILTER25_rst,
+            BRAM_FILTER25_clk => BRAM_FILTER25_clk,
+
+            BRAM_FILTER26_addr => BRAM_FILTER26_addr,
+            BRAM_FILTER26_din => BRAM_FILTER26_din,
+            BRAM_FILTER26_dout => BRAM_FILTER26_dout,
+            BRAM_FILTER26_en => BRAM_FILTER26_en,
+            BRAM_FILTER26_we => BRAM_FILTER26_we,
+            BRAM_FILTER26_rst => BRAM_FILTER26_rst,
+            BRAM_FILTER26_clk => BRAM_FILTER26_clk,
+
+            BRAM_FILTER27_addr => BRAM_FILTER27_addr,
+            BRAM_FILTER27_din => BRAM_FILTER27_din,
+            BRAM_FILTER27_dout => BRAM_FILTER27_dout,
+            BRAM_FILTER27_en => BRAM_FILTER27_en,
+            BRAM_FILTER27_we => BRAM_FILTER27_we,
+            BRAM_FILTER27_rst => BRAM_FILTER27_rst,
+            BRAM_FILTER27_clk => BRAM_FILTER27_clk,
+
+            BRAM_FILTER28_addr => BRAM_FILTER28_addr,
+            BRAM_FILTER28_din => BRAM_FILTER28_din,
+            BRAM_FILTER28_dout => BRAM_FILTER28_dout,
+            BRAM_FILTER28_en => BRAM_FILTER28_en,
+            BRAM_FILTER28_we => BRAM_FILTER28_we,
+            BRAM_FILTER28_rst => BRAM_FILTER28_rst,
+            BRAM_FILTER28_clk => BRAM_FILTER28_clk,
+
+            BRAM_FILTER29_addr => BRAM_FILTER29_addr,
+            BRAM_FILTER29_din => BRAM_FILTER29_din,
+            BRAM_FILTER29_dout => BRAM_FILTER29_dout,
+            BRAM_FILTER29_en => BRAM_FILTER29_en,
+            BRAM_FILTER29_we => BRAM_FILTER29_we,
+            BRAM_FILTER29_rst => BRAM_FILTER29_rst,
+            BRAM_FILTER29_clk => BRAM_FILTER29_clk,
+
+            BRAM_FILTER30_addr => BRAM_FILTER30_addr,
+            BRAM_FILTER30_din => BRAM_FILTER30_din,
+            BRAM_FILTER30_dout => BRAM_FILTER30_dout,
+            BRAM_FILTER30_en => BRAM_FILTER30_en,
+            BRAM_FILTER30_we => BRAM_FILTER30_we,
+            BRAM_FILTER30_rst => BRAM_FILTER30_rst,
+            BRAM_FILTER30_clk => BRAM_FILTER30_clk,
+
+            BRAM_FILTER31_addr => BRAM_FILTER31_addr,
+            BRAM_FILTER31_din => BRAM_FILTER31_din,
+            BRAM_FILTER31_dout => BRAM_FILTER31_dout,
+            BRAM_FILTER31_en => BRAM_FILTER31_en,
+            BRAM_FILTER31_we => BRAM_FILTER31_we,
+            BRAM_FILTER31_rst => BRAM_FILTER31_rst,
+            BRAM_FILTER31_clk => BRAM_FILTER31_clk,
+
+            BRAM_FILTER32_addr => BRAM_FILTER32_addr,
+            BRAM_FILTER32_din => BRAM_FILTER32_din,
+            BRAM_FILTER32_dout => BRAM_FILTER32_dout,
+            BRAM_FILTER32_en => BRAM_FILTER32_en,
+            BRAM_FILTER32_we => BRAM_FILTER32_we,
+            BRAM_FILTER32_rst => BRAM_FILTER32_rst,
+            BRAM_FILTER32_clk => BRAM_FILTER32_clk,
+
+            BRAM_FILTER33_addr => BRAM_FILTER33_addr,
+            BRAM_FILTER33_din => BRAM_FILTER33_din,
+            BRAM_FILTER33_dout => BRAM_FILTER33_dout,
+            BRAM_FILTER33_en => BRAM_FILTER33_en,
+            BRAM_FILTER33_we => BRAM_FILTER33_we,
+            BRAM_FILTER33_rst => BRAM_FILTER33_rst,
+            BRAM_FILTER33_clk => BRAM_FILTER33_clk,
+
+            BRAM_FILTER34_addr => BRAM_FILTER34_addr,
+            BRAM_FILTER34_din => BRAM_FILTER34_din,
+            BRAM_FILTER34_dout => BRAM_FILTER34_dout,
+            BRAM_FILTER34_en => BRAM_FILTER34_en,
+            BRAM_FILTER34_we => BRAM_FILTER34_we,
+            BRAM_FILTER34_rst => BRAM_FILTER34_rst,
+            BRAM_FILTER34_clk => BRAM_FILTER34_clk,
+
+            BRAM_FILTER35_addr => BRAM_FILTER35_addr,
+            BRAM_FILTER35_din => BRAM_FILTER35_din,
+            BRAM_FILTER35_dout => BRAM_FILTER35_dout,
+            BRAM_FILTER35_en => BRAM_FILTER35_en,
+            BRAM_FILTER35_we => BRAM_FILTER35_we,
+            BRAM_FILTER35_rst => BRAM_FILTER35_rst,
+            BRAM_FILTER35_clk => BRAM_FILTER35_clk,
+
+            BRAM_FILTER36_addr => BRAM_FILTER36_addr,
+            BRAM_FILTER36_din => BRAM_FILTER36_din,
+            BRAM_FILTER36_dout => BRAM_FILTER36_dout,
+            BRAM_FILTER36_en => BRAM_FILTER36_en,
+            BRAM_FILTER36_we => BRAM_FILTER36_we,
+            BRAM_FILTER36_rst => BRAM_FILTER36_rst,
+            BRAM_FILTER36_clk => BRAM_FILTER36_clk,
+
+            BRAM_FILTER37_addr => BRAM_FILTER37_addr,
+            BRAM_FILTER37_din => BRAM_FILTER37_din,
+            BRAM_FILTER37_dout => BRAM_FILTER37_dout,
+            BRAM_FILTER37_en => BRAM_FILTER37_en,
+            BRAM_FILTER37_we => BRAM_FILTER37_we,
+            BRAM_FILTER37_rst => BRAM_FILTER37_rst,
+            BRAM_FILTER37_clk => BRAM_FILTER37_clk,
+
+            BRAM_FILTER38_addr => BRAM_FILTER38_addr,
+            BRAM_FILTER38_din => BRAM_FILTER38_din,
+            BRAM_FILTER38_dout => BRAM_FILTER38_dout,
+            BRAM_FILTER38_en => BRAM_FILTER38_en,
+            BRAM_FILTER38_we => BRAM_FILTER38_we,
+            BRAM_FILTER38_rst => BRAM_FILTER38_rst,
+            BRAM_FILTER38_clk => BRAM_FILTER38_clk,
+
+            BRAM_FILTER39_addr => BRAM_FILTER39_addr,
+            BRAM_FILTER39_din => BRAM_FILTER39_din,
+            BRAM_FILTER39_dout => BRAM_FILTER39_dout,
+            BRAM_FILTER39_en => BRAM_FILTER39_en,
+            BRAM_FILTER39_we => BRAM_FILTER39_we,
+            BRAM_FILTER39_rst => BRAM_FILTER39_rst,
+            BRAM_FILTER39_clk => BRAM_FILTER39_clk,
+
+            BRAM_FILTER40_addr => BRAM_FILTER40_addr,
+            BRAM_FILTER40_din => BRAM_FILTER40_din,
+            BRAM_FILTER40_dout => BRAM_FILTER40_dout,
+            BRAM_FILTER40_en => BRAM_FILTER40_en,
+            BRAM_FILTER40_we => BRAM_FILTER40_we,
+            BRAM_FILTER40_rst => BRAM_FILTER40_rst,
+            BRAM_FILTER40_clk => BRAM_FILTER40_clk,
+
+            BRAM_FILTER41_addr => BRAM_FILTER41_addr,
+            BRAM_FILTER41_din => BRAM_FILTER41_din,
+            BRAM_FILTER41_dout => BRAM_FILTER41_dout,
+            BRAM_FILTER41_en => BRAM_FILTER41_en,
+            BRAM_FILTER41_we => BRAM_FILTER41_we,
+            BRAM_FILTER41_rst => BRAM_FILTER41_rst,
+            BRAM_FILTER41_clk => BRAM_FILTER41_clk,
+
+            BRAM_FILTER42_addr => BRAM_FILTER42_addr,
+            BRAM_FILTER42_din => BRAM_FILTER42_din,
+            BRAM_FILTER42_dout => BRAM_FILTER42_dout,
+            BRAM_FILTER42_en => BRAM_FILTER42_en,
+            BRAM_FILTER42_we => BRAM_FILTER42_we,
+            BRAM_FILTER42_rst => BRAM_FILTER42_rst,
+            BRAM_FILTER42_clk => BRAM_FILTER42_clk,
+
+            BRAM_FILTER43_addr => BRAM_FILTER43_addr,
+            BRAM_FILTER43_din => BRAM_FILTER43_din,
+            BRAM_FILTER43_dout => BRAM_FILTER43_dout,
+            BRAM_FILTER43_en => BRAM_FILTER43_en,
+            BRAM_FILTER43_we => BRAM_FILTER43_we,
+            BRAM_FILTER43_rst => BRAM_FILTER43_rst,
+            BRAM_FILTER43_clk => BRAM_FILTER43_clk,
+
+            BRAM_FILTER44_addr => BRAM_FILTER44_addr,
+            BRAM_FILTER44_din => BRAM_FILTER44_din,
+            BRAM_FILTER44_dout => BRAM_FILTER44_dout,
+            BRAM_FILTER44_en => BRAM_FILTER44_en,
+            BRAM_FILTER44_we => BRAM_FILTER44_we,
+            BRAM_FILTER44_rst => BRAM_FILTER44_rst,
+            BRAM_FILTER44_clk => BRAM_FILTER44_clk,
+
+            BRAM_FILTER45_addr => BRAM_FILTER45_addr,
+            BRAM_FILTER45_din => BRAM_FILTER45_din,
+            BRAM_FILTER45_dout => BRAM_FILTER45_dout,
+            BRAM_FILTER45_en => BRAM_FILTER45_en,
+            BRAM_FILTER45_we => BRAM_FILTER45_we,
+            BRAM_FILTER45_rst => BRAM_FILTER45_rst,
+            BRAM_FILTER45_clk => BRAM_FILTER45_clk,
+
+            BRAM_FILTER46_addr => BRAM_FILTER46_addr,
+            BRAM_FILTER46_din => BRAM_FILTER46_din,
+            BRAM_FILTER46_dout => BRAM_FILTER46_dout,
+            BRAM_FILTER46_en => BRAM_FILTER46_en,
+            BRAM_FILTER46_we => BRAM_FILTER46_we,
+            BRAM_FILTER46_rst => BRAM_FILTER46_rst,
+            BRAM_FILTER46_clk => BRAM_FILTER46_clk,
+
+            BRAM_FILTER47_addr => BRAM_FILTER47_addr,
+            BRAM_FILTER47_din => BRAM_FILTER47_din,
+            BRAM_FILTER47_dout => BRAM_FILTER47_dout,
+            BRAM_FILTER47_en => BRAM_FILTER47_en,
+            BRAM_FILTER47_we => BRAM_FILTER47_we,
+            BRAM_FILTER47_rst => BRAM_FILTER47_rst,
+            BRAM_FILTER47_clk => BRAM_FILTER47_clk,
+
+            BRAM_FILTER48_addr => BRAM_FILTER48_addr,
+            BRAM_FILTER48_din => BRAM_FILTER48_din,
+            BRAM_FILTER48_dout => BRAM_FILTER48_dout,
+            BRAM_FILTER48_en => BRAM_FILTER48_en,
+            BRAM_FILTER48_we => BRAM_FILTER48_we,
+            BRAM_FILTER48_rst => BRAM_FILTER48_rst,
+            BRAM_FILTER48_clk => BRAM_FILTER48_clk,
+
+            BRAM_FILTER49_addr => BRAM_FILTER49_addr,
+            BRAM_FILTER49_din => BRAM_FILTER49_din,
+            BRAM_FILTER49_dout => BRAM_FILTER49_dout,
+            BRAM_FILTER49_en => BRAM_FILTER49_en,
+            BRAM_FILTER49_we => BRAM_FILTER49_we,
+            BRAM_FILTER49_rst => BRAM_FILTER49_rst,
+            BRAM_FILTER49_clk => BRAM_FILTER49_clk,
+
+            BRAM_FILTER50_addr => BRAM_FILTER50_addr,
+            BRAM_FILTER50_din => BRAM_FILTER50_din,
+            BRAM_FILTER50_dout => BRAM_FILTER50_dout,
+            BRAM_FILTER50_en => BRAM_FILTER50_en,
+            BRAM_FILTER50_we => BRAM_FILTER50_we,
+            BRAM_FILTER50_rst => BRAM_FILTER50_rst,
+            BRAM_FILTER50_clk => BRAM_FILTER50_clk,
+
+            BRAM_FILTER51_addr => BRAM_FILTER51_addr,
+            BRAM_FILTER51_din => BRAM_FILTER51_din,
+            BRAM_FILTER51_dout => BRAM_FILTER51_dout,
+            BRAM_FILTER51_en => BRAM_FILTER51_en,
+            BRAM_FILTER51_we => BRAM_FILTER51_we,
+            BRAM_FILTER51_rst => BRAM_FILTER51_rst,
+            BRAM_FILTER51_clk => BRAM_FILTER51_clk,
+
+            BRAM_FILTER52_addr => BRAM_FILTER52_addr,
+            BRAM_FILTER52_din => BRAM_FILTER52_din,
+            BRAM_FILTER52_dout => BRAM_FILTER52_dout,
+            BRAM_FILTER52_en => BRAM_FILTER52_en,
+            BRAM_FILTER52_we => BRAM_FILTER52_we,
+            BRAM_FILTER52_rst => BRAM_FILTER52_rst,
+            BRAM_FILTER52_clk => BRAM_FILTER52_clk,
+
+            BRAM_FILTER53_addr => BRAM_FILTER53_addr,
+            BRAM_FILTER53_din => BRAM_FILTER53_din,
+            BRAM_FILTER53_dout => BRAM_FILTER53_dout,
+            BRAM_FILTER53_en => BRAM_FILTER53_en,
+            BRAM_FILTER53_we => BRAM_FILTER53_we,
+            BRAM_FILTER53_rst => BRAM_FILTER53_rst,
+            BRAM_FILTER53_clk => BRAM_FILTER53_clk,
+
+            BRAM_FILTER54_addr => BRAM_FILTER54_addr,
+            BRAM_FILTER54_din => BRAM_FILTER54_din,
+            BRAM_FILTER54_dout => BRAM_FILTER54_dout,
+            BRAM_FILTER54_en => BRAM_FILTER54_en,
+            BRAM_FILTER54_we => BRAM_FILTER54_we,
+            BRAM_FILTER54_rst => BRAM_FILTER54_rst,
+            BRAM_FILTER54_clk => BRAM_FILTER54_clk,
+
+            BRAM_FILTER55_addr => BRAM_FILTER55_addr,
+            BRAM_FILTER55_din => BRAM_FILTER55_din,
+            BRAM_FILTER55_dout => BRAM_FILTER55_dout,
+            BRAM_FILTER55_en => BRAM_FILTER55_en,
+            BRAM_FILTER55_we => BRAM_FILTER55_we,
+            BRAM_FILTER55_rst => BRAM_FILTER55_rst,
+            BRAM_FILTER55_clk => BRAM_FILTER55_clk,
+
+            BRAM_FILTER56_addr => BRAM_FILTER56_addr,
+            BRAM_FILTER56_din => BRAM_FILTER56_din,
+            BRAM_FILTER56_dout => BRAM_FILTER56_dout,
+            BRAM_FILTER56_en => BRAM_FILTER56_en,
+            BRAM_FILTER56_we => BRAM_FILTER56_we,
+            BRAM_FILTER56_rst => BRAM_FILTER56_rst,
+            BRAM_FILTER56_clk => BRAM_FILTER56_clk,
+
+            BRAM_FILTER57_addr => BRAM_FILTER57_addr,
+            BRAM_FILTER57_din => BRAM_FILTER57_din,
+            BRAM_FILTER57_dout => BRAM_FILTER57_dout,
+            BRAM_FILTER57_en => BRAM_FILTER57_en,
+            BRAM_FILTER57_we => BRAM_FILTER57_we,
+            BRAM_FILTER57_rst => BRAM_FILTER57_rst,
+            BRAM_FILTER57_clk => BRAM_FILTER57_clk,
+
+            BRAM_FILTER58_addr => BRAM_FILTER58_addr,
+            BRAM_FILTER58_din => BRAM_FILTER58_din,
+            BRAM_FILTER58_dout => BRAM_FILTER58_dout,
+            BRAM_FILTER58_en => BRAM_FILTER58_en,
+            BRAM_FILTER58_we => BRAM_FILTER58_we,
+            BRAM_FILTER58_rst => BRAM_FILTER58_rst,
+            BRAM_FILTER58_clk => BRAM_FILTER58_clk,
+
+            BRAM_FILTER59_addr => BRAM_FILTER59_addr,
+            BRAM_FILTER59_din => BRAM_FILTER59_din,
+            BRAM_FILTER59_dout => BRAM_FILTER59_dout,
+            BRAM_FILTER59_en => BRAM_FILTER59_en,
+            BRAM_FILTER59_we => BRAM_FILTER59_we,
+            BRAM_FILTER59_rst => BRAM_FILTER59_rst,
+            BRAM_FILTER59_clk => BRAM_FILTER59_clk,
+
+            BRAM_FILTER60_addr => BRAM_FILTER60_addr,
+            BRAM_FILTER60_din => BRAM_FILTER60_din,
+            BRAM_FILTER60_dout => BRAM_FILTER60_dout,
+            BRAM_FILTER60_en => BRAM_FILTER60_en,
+            BRAM_FILTER60_we => BRAM_FILTER60_we,
+            BRAM_FILTER60_rst => BRAM_FILTER60_rst,
+            BRAM_FILTER60_clk => BRAM_FILTER60_clk,
+
+            BRAM_FILTER61_addr => BRAM_FILTER61_addr,
+            BRAM_FILTER61_din => BRAM_FILTER61_din,
+            BRAM_FILTER61_dout => BRAM_FILTER61_dout,
+            BRAM_FILTER61_en => BRAM_FILTER61_en,
+            BRAM_FILTER61_we => BRAM_FILTER61_we,
+            BRAM_FILTER61_rst => BRAM_FILTER61_rst,
+            BRAM_FILTER61_clk => BRAM_FILTER61_clk,
+
+            BRAM_FILTER62_addr => BRAM_FILTER62_addr,
+            BRAM_FILTER62_din => BRAM_FILTER62_din,
+            BRAM_FILTER62_dout => BRAM_FILTER62_dout,
+            BRAM_FILTER62_en => BRAM_FILTER62_en,
+            BRAM_FILTER62_we => BRAM_FILTER62_we,
+            BRAM_FILTER62_rst => BRAM_FILTER62_rst,
+            BRAM_FILTER62_clk => BRAM_FILTER62_clk,
+
+            BRAM_FILTER63_addr => BRAM_FILTER63_addr,
+            BRAM_FILTER63_din => BRAM_FILTER63_din,
+            BRAM_FILTER63_dout => BRAM_FILTER63_dout,
+            BRAM_FILTER63_en => BRAM_FILTER63_en,
+            BRAM_FILTER63_we => BRAM_FILTER63_we,
+            BRAM_FILTER63_rst => BRAM_FILTER63_rst,
+            BRAM_FILTER63_clk => BRAM_FILTER63_clk,
 
             BRAM_OUTPUT_addr => BRAM_OUTPUT_addr,
             BRAM_OUTPUT_din => BRAM_OUTPUT_din,
@@ -1408,39 +2068,39 @@ begin
             TEST_s_index_gen_m_axis_tlast => open,
             TEST_s_index_gen_m_axis_tvalid => open,
 
-            TEST_s_mac0_s_axis_tready => open,
-            TEST_s_mac0_s_axis_tdata => open,
-            TEST_s_mac0_s_axis_tlast => open,
-            TEST_s_mac0_s_axis_tvalid => open,
-            TEST_s_mac1_s_axis_tready => open,
-            TEST_s_mac1_s_axis_tdata => open,
-            TEST_s_mac1_s_axis_tlast => open,
-            TEST_s_mac1_s_axis_tvalid => open,
-            TEST_s_mac2_s_axis_tready => open,
-            TEST_s_mac2_s_axis_tdata => open,
-            TEST_s_mac2_s_axis_tlast => open,
-            TEST_s_mac2_s_axis_tvalid => open,
-            TEST_s_mac3_s_axis_tready => open,
-            TEST_s_mac3_s_axis_tdata => open,
-            TEST_s_mac3_s_axis_tlast => open,
-            TEST_s_mac3_s_axis_tvalid => open,
+            TEST_s_mac00_s_axis_tready => open,
+            TEST_s_mac00_s_axis_tdata => open,
+            TEST_s_mac00_s_axis_tlast => open,
+            TEST_s_mac00_s_axis_tvalid => open,
+            TEST_s_mac01_s_axis_tready => open,
+            TEST_s_mac01_s_axis_tdata => open,
+            TEST_s_mac01_s_axis_tlast => open,
+            TEST_s_mac01_s_axis_tvalid => open,
+            TEST_s_mac02_s_axis_tready => open,
+            TEST_s_mac02_s_axis_tdata => open,
+            TEST_s_mac02_s_axis_tlast => open,
+            TEST_s_mac02_s_axis_tvalid => open,
+            TEST_s_mac03_s_axis_tready => open,
+            TEST_s_mac03_s_axis_tdata => open,
+            TEST_s_mac03_s_axis_tlast => open,
+            TEST_s_mac03_s_axis_tvalid => open,
 
-            TEST_s_mac0_m_axis_tready => open,
-            TEST_s_mac0_m_axis_tdata => open,
-            TEST_s_mac0_m_axis_tlast => open,
-            TEST_s_mac0_m_axis_tvalid => open,
-            TEST_s_mac1_m_axis_tready => open,
-            TEST_s_mac1_m_axis_tdata => open,
-            TEST_s_mac1_m_axis_tlast => open,
-            TEST_s_mac1_m_axis_tvalid => open,
-            TEST_s_mac2_m_axis_tready => open,
-            TEST_s_mac2_m_axis_tdata => open,
-            TEST_s_mac2_m_axis_tlast => open,
-            TEST_s_mac2_m_axis_tvalid => open,
-            TEST_s_mac3_m_axis_tready => open,
-            TEST_s_mac3_m_axis_tdata => open,
-            TEST_s_mac3_m_axis_tlast => open,
-            TEST_s_mac3_m_axis_tvalid => open,
+            TEST_s_mac00_m_axis_tready => open,
+            TEST_s_mac00_m_axis_tdata => open,
+            TEST_s_mac00_m_axis_tlast => open,
+            TEST_s_mac00_m_axis_tvalid => open,
+            TEST_s_mac01_m_axis_tready => open,
+            TEST_s_mac01_m_axis_tdata => open,
+            TEST_s_mac01_m_axis_tlast => open,
+            TEST_s_mac01_m_axis_tvalid => open,
+            TEST_s_mac02_m_axis_tready => open,
+            TEST_s_mac02_m_axis_tdata => open,
+            TEST_s_mac02_m_axis_tlast => open,
+            TEST_s_mac02_m_axis_tvalid => open,
+            TEST_s_mac03_m_axis_tready => open,
+            TEST_s_mac03_m_axis_tdata => open,
+            TEST_s_mac03_m_axis_tlast => open,
+            TEST_s_mac03_m_axis_tvalid => open,
 
             TEST_s_out_combiner_m_axis_tready => open,
             TEST_s_out_combiner_m_axis_tdata => open,

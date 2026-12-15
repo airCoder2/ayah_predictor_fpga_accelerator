@@ -33,7 +33,6 @@ entity output_storage is
         BRAM_rst : out std_logic;
         BRAM_clk : out std_logic;
 
-        max_pooling : in std_logic;
         elements_per_channel : in std_logic_vector(ADDR_WIDTH-1 downto 0);
         output_w : in std_logic_vector(DIM_WIDTH-1 downto 0);
         output_h : in std_logic_vector(DIM_WIDTH-1 downto 0);
@@ -133,23 +132,13 @@ begin
             when READ =>
                 S_AXIS_TREADY <= '0';
                 -- we are just adding s_output_idx rather than leaving out the last 2 bits, because BRAM is set to byte supporting mode
-                if (max_pooling = '0') then
+                -- this is the address in bytes
+                BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
+                                  s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
 
-                    -- this is the address in bytes
-                    BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                      s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
-
-                    -- the way that the testbench wants me to output stuff
-                    -- it wants address to be the first byte of the word that I am trying to acess
-                    BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-
-                    --BRAM_addr  <= std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                    --              s_output_idx(DIM_WIDTH-1 downto 2) + unsigned(initial_offset), BRAM_addr'length));
-                else
-                    BRAM_byte_addr  := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                       s_output_idx(DIM_WIDTH-1 downto 1) + unsigned(initial_offset), BRAM_addr'length));
-                    BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-                end if;
+                -- the way that the testbench wants me to output stuff
+                -- it wants address to be the first byte of the word that I am trying to acess
+                BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
                                            
                 next_state <= WRITE;
 
@@ -157,55 +146,21 @@ begin
                 -- since we are writing the entire thing back, we can safely put all of them to 1
                 BRAM_we <= "1111";
 
-                if (max_pooling = '0') then
-                    -- this is the address in bytes
-                    BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                      s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
+                -- this is the address in bytes
+                BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
+                                  s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
 
-                    -- the way that the testbench wants me to output stuff
-                    -- it wants address to be the first byte of the word that I am trying to acess
-                    BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-                else
-                    BRAM_byte_addr  := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                       s_output_idx(DIM_WIDTH-1 downto 1) + unsigned(initial_offset), BRAM_addr'length));
-                    BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-                end if;
+                -- the way that the testbench wants me to output stuff
+                -- it wants address to be the first byte of the word that I am trying to acess
+                BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
 
                 -- This tells us which byte we should be modifying
-                if (max_pooling = '0') then
-                    case s_output_idx(1 downto 0) is
-                        when "00"   => BRAM_din <= BRAM_dout(31 downto 8)  & s_data;
-                        when "01"   => BRAM_din <= BRAM_dout(31 downto 16) & s_data & BRAM_dout(7 downto 0);
-                        when "10"   => BRAM_din <= BRAM_dout(31 downto 24) & s_data & BRAM_dout(15 downto 0);
-                        when others => BRAM_din <= s_data & BRAM_dout(23 downto 0);
-                    end case;
-                else
-                    if (s_oh(0) = '0' and s_ow(0) = '0') then -- if this is the first one
-                        case s_output_idx(2 downto 0) is
-                            when "000"   => BRAM_din <= BRAM_dout(31 downto 8) & s_data;
-                            when "010"   => BRAM_din <= BRAM_dout(31 downto 16) & s_data & BRAM_dout(7 downto 0);
-                            when "100"   => BRAM_din <= BRAM_dout(31 downto 24) & s_data & BRAM_dout(15 downto 0);
-                            when "110"   => BRAM_din <= s_data & BRAM_dout(23 downto 0);
-                            when others  => BRAM_din <= (others => '0');
-                        end case;
-                    else
-                        case s_output_idx(2 downto 0) is
-                            when "000" | "001"   => BRAM_din <= BRAM_dout(31 downto 8) & std_logic_vector(maximum(signed(BRAM_dout(7 downto 0)), signed(s_data)));
-
-                            when "010" | "011"   => BRAM_din <= BRAM_dout(31 downto 16) & std_logic_vector(maximum(signed(BRAM_dout(15 downto 8)), signed(s_data)))
-                                                                & BRAM_dout(7 downto 0);
-
-                            when "100" | "101"   => BRAM_din <= BRAM_dout(31 downto 24) & std_logic_vector(maximum(signed(BRAM_dout(23 downto 16)), signed(s_data)))
-                                                                & BRAM_dout(15 downto 0);
-
-                            when "110" | "111"   => BRAM_din <= std_logic_vector(maximum(signed(BRAM_dout(31 downto 24)), signed(s_data))) 
-                                                                & BRAM_dout(23 downto 0);
-                            when others          => BRAM_din <= (others => '0');
-                        end case;
-                        
-                    end if;
-
-                end if;
+                case s_output_idx(1 downto 0) is
+                    when "00"   => BRAM_din <= BRAM_dout(31 downto 8)  & s_data;
+                    when "01"   => BRAM_din <= BRAM_dout(31 downto 16) & s_data & BRAM_dout(7 downto 0);
+                    when "10"   => BRAM_din <= BRAM_dout(31 downto 24) & s_data & BRAM_dout(15 downto 0);
+                    when others => BRAM_din <= s_data & BRAM_dout(23 downto 0);
+                end case;
 
                 next_state <= IDLE;
 
@@ -241,10 +196,10 @@ begin
                 end if;
 
                 -- Action on BUSY -> IDLE transition (Count increments once)
-                if (current_state = WRITE and next_state = IDLE and s_tid = "11") then
+                if (current_state = WRITE and next_state = IDLE and s_tid = "111111") then
 
                     -- I have to think about this. Because it might be possible that I have to set it 
-                    -- when transitioning from READ to WRITE with tid = 11 if I want mark complete to be 1
+                    -- when transitioning from READ to WRITE with tid = 111111 if I want mark complete to be 1
                     -- during the last write
                     if (s_oh = unsigned(output_h) - 1) then
                         if (s_ow = unsigned(output_w) - 1) then
@@ -259,9 +214,6 @@ begin
                     if(s_ow = unsigned(output_w) - 1) then
                         s_ow <= (others => '0');
                         s_oh <= s_oh + 1;
-                        if(s_oh(0) = '0' and max_pooling = '1') then -- if max pooling and s_oh is even then roll back the index
-                            s_output_idx <= resize((s_output_idx - unsigned(output_w) + 1), s_output_idx'length); -- get us to the beginning of the row
-                    end if;
                     end if;
 
 

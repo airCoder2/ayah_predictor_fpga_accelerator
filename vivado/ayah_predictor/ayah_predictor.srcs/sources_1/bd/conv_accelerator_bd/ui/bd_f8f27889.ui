@@ -1,0 +1,68 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.0890125",
+   "Default View_TopLeft":"-6033,-22",
+   "ExpandedHierarchyInLayout":"",
+   "PinnedBlocks":"/bram/FILTERS/bram_filter_0|/bram/FILTERS/bram_filter_1|/bram/FILTERS/bram_filter_2|/bram/FILTERS/bram_filter_3|/bram/FILTERS/bram_filter_4|/bram/FILTERS/bram_filter_5|/bram/FILTERS/bram_filter_6|/bram/FILTERS/bram_filter_7|/bram/FILTERS/bram_filter_8|/bram/FILTERS/bram_filter_9|/bram/FILTERS/bram_filter_10|/bram/FILTERS/bram_filter_11|/bram/FILTERS/bram_filter_12|/bram/FILTERS/bram_filter_13|/bram/FILTERS/bram_filter_14|/bram/FILTERS/bram_filter_15|/bram/FILTERS/bram_filter_16|/bram/FILTERS/bram_filter_17|/bram/FILTERS/bram_filter_18|/bram/FILTERS/bram_filter_19|/bram/FILTERS/bram_filter_20|/bram/FILTERS/bram_filter_21|/bram/FILTERS/bram_filter_22|/bram/FILTERS/bram_filter_23|/bram/FILTERS/bram_filter_24|/bram/FILTERS/bram_filter_25|/bram/FILTERS/bram_filter_26|/bram/FILTERS/bram_filter_27|/bram/FILTERS/bram_filter_28|/bram/FILTERS/bram_filter_29|/bram/FILTERS/bram_filter_30|/bram/FILTERS/bram_filter_31|/bram/FILTERS/bram_filter_32|/bram/FILTERS/bram_filter_33|/bram/FILTERS/bram_filter_34|/bram/FILTERS/bram_filter_35|/bram/FILTERS/bram_filter_36|/bram/FILTERS/bram_filter_37|/bram/FILTERS/bram_filter_38|/bram/FILTERS/bram_filter_39|/bram/FILTERS/bram_filter_40|/bram/FILTERS/bram_filter_41|/bram/FILTERS/bram_filter_42|/bram/FILTERS/bram_filter_43|/bram/FILTERS/bram_filter_44|/bram/FILTERS/bram_filter_45|/bram/FILTERS/bram_filter_46|/bram/FILTERS/bram_filter_47|/bram/FILTERS/bram_filter_48|/bram/FILTERS/bram_filter_49|/bram/FILTERS/bram_filter_50|/bram/FILTERS/bram_filter_51|/bram/FILTERS/bram_filter_52|/bram/FILTERS/bram_filter_53|/bram/FILTERS/bram_filter_54|",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
+#  -string -flagsOSRD
+preplace inst bram_filter_0 -pg 1 -lvl 1 -x 1140 -y 64 -defaultsOSRD
+preplace inst bram_filter_1 -pg 1 -lvl 1 -x 1140 -y 200 -defaultsOSRD
+preplace inst bram_filter_2 -pg 1 -lvl 1 -x 1140 -y 330 -defaultsOSRD
+preplace inst bram_filter_3 -pg 1 -lvl 1 -x 1140 -y 460 -defaultsOSRD
+preplace inst bram_filter_4 -pg 1 -lvl 1 -x 1140 -y 590 -defaultsOSRD
+preplace inst bram_filter_5 -pg 1 -lvl 1 -x 1140 -y 720 -defaultsOSRD
+preplace inst bram_filter_6 -pg 1 -lvl 1 -x 1140 -y 850 -defaultsOSRD
+preplace inst bram_filter_7 -pg 1 -lvl 1 -x 1140 -y 980 -defaultsOSRD
+preplace inst bram_filter_8 -pg 1 -lvl 1 -x 1140 -y 1110 -defaultsOSRD
+preplace inst bram_filter_9 -pg 1 -lvl 1 -x 1140 -y 1240 -defaultsOSRD
+preplace inst bram_filter_10 -pg 1 -lvl 1 -x 1140 -y 1370 -defaultsOSRD
+preplace inst bram_filter_11 -pg 1 -lvl 1 -x 1140 -y 1500 -defaultsOSRD
+preplace inst bram_filter_12 -pg 1 -lvl 1 -x 1140 -y 1630 -defaultsOSRD
+preplace inst bram_filter_13 -pg 1 -lvl 1 -x 1140 -y 1760 -defaultsOSRD
+preplace inst bram_filter_14 -pg 1 -lvl 1 -x 1140 -y 1890 -defaultsOSRD
+preplace inst bram_filter_15 -pg 1 -lvl 1 -x 1140 -y 2020 -defaultsOSRD
+preplace inst bram_filter_16 -pg 1 -lvl 1 -x 1140 -y 2150 -defaultsOSRD
+preplace inst bram_filter_17 -pg 1 -lvl 1 -x 1140 -y 2280 -defaultsOSRD
+preplace inst bram_filter_18 -pg 1 -lvl 1 -x 1140 -y 2412 -defaultsOSRD
+preplace inst bram_filter_19 -pg 1 -lvl 1 -x 1140 -y 2550 -defaultsOSRD
+preplace inst bram_filter_20 -pg 1 -lvl 1 -x 1140 -y 2680 -defaultsOSRD
+preplace inst bram_filter_21 -pg 1 -lvl 1 -x 1140 -y 2810 -defaultsOSRD
+preplace inst bram_filter_22 -pg 1 -lvl 1 -x 1140 -y 2940 -defaultsOSRD
+preplace inst bram_filter_23 -pg 1 -lvl 1 -x 1140 -y 3070 -defaultsOSRD
+preplace inst bram_filter_24 -pg 1 -lvl 1 -x 1140 -y 3200 -defaultsOSRD
+preplace inst bram_filter_25 -pg 1 -lvl 1 -x 1140 -y 3330 -defaultsOSRD
+preplace inst bram_filter_26 -pg 1 -lvl 1 -x 1140 -y 3460 -defaultsOSRD
+preplace inst bram_filter_27 -pg 1 -lvl 1 -x 1140 -y 3590 -defaultsOSRD
+preplace inst bram_filter_28 -pg 1 -lvl 1 -x 1140 -y 3720 -defaultsOSRD
+preplace inst bram_filter_29 -pg 1 -lvl 1 -x 1140 -y 3850 -defaultsOSRD
+preplace inst bram_filter_30 -pg 1 -lvl 1 -x 1140 -y 3980 -defaultsOSRD
+preplace inst bram_filter_31 -pg 1 -lvl 1 -x 1140 -y 4110 -defaultsOSRD
+preplace inst bram_filter_32 -pg 1 -lvl 1 -x 1140 -y 4240 -defaultsOSRD
+preplace inst bram_filter_33 -pg 1 -lvl 1 -x 1140 -y 4370 -defaultsOSRD
+preplace inst bram_filter_34 -pg 1 -lvl 1 -x 1140 -y 4500 -defaultsOSRD
+preplace inst bram_filter_35 -pg 1 -lvl 1 -x 1140 -y 4630 -defaultsOSRD
+preplace inst bram_filter_36 -pg 1 -lvl 1 -x 1140 -y 4760 -defaultsOSRD
+preplace inst bram_filter_37 -pg 1 -lvl 1 -x 1140 -y 4890 -defaultsOSRD
+preplace inst bram_filter_38 -pg 1 -lvl 1 -x 1140 -y 5020 -defaultsOSRD
+preplace inst bram_filter_39 -pg 1 -lvl 1 -x 1140 -y 5150 -defaultsOSRD
+preplace inst bram_filter_40 -pg 1 -lvl 1 -x 1140 -y 5280 -defaultsOSRD
+preplace inst bram_filter_41 -pg 1 -lvl 1 -x 1140 -y 5410 -defaultsOSRD
+preplace inst bram_filter_42 -pg 1 -lvl 1 -x 1140 -y 5540 -defaultsOSRD
+preplace inst bram_filter_43 -pg 1 -lvl 1 -x 1140 -y 5670 -defaultsOSRD
+preplace inst bram_filter_44 -pg 1 -lvl 1 -x 1140 -y 5930 -defaultsOSRD
+preplace inst bram_filter_45 -pg 1 -lvl 1 -x 1140 -y 5800 -defaultsOSRD
+preplace inst bram_filter_46 -pg 1 -lvl 1 -x 1140 -y 6060 -defaultsOSRD
+preplace inst bram_filter_47 -pg 1 -lvl 1 -x 1140 -y 6190 -defaultsOSRD
+preplace inst bram_filter_48 -pg 1 -lvl 1 -x 1140 -y 6320 -defaultsOSRD
+preplace inst bram_filter_49 -pg 1 -lvl 1 -x 1140 -y 6450 -defaultsOSRD
+preplace inst bram_filter_50 -pg 1 -lvl 1 -x 1140 -y 6580 -defaultsOSRD
+preplace inst bram_filter_51 -pg 1 -lvl 1 -x 1140 -y 6710 -defaultsOSRD
+preplace inst bram_filter_52 -pg 1 -lvl 1 -x 1140 -y 6840 -defaultsOSRD
+preplace inst bram_filter_53 -pg 1 -lvl 1 -x 1140 -y 6970 -defaultsOSRD
+preplace inst bram_filter_54 -pg 1 -lvl 1 -x 1140 -y 7100 -defaultsOSRD
+levelinfo -pg 1 -10 1140 1350
+pagesize -pg 1 -db -bbox -sgen -10 -20 1350 8690
+"
+}
+0
