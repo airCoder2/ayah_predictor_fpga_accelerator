@@ -84,6 +84,8 @@ cpp_stuff/workspace_file_transfer/
 # Some file
 model/Interactions.txt
 hdl/Hardware_interactions.txt
+cpp_ctuff/Software_Interactions.txt
+cpp_stuff/Software_Interactions.txt
 
 #python stuff
 .venv/*

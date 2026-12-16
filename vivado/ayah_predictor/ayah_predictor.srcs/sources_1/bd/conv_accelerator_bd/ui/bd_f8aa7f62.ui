@@ -1,21 +1,21 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"1.6245",
-   "Default View_TopLeft":"-212,-118",
+   "Default View_ScaleFactor":"0.870548",
+   "Default View_TopLeft":"-449,-379",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
 #  -string -flagsOSRD
-preplace port BRAM_INPUT_DMA_PORT -pg 1 -lvl 0 -x 0 -y 60 -defaultsOSRD
-preplace port BRAM_INPUT_ACCEL_PORT -pg 1 -lvl 0 -x 0 -y 80 -defaultsOSRD
-preplace port accelerator_controls_input_bram -pg 1 -lvl 0 -x 0 -y 100 -defaultsOSRD
-preplace inst bram_mux_0 -pg 1 -lvl 1 -x 180 -y 80 -defaultsOSRD
-preplace inst blk_mem_gen_1 -pg 1 -lvl 2 -x 460 -y 80 -defaultsOSRD
+preplace port BRAM_INPUT_DMA_PORT -pg 1 -lvl 0 -x -60 -y 60 -defaultsOSRD
+preplace port BRAM_INPUT_ACCEL_PORT -pg 1 -lvl 0 -x -60 -y 80 -defaultsOSRD
+preplace port accelerator_controls_input_bram -pg 1 -lvl 0 -x -60 -y 100 -defaultsOSRD
+preplace inst bram_mux_0 -pg 1 -lvl 1 -x 140 -y 80 -defaultsOSRD
+preplace inst blk_mem_gen_1 -pg 1 -lvl 2 -x 420 -y 80 -defaultsOSRD
 preplace netloc sel_1 1 0 1 NJ 100
 preplace netloc bram_mux_0_BRAM_PORT 1 1 1 N 80
 preplace netloc BRAM_PORT0_1 1 0 1 NJ 60
 preplace netloc BRAM_PORT1_1 1 0 1 NJ 80
-levelinfo -pg 1 0 180 460 580
-pagesize -pg 1 -db -bbox -sgen -290 0 580 160
+levelinfo -pg 1 -60 140 420 540
+pagesize -pg 1 -db -bbox -sgen -350 0 540 260
 "
 }
 0

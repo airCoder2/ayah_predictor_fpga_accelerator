@@ -1,10 +1,4 @@
-#include "Utils.h"
-
-namespace ML {
-
-
-
-}  // namespace ML
+#include <cstdint>
 #include <sys/time.h>
 #include <xtime_l.h>
 

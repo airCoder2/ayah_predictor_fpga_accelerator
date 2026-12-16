@@ -29,17 +29,14 @@ entity conv_accelerator is
         -- Configuration values from conv_config unit, or the testbench
         max_pooling : in std_logic;
         relu : in std_logic;
+        skip_requantization : in std_logic;
         filter_w : in std_logic_vector(DIM_WIDTH-1 downto 0);
         filter_h : in std_logic_vector(DIM_WIDTH-1 downto 0);
-        filter_c : in std_logic_vector(DIM_WIDTH-1 downto 0);
         output_w : in std_logic_vector(DIM_WIDTH-1 downto 0);
-        output_h : in std_logic_vector(DIM_WIDTH-1 downto 0);
         input_end_diff_fw : in std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
         input_end_diff_fh : in std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-        input_end_diff_fc : in std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-        input_end_diff_ow : in std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
+        initial_input_offset : in std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
         output_elements_per_channel : in std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
-        output_initial_offset : in std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
         mac00_bias : in std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         mac02_bias : in std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         mac01_bias : in std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
@@ -683,7 +680,7 @@ entity conv_accelerator is
         TEST_s_out_combiner_m_axis_tvalid : out std_logic;
 
         TEST_s_dequantization_m_axis_tready : out std_logic;
-        TEST_s_dequantization_m_axis_tdata : out std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
+        TEST_s_dequantization_m_axis_tdata : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         TEST_s_dequantization_m_axis_tlast : out std_logic;
         TEST_s_dequantization_m_axis_tid : out std_logic_vector(5 downto 0);
         TEST_s_dequantization_m_axis_tvalid : out std_logic;
@@ -1249,7 +1246,7 @@ END COMPONENT;
     signal s_out_combiner_m_axis_tvalid : std_logic;
 
     signal s_dequantization_m_axis_tready : std_logic;
-    signal s_dequantization_m_axis_tdata : std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
+    signal s_dequantization_m_axis_tdata : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_dequantization_m_axis_tlast : std_logic;
     signal s_dequantization_m_axis_tid : std_logic_vector(5 downto 0);
     signal s_dequantization_m_axis_tvalid : std_logic;
@@ -1274,26 +1271,26 @@ END COMPONENT;
     signal debug_conv_complete : std_logic;
 
 
-    attribute mark_debug : string;
-    attribute mark_debug of mac00_debug_S_AXIS_TDATA_AB : signal is "true";
-    attribute mark_debug of mac00_debug_bias_C          : signal is "true";
-    attribute mark_debug of mac00_debug_S_AXIS_TVALID   : signal is "true";
-    attribute mark_debug of mac00_debug_S_AXIS_TREADY   : signal is "true"; -- I wanna see if we are ready every cycle.
-    attribute mark_debug of mac00_debug_S_AXIS_TLAST    : signal is "true"; -- I would like to see what happens after TLAST. Do we start a new transaction immediately?
+    -- attribute mark_debug : string;
+    -- attribute mark_debug of mac00_debug_S_AXIS_TDATA_AB : signal is "true";
+    -- attribute mark_debug of mac00_debug_bias_C          : signal is "true";
+    -- attribute mark_debug of mac00_debug_S_AXIS_TVALID   : signal is "true";
+    -- attribute mark_debug of mac00_debug_S_AXIS_TREADY   : signal is "true"; -- I wanna see if we are ready every cycle.
+    -- attribute mark_debug of mac00_debug_S_AXIS_TLAST    : signal is "true"; -- I would like to see what happens after TLAST. Do we start a new transaction immediately?
 
-    attribute mark_debug of mac01_debug_S_AXIS_TDATA_AB : signal is "true";
-    attribute mark_debug of mac01_debug_bias_C : signal is "true";
-    attribute mark_debug of mac01_debug_S_AXIS_TVALID : signal is "true";
+    -- attribute mark_debug of mac01_debug_S_AXIS_TDATA_AB : signal is "true";
+    -- attribute mark_debug of mac01_debug_bias_C : signal is "true";
+    -- attribute mark_debug of mac01_debug_S_AXIS_TVALID : signal is "true";
 
-    attribute mark_debug of mac02_debug_S_AXIS_TDATA_AB : signal is "true";
-    attribute mark_debug of mac02_debug_bias_C : signal is "true";
-    attribute mark_debug of mac02_debug_S_AXIS_TVALID : signal is "true";
+    -- attribute mark_debug of mac02_debug_S_AXIS_TDATA_AB : signal is "true";
+    -- attribute mark_debug of mac02_debug_bias_C : signal is "true";
+    -- attribute mark_debug of mac02_debug_S_AXIS_TVALID : signal is "true";
 
-    attribute mark_debug of mac03_debug_S_AXIS_TDATA_AB : signal is "true";
-    attribute mark_debug of mac03_debug_bias_C : signal is "true";
-    attribute mark_debug of mac03_debug_S_AXIS_TVALID : signal is "true";
+    -- attribute mark_debug of mac03_debug_S_AXIS_TDATA_AB : signal is "true";
+    -- attribute mark_debug of mac03_debug_bias_C : signal is "true";
+    -- attribute mark_debug of mac03_debug_S_AXIS_TVALID : signal is "true";
 
-    attribute mark_debug of debug_conv_complete : signal is "true";
+    -- attribute mark_debug of debug_conv_complete : signal is "true";
 
 begin
 
@@ -1381,13 +1378,10 @@ begin
         port map(
             filter_w => filter_w,
             filter_h => filter_h,
-            filter_c => filter_c,
             output_w => output_w,
-            output_h => output_h,
             input_end_diff_fw => input_end_diff_fw,
             input_end_diff_fh => input_end_diff_fh,
-            input_end_diff_fc => input_end_diff_fc,
-            input_end_diff_ow => input_end_diff_ow,
+            initial_input_offset => initial_input_offset,
             
             M_AXIS_TREADY => s_index_gen_m_axis_tready,
             M_AXIS_TDATA_input_addr => s_index_gen_m_axis_tdata_input_addr,
@@ -3435,323 +3429,263 @@ begin
         )
         port map(
             S_AXIS_TREADY(0) => s_mac00_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*1-1 downto MAC_OUTPUT_DATA_WIDTH*0) => s_mac00_m_axis_tdata,
-            S_AXIS_TLAST(0) => s_mac00_m_axis_tlast,
-            S_AXIS_TVALID(0) => s_mac00_m_axis_tvalid,
-
             S_AXIS_TREADY(1) => s_mac01_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*2-1 downto MAC_OUTPUT_DATA_WIDTH*1) => s_mac01_m_axis_tdata,
-            S_AXIS_TLAST(1) => s_mac01_m_axis_tlast,
-            S_AXIS_TVALID(1) => s_mac01_m_axis_tvalid,
-
             S_AXIS_TREADY(2) => s_mac02_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*3-1 downto MAC_OUTPUT_DATA_WIDTH*2) => s_mac02_m_axis_tdata,
-            S_AXIS_TLAST(2) => s_mac02_m_axis_tlast,
-            S_AXIS_TVALID(2) => s_mac02_m_axis_tvalid,
-
             S_AXIS_TREADY(3) => s_mac03_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*4-1 downto MAC_OUTPUT_DATA_WIDTH*3) => s_mac03_m_axis_tdata,
-            S_AXIS_TLAST(3) => s_mac03_m_axis_tlast,
-            S_AXIS_TVALID(3) => s_mac03_m_axis_tvalid,
-
             S_AXIS_TREADY(4) => s_mac04_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*5-1 downto MAC_OUTPUT_DATA_WIDTH*4) => s_mac04_m_axis_tdata,
-            S_AXIS_TLAST(4) => s_mac04_m_axis_tlast,
-            S_AXIS_TVALID(4) => s_mac04_m_axis_tvalid,
-
             S_AXIS_TREADY(5) => s_mac05_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*6-1 downto MAC_OUTPUT_DATA_WIDTH*5) => s_mac05_m_axis_tdata,
-            S_AXIS_TLAST(5) => s_mac05_m_axis_tlast,
-            S_AXIS_TVALID(5) => s_mac05_m_axis_tvalid,
-
             S_AXIS_TREADY(6) => s_mac06_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*7-1 downto MAC_OUTPUT_DATA_WIDTH*6) => s_mac06_m_axis_tdata,
-            S_AXIS_TLAST(6) => s_mac06_m_axis_tlast,
-            S_AXIS_TVALID(6) => s_mac06_m_axis_tvalid,
-
             S_AXIS_TREADY(7) => s_mac07_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*8-1 downto MAC_OUTPUT_DATA_WIDTH*7) => s_mac07_m_axis_tdata,
-            S_AXIS_TLAST(7) => s_mac07_m_axis_tlast,
-            S_AXIS_TVALID(7) => s_mac07_m_axis_tvalid,
-
             S_AXIS_TREADY(8) => s_mac08_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*9-1 downto MAC_OUTPUT_DATA_WIDTH*8) => s_mac08_m_axis_tdata,
-            S_AXIS_TLAST(8) => s_mac08_m_axis_tlast,
-            S_AXIS_TVALID(8) => s_mac08_m_axis_tvalid,
-
             S_AXIS_TREADY(9) => s_mac09_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*10-1 downto MAC_OUTPUT_DATA_WIDTH*9) => s_mac09_m_axis_tdata,
-            S_AXIS_TLAST(9) => s_mac09_m_axis_tlast,
-            S_AXIS_TVALID(9) => s_mac09_m_axis_tvalid,
-
             S_AXIS_TREADY(10) => s_mac10_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*11-1 downto MAC_OUTPUT_DATA_WIDTH*10) => s_mac10_m_axis_tdata,
-            S_AXIS_TLAST(10) => s_mac10_m_axis_tlast,
-            S_AXIS_TVALID(10) => s_mac10_m_axis_tvalid,
-
             S_AXIS_TREADY(11) => s_mac11_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*12-1 downto MAC_OUTPUT_DATA_WIDTH*11) => s_mac11_m_axis_tdata,
-            S_AXIS_TLAST(11) => s_mac11_m_axis_tlast,
-            S_AXIS_TVALID(11) => s_mac11_m_axis_tvalid,
-
             S_AXIS_TREADY(12) => s_mac12_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*13-1 downto MAC_OUTPUT_DATA_WIDTH*12) => s_mac12_m_axis_tdata,
-            S_AXIS_TLAST(12) => s_mac12_m_axis_tlast,
-            S_AXIS_TVALID(12) => s_mac12_m_axis_tvalid,
-
             S_AXIS_TREADY(13) => s_mac13_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*14-1 downto MAC_OUTPUT_DATA_WIDTH*13) => s_mac13_m_axis_tdata,
-            S_AXIS_TLAST(13) => s_mac13_m_axis_tlast,
-            S_AXIS_TVALID(13) => s_mac13_m_axis_tvalid,
-
             S_AXIS_TREADY(14) => s_mac14_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*15-1 downto MAC_OUTPUT_DATA_WIDTH*14) => s_mac14_m_axis_tdata,
-            S_AXIS_TLAST(14) => s_mac14_m_axis_tlast,
-            S_AXIS_TVALID(14) => s_mac14_m_axis_tvalid,
-
             S_AXIS_TREADY(15) => s_mac15_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*16-1 downto MAC_OUTPUT_DATA_WIDTH*15) => s_mac15_m_axis_tdata,
-            S_AXIS_TLAST(15) => s_mac15_m_axis_tlast,
-            S_AXIS_TVALID(15) => s_mac15_m_axis_tvalid,
-
             S_AXIS_TREADY(16) => s_mac16_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*17-1 downto MAC_OUTPUT_DATA_WIDTH*16) => s_mac16_m_axis_tdata,
-            S_AXIS_TLAST(16) => s_mac16_m_axis_tlast,
-            S_AXIS_TVALID(16) => s_mac16_m_axis_tvalid,
-
             S_AXIS_TREADY(17) => s_mac17_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*18-1 downto MAC_OUTPUT_DATA_WIDTH*17) => s_mac17_m_axis_tdata,
-            S_AXIS_TLAST(17) => s_mac17_m_axis_tlast,
-            S_AXIS_TVALID(17) => s_mac17_m_axis_tvalid,
-
             S_AXIS_TREADY(18) => s_mac18_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*19-1 downto MAC_OUTPUT_DATA_WIDTH*18) => s_mac18_m_axis_tdata,
-            S_AXIS_TLAST(18) => s_mac18_m_axis_tlast,
-            S_AXIS_TVALID(18) => s_mac18_m_axis_tvalid,
-
             S_AXIS_TREADY(19) => s_mac19_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*20-1 downto MAC_OUTPUT_DATA_WIDTH*19) => s_mac19_m_axis_tdata,
-            S_AXIS_TLAST(19) => s_mac19_m_axis_tlast,
-            S_AXIS_TVALID(19) => s_mac19_m_axis_tvalid,
-
             S_AXIS_TREADY(20) => s_mac20_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*21-1 downto MAC_OUTPUT_DATA_WIDTH*20) => s_mac20_m_axis_tdata,
-            S_AXIS_TLAST(20) => s_mac20_m_axis_tlast,
-            S_AXIS_TVALID(20) => s_mac20_m_axis_tvalid,
-
             S_AXIS_TREADY(21) => s_mac21_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*22-1 downto MAC_OUTPUT_DATA_WIDTH*21) => s_mac21_m_axis_tdata,
-            S_AXIS_TLAST(21) => s_mac21_m_axis_tlast,
-            S_AXIS_TVALID(21) => s_mac21_m_axis_tvalid,
-
             S_AXIS_TREADY(22) => s_mac22_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*23-1 downto MAC_OUTPUT_DATA_WIDTH*22) => s_mac22_m_axis_tdata,
-            S_AXIS_TLAST(22) => s_mac22_m_axis_tlast,
-            S_AXIS_TVALID(22) => s_mac22_m_axis_tvalid,
-
             S_AXIS_TREADY(23) => s_mac23_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*24-1 downto MAC_OUTPUT_DATA_WIDTH*23) => s_mac23_m_axis_tdata,
-            S_AXIS_TLAST(23) => s_mac23_m_axis_tlast,
-            S_AXIS_TVALID(23) => s_mac23_m_axis_tvalid,
-
             S_AXIS_TREADY(24) => s_mac24_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*25-1 downto MAC_OUTPUT_DATA_WIDTH*24) => s_mac24_m_axis_tdata,
-            S_AXIS_TLAST(24) => s_mac24_m_axis_tlast,
-            S_AXIS_TVALID(24) => s_mac24_m_axis_tvalid,
-
             S_AXIS_TREADY(25) => s_mac25_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*26-1 downto MAC_OUTPUT_DATA_WIDTH*25) => s_mac25_m_axis_tdata,
-            S_AXIS_TLAST(25) => s_mac25_m_axis_tlast,
-            S_AXIS_TVALID(25) => s_mac25_m_axis_tvalid,
-
             S_AXIS_TREADY(26) => s_mac26_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*27-1 downto MAC_OUTPUT_DATA_WIDTH*26) => s_mac26_m_axis_tdata,
-            S_AXIS_TLAST(26) => s_mac26_m_axis_tlast,
-            S_AXIS_TVALID(26) => s_mac26_m_axis_tvalid,
-
             S_AXIS_TREADY(27) => s_mac27_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*28-1 downto MAC_OUTPUT_DATA_WIDTH*27) => s_mac27_m_axis_tdata,
-            S_AXIS_TLAST(27) => s_mac27_m_axis_tlast,
-            S_AXIS_TVALID(27) => s_mac27_m_axis_tvalid,
-
             S_AXIS_TREADY(28) => s_mac28_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*29-1 downto MAC_OUTPUT_DATA_WIDTH*28) => s_mac28_m_axis_tdata,
-            S_AXIS_TLAST(28) => s_mac28_m_axis_tlast,
-            S_AXIS_TVALID(28) => s_mac28_m_axis_tvalid,
-
             S_AXIS_TREADY(29) => s_mac29_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*30-1 downto MAC_OUTPUT_DATA_WIDTH*29) => s_mac29_m_axis_tdata,
-            S_AXIS_TLAST(29) => s_mac29_m_axis_tlast,
-            S_AXIS_TVALID(29) => s_mac29_m_axis_tvalid,
-
             S_AXIS_TREADY(30) => s_mac30_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*31-1 downto MAC_OUTPUT_DATA_WIDTH*30) => s_mac30_m_axis_tdata,
-            S_AXIS_TLAST(30) => s_mac30_m_axis_tlast,
-            S_AXIS_TVALID(30) => s_mac30_m_axis_tvalid,
-
             S_AXIS_TREADY(31) => s_mac31_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*32-1 downto MAC_OUTPUT_DATA_WIDTH*31) => s_mac31_m_axis_tdata,
-            S_AXIS_TLAST(31) => s_mac31_m_axis_tlast,
-            S_AXIS_TVALID(31) => s_mac31_m_axis_tvalid,
-
             S_AXIS_TREADY(32) => s_mac32_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*33-1 downto MAC_OUTPUT_DATA_WIDTH*32) => s_mac32_m_axis_tdata,
-            S_AXIS_TLAST(32) => s_mac32_m_axis_tlast,
-            S_AXIS_TVALID(32) => s_mac32_m_axis_tvalid,
-
             S_AXIS_TREADY(33) => s_mac33_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*34-1 downto MAC_OUTPUT_DATA_WIDTH*33) => s_mac33_m_axis_tdata,
-            S_AXIS_TLAST(33) => s_mac33_m_axis_tlast,
-            S_AXIS_TVALID(33) => s_mac33_m_axis_tvalid,
-
             S_AXIS_TREADY(34) => s_mac34_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*35-1 downto MAC_OUTPUT_DATA_WIDTH*34) => s_mac34_m_axis_tdata,
-            S_AXIS_TLAST(34) => s_mac34_m_axis_tlast,
-            S_AXIS_TVALID(34) => s_mac34_m_axis_tvalid,
-
             S_AXIS_TREADY(35) => s_mac35_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*36-1 downto MAC_OUTPUT_DATA_WIDTH*35) => s_mac35_m_axis_tdata,
-            S_AXIS_TLAST(35) => s_mac35_m_axis_tlast,
-            S_AXIS_TVALID(35) => s_mac35_m_axis_tvalid,
-
             S_AXIS_TREADY(36) => s_mac36_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*37-1 downto MAC_OUTPUT_DATA_WIDTH*36) => s_mac36_m_axis_tdata,
-            S_AXIS_TLAST(36) => s_mac36_m_axis_tlast,
-            S_AXIS_TVALID(36) => s_mac36_m_axis_tvalid,
-
             S_AXIS_TREADY(37) => s_mac37_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*38-1 downto MAC_OUTPUT_DATA_WIDTH*37) => s_mac37_m_axis_tdata,
-            S_AXIS_TLAST(37) => s_mac37_m_axis_tlast,
-            S_AXIS_TVALID(37) => s_mac37_m_axis_tvalid,
-
             S_AXIS_TREADY(38) => s_mac38_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*39-1 downto MAC_OUTPUT_DATA_WIDTH*38) => s_mac38_m_axis_tdata,
-            S_AXIS_TLAST(38) => s_mac38_m_axis_tlast,
-            S_AXIS_TVALID(38) => s_mac38_m_axis_tvalid,
-
             S_AXIS_TREADY(39) => s_mac39_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*40-1 downto MAC_OUTPUT_DATA_WIDTH*39) => s_mac39_m_axis_tdata,
-            S_AXIS_TLAST(39) => s_mac39_m_axis_tlast,
-            S_AXIS_TVALID(39) => s_mac39_m_axis_tvalid,
-
             S_AXIS_TREADY(40) => s_mac40_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*41-1 downto MAC_OUTPUT_DATA_WIDTH*40) => s_mac40_m_axis_tdata,
-            S_AXIS_TLAST(40) => s_mac40_m_axis_tlast,
-            S_AXIS_TVALID(40) => s_mac40_m_axis_tvalid,
-
             S_AXIS_TREADY(41) => s_mac41_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*42-1 downto MAC_OUTPUT_DATA_WIDTH*41) => s_mac41_m_axis_tdata,
-            S_AXIS_TLAST(41) => s_mac41_m_axis_tlast,
-            S_AXIS_TVALID(41) => s_mac41_m_axis_tvalid,
-
             S_AXIS_TREADY(42) => s_mac42_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*43-1 downto MAC_OUTPUT_DATA_WIDTH*42) => s_mac42_m_axis_tdata,
-            S_AXIS_TLAST(42) => s_mac42_m_axis_tlast,
-            S_AXIS_TVALID(42) => s_mac42_m_axis_tvalid,
-
             S_AXIS_TREADY(43) => s_mac43_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*44-1 downto MAC_OUTPUT_DATA_WIDTH*43) => s_mac43_m_axis_tdata,
-            S_AXIS_TLAST(43) => s_mac43_m_axis_tlast,
-            S_AXIS_TVALID(43) => s_mac43_m_axis_tvalid,
-
             S_AXIS_TREADY(44) => s_mac44_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*45-1 downto MAC_OUTPUT_DATA_WIDTH*44) => s_mac44_m_axis_tdata,
-            S_AXIS_TLAST(44) => s_mac44_m_axis_tlast,
-            S_AXIS_TVALID(44) => s_mac44_m_axis_tvalid,
-
             S_AXIS_TREADY(45) => s_mac45_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*46-1 downto MAC_OUTPUT_DATA_WIDTH*45) => s_mac45_m_axis_tdata,
-            S_AXIS_TLAST(45) => s_mac45_m_axis_tlast,
-            S_AXIS_TVALID(45) => s_mac45_m_axis_tvalid,
-
             S_AXIS_TREADY(46) => s_mac46_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*47-1 downto MAC_OUTPUT_DATA_WIDTH*46) => s_mac46_m_axis_tdata,
-            S_AXIS_TLAST(46) => s_mac46_m_axis_tlast,
-            S_AXIS_TVALID(46) => s_mac46_m_axis_tvalid,
-
             S_AXIS_TREADY(47) => s_mac47_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*48-1 downto MAC_OUTPUT_DATA_WIDTH*47) => s_mac47_m_axis_tdata,
-            S_AXIS_TLAST(47) => s_mac47_m_axis_tlast,
-            S_AXIS_TVALID(47) => s_mac47_m_axis_tvalid,
-
             S_AXIS_TREADY(48) => s_mac48_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*49-1 downto MAC_OUTPUT_DATA_WIDTH*48) => s_mac48_m_axis_tdata,
-            S_AXIS_TLAST(48) => s_mac48_m_axis_tlast,
-            S_AXIS_TVALID(48) => s_mac48_m_axis_tvalid,
-
             S_AXIS_TREADY(49) => s_mac49_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*50-1 downto MAC_OUTPUT_DATA_WIDTH*49) => s_mac49_m_axis_tdata,
-            S_AXIS_TLAST(49) => s_mac49_m_axis_tlast,
-            S_AXIS_TVALID(49) => s_mac49_m_axis_tvalid,
-
             S_AXIS_TREADY(50) => s_mac50_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*51-1 downto MAC_OUTPUT_DATA_WIDTH*50) => s_mac50_m_axis_tdata,
-            S_AXIS_TLAST(50) => s_mac50_m_axis_tlast,
-            S_AXIS_TVALID(50) => s_mac50_m_axis_tvalid,
-
             S_AXIS_TREADY(51) => s_mac51_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*52-1 downto MAC_OUTPUT_DATA_WIDTH*51) => s_mac51_m_axis_tdata,
-            S_AXIS_TLAST(51) => s_mac51_m_axis_tlast,
-            S_AXIS_TVALID(51) => s_mac51_m_axis_tvalid,
-
             S_AXIS_TREADY(52) => s_mac52_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*53-1 downto MAC_OUTPUT_DATA_WIDTH*52) => s_mac52_m_axis_tdata,
-            S_AXIS_TLAST(52) => s_mac52_m_axis_tlast,
-            S_AXIS_TVALID(52) => s_mac52_m_axis_tvalid,
-
             S_AXIS_TREADY(53) => s_mac53_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*54-1 downto MAC_OUTPUT_DATA_WIDTH*53) => s_mac53_m_axis_tdata,
-            S_AXIS_TLAST(53) => s_mac53_m_axis_tlast,
-            S_AXIS_TVALID(53) => s_mac53_m_axis_tvalid,
-
             S_AXIS_TREADY(54) => s_mac54_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*55-1 downto MAC_OUTPUT_DATA_WIDTH*54) => s_mac54_m_axis_tdata,
-            S_AXIS_TLAST(54) => s_mac54_m_axis_tlast,
-            S_AXIS_TVALID(54) => s_mac54_m_axis_tvalid,
-
             S_AXIS_TREADY(55) => s_mac55_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*56-1 downto MAC_OUTPUT_DATA_WIDTH*55) => s_mac55_m_axis_tdata,
-            S_AXIS_TLAST(55) => s_mac55_m_axis_tlast,
-            S_AXIS_TVALID(55) => s_mac55_m_axis_tvalid,
-
             S_AXIS_TREADY(56) => s_mac56_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*57-1 downto MAC_OUTPUT_DATA_WIDTH*56) => s_mac56_m_axis_tdata,
-            S_AXIS_TLAST(56) => s_mac56_m_axis_tlast,
-            S_AXIS_TVALID(56) => s_mac56_m_axis_tvalid,
-
             S_AXIS_TREADY(57) => s_mac57_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*58-1 downto MAC_OUTPUT_DATA_WIDTH*57) => s_mac57_m_axis_tdata,
-            S_AXIS_TLAST(57) => s_mac57_m_axis_tlast,
-            S_AXIS_TVALID(57) => s_mac57_m_axis_tvalid,
-
             S_AXIS_TREADY(58) => s_mac58_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*59-1 downto MAC_OUTPUT_DATA_WIDTH*58) => s_mac58_m_axis_tdata,
-            S_AXIS_TLAST(58) => s_mac58_m_axis_tlast,
-            S_AXIS_TVALID(58) => s_mac58_m_axis_tvalid,
-
             S_AXIS_TREADY(59) => s_mac59_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*60-1 downto MAC_OUTPUT_DATA_WIDTH*59) => s_mac59_m_axis_tdata,
-            S_AXIS_TLAST(59) => s_mac59_m_axis_tlast,
-            S_AXIS_TVALID(59) => s_mac59_m_axis_tvalid,
-
             S_AXIS_TREADY(60) => s_mac60_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*61-1 downto MAC_OUTPUT_DATA_WIDTH*60) => s_mac60_m_axis_tdata,
-            S_AXIS_TLAST(60) => s_mac60_m_axis_tlast,
-            S_AXIS_TVALID(60) => s_mac60_m_axis_tvalid,
-
             S_AXIS_TREADY(61) => s_mac61_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*62-1 downto MAC_OUTPUT_DATA_WIDTH*61) => s_mac61_m_axis_tdata,
-            S_AXIS_TLAST(61) => s_mac61_m_axis_tlast,
-            S_AXIS_TVALID(61) => s_mac61_m_axis_tvalid,
-
             S_AXIS_TREADY(62) => s_mac62_m_axis_tready,
-            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*63-1 downto MAC_OUTPUT_DATA_WIDTH*62) => s_mac62_m_axis_tdata,
-            S_AXIS_TLAST(62) => s_mac62_m_axis_tlast,
-            S_AXIS_TVALID(62) => s_mac62_m_axis_tvalid,
-
             S_AXIS_TREADY(63) => s_mac63_m_axis_tready,
+
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*1-1 downto MAC_OUTPUT_DATA_WIDTH*0) => s_mac00_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*2-1 downto MAC_OUTPUT_DATA_WIDTH*1) => s_mac01_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*3-1 downto MAC_OUTPUT_DATA_WIDTH*2) => s_mac02_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*4-1 downto MAC_OUTPUT_DATA_WIDTH*3) => s_mac03_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*5-1 downto MAC_OUTPUT_DATA_WIDTH*4) => s_mac04_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*6-1 downto MAC_OUTPUT_DATA_WIDTH*5) => s_mac05_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*7-1 downto MAC_OUTPUT_DATA_WIDTH*6) => s_mac06_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*8-1 downto MAC_OUTPUT_DATA_WIDTH*7) => s_mac07_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*9-1 downto MAC_OUTPUT_DATA_WIDTH*8) => s_mac08_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*10-1 downto MAC_OUTPUT_DATA_WIDTH*9) => s_mac09_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*11-1 downto MAC_OUTPUT_DATA_WIDTH*10) => s_mac10_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*12-1 downto MAC_OUTPUT_DATA_WIDTH*11) => s_mac11_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*13-1 downto MAC_OUTPUT_DATA_WIDTH*12) => s_mac12_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*14-1 downto MAC_OUTPUT_DATA_WIDTH*13) => s_mac13_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*15-1 downto MAC_OUTPUT_DATA_WIDTH*14) => s_mac14_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*16-1 downto MAC_OUTPUT_DATA_WIDTH*15) => s_mac15_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*17-1 downto MAC_OUTPUT_DATA_WIDTH*16) => s_mac16_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*18-1 downto MAC_OUTPUT_DATA_WIDTH*17) => s_mac17_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*19-1 downto MAC_OUTPUT_DATA_WIDTH*18) => s_mac18_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*20-1 downto MAC_OUTPUT_DATA_WIDTH*19) => s_mac19_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*21-1 downto MAC_OUTPUT_DATA_WIDTH*20) => s_mac20_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*22-1 downto MAC_OUTPUT_DATA_WIDTH*21) => s_mac21_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*23-1 downto MAC_OUTPUT_DATA_WIDTH*22) => s_mac22_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*24-1 downto MAC_OUTPUT_DATA_WIDTH*23) => s_mac23_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*25-1 downto MAC_OUTPUT_DATA_WIDTH*24) => s_mac24_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*26-1 downto MAC_OUTPUT_DATA_WIDTH*25) => s_mac25_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*27-1 downto MAC_OUTPUT_DATA_WIDTH*26) => s_mac26_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*28-1 downto MAC_OUTPUT_DATA_WIDTH*27) => s_mac27_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*29-1 downto MAC_OUTPUT_DATA_WIDTH*28) => s_mac28_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*30-1 downto MAC_OUTPUT_DATA_WIDTH*29) => s_mac29_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*31-1 downto MAC_OUTPUT_DATA_WIDTH*30) => s_mac30_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*32-1 downto MAC_OUTPUT_DATA_WIDTH*31) => s_mac31_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*33-1 downto MAC_OUTPUT_DATA_WIDTH*32) => s_mac32_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*34-1 downto MAC_OUTPUT_DATA_WIDTH*33) => s_mac33_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*35-1 downto MAC_OUTPUT_DATA_WIDTH*34) => s_mac34_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*36-1 downto MAC_OUTPUT_DATA_WIDTH*35) => s_mac35_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*37-1 downto MAC_OUTPUT_DATA_WIDTH*36) => s_mac36_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*38-1 downto MAC_OUTPUT_DATA_WIDTH*37) => s_mac37_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*39-1 downto MAC_OUTPUT_DATA_WIDTH*38) => s_mac38_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*40-1 downto MAC_OUTPUT_DATA_WIDTH*39) => s_mac39_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*41-1 downto MAC_OUTPUT_DATA_WIDTH*40) => s_mac40_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*42-1 downto MAC_OUTPUT_DATA_WIDTH*41) => s_mac41_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*43-1 downto MAC_OUTPUT_DATA_WIDTH*42) => s_mac42_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*44-1 downto MAC_OUTPUT_DATA_WIDTH*43) => s_mac43_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*45-1 downto MAC_OUTPUT_DATA_WIDTH*44) => s_mac44_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*46-1 downto MAC_OUTPUT_DATA_WIDTH*45) => s_mac45_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*47-1 downto MAC_OUTPUT_DATA_WIDTH*46) => s_mac46_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*48-1 downto MAC_OUTPUT_DATA_WIDTH*47) => s_mac47_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*49-1 downto MAC_OUTPUT_DATA_WIDTH*48) => s_mac48_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*50-1 downto MAC_OUTPUT_DATA_WIDTH*49) => s_mac49_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*51-1 downto MAC_OUTPUT_DATA_WIDTH*50) => s_mac50_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*52-1 downto MAC_OUTPUT_DATA_WIDTH*51) => s_mac51_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*53-1 downto MAC_OUTPUT_DATA_WIDTH*52) => s_mac52_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*54-1 downto MAC_OUTPUT_DATA_WIDTH*53) => s_mac53_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*55-1 downto MAC_OUTPUT_DATA_WIDTH*54) => s_mac54_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*56-1 downto MAC_OUTPUT_DATA_WIDTH*55) => s_mac55_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*57-1 downto MAC_OUTPUT_DATA_WIDTH*56) => s_mac56_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*58-1 downto MAC_OUTPUT_DATA_WIDTH*57) => s_mac57_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*59-1 downto MAC_OUTPUT_DATA_WIDTH*58) => s_mac58_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*60-1 downto MAC_OUTPUT_DATA_WIDTH*59) => s_mac59_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*61-1 downto MAC_OUTPUT_DATA_WIDTH*60) => s_mac60_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*62-1 downto MAC_OUTPUT_DATA_WIDTH*61) => s_mac61_m_axis_tdata,
+            S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*63-1 downto MAC_OUTPUT_DATA_WIDTH*62) => s_mac62_m_axis_tdata,
             S_AXIS_TDATA(MAC_OUTPUT_DATA_WIDTH*64-1 downto MAC_OUTPUT_DATA_WIDTH*63) => s_mac63_m_axis_tdata,
+
+            S_AXIS_TLAST(0) => s_mac00_m_axis_tlast,
+            S_AXIS_TLAST(1) => s_mac01_m_axis_tlast,
+            S_AXIS_TLAST(2) => s_mac02_m_axis_tlast,
+            S_AXIS_TLAST(3) => s_mac03_m_axis_tlast,
+            S_AXIS_TLAST(4) => s_mac04_m_axis_tlast,
+            S_AXIS_TLAST(5) => s_mac05_m_axis_tlast,
+            S_AXIS_TLAST(6) => s_mac06_m_axis_tlast,
+            S_AXIS_TLAST(7) => s_mac07_m_axis_tlast,
+            S_AXIS_TLAST(8) => s_mac08_m_axis_tlast,
+            S_AXIS_TLAST(9) => s_mac09_m_axis_tlast,
+            S_AXIS_TLAST(10) => s_mac10_m_axis_tlast,
+            S_AXIS_TLAST(11) => s_mac11_m_axis_tlast,
+            S_AXIS_TLAST(12) => s_mac12_m_axis_tlast,
+            S_AXIS_TLAST(13) => s_mac13_m_axis_tlast,
+            S_AXIS_TLAST(14) => s_mac14_m_axis_tlast,
+            S_AXIS_TLAST(15) => s_mac15_m_axis_tlast,
+            S_AXIS_TLAST(16) => s_mac16_m_axis_tlast,
+            S_AXIS_TLAST(17) => s_mac17_m_axis_tlast,
+            S_AXIS_TLAST(18) => s_mac18_m_axis_tlast,
+            S_AXIS_TLAST(19) => s_mac19_m_axis_tlast,
+            S_AXIS_TLAST(20) => s_mac20_m_axis_tlast,
+            S_AXIS_TLAST(21) => s_mac21_m_axis_tlast,
+            S_AXIS_TLAST(22) => s_mac22_m_axis_tlast,
+            S_AXIS_TLAST(23) => s_mac23_m_axis_tlast,
+            S_AXIS_TLAST(24) => s_mac24_m_axis_tlast,
+            S_AXIS_TLAST(25) => s_mac25_m_axis_tlast,
+            S_AXIS_TLAST(26) => s_mac26_m_axis_tlast,
+            S_AXIS_TLAST(27) => s_mac27_m_axis_tlast,
+            S_AXIS_TLAST(28) => s_mac28_m_axis_tlast,
+            S_AXIS_TLAST(29) => s_mac29_m_axis_tlast,
+            S_AXIS_TLAST(30) => s_mac30_m_axis_tlast,
+            S_AXIS_TLAST(31) => s_mac31_m_axis_tlast,
+            S_AXIS_TLAST(32) => s_mac32_m_axis_tlast,
+            S_AXIS_TLAST(33) => s_mac33_m_axis_tlast,
+            S_AXIS_TLAST(34) => s_mac34_m_axis_tlast,
+            S_AXIS_TLAST(35) => s_mac35_m_axis_tlast,
+            S_AXIS_TLAST(36) => s_mac36_m_axis_tlast,
+            S_AXIS_TLAST(37) => s_mac37_m_axis_tlast,
+            S_AXIS_TLAST(38) => s_mac38_m_axis_tlast,
+            S_AXIS_TLAST(39) => s_mac39_m_axis_tlast,
+            S_AXIS_TLAST(40) => s_mac40_m_axis_tlast,
+            S_AXIS_TLAST(41) => s_mac41_m_axis_tlast,
+            S_AXIS_TLAST(42) => s_mac42_m_axis_tlast,
+            S_AXIS_TLAST(43) => s_mac43_m_axis_tlast,
+            S_AXIS_TLAST(44) => s_mac44_m_axis_tlast,
+            S_AXIS_TLAST(45) => s_mac45_m_axis_tlast,
+            S_AXIS_TLAST(46) => s_mac46_m_axis_tlast,
+            S_AXIS_TLAST(47) => s_mac47_m_axis_tlast,
+            S_AXIS_TLAST(48) => s_mac48_m_axis_tlast,
+            S_AXIS_TLAST(49) => s_mac49_m_axis_tlast,
+            S_AXIS_TLAST(50) => s_mac50_m_axis_tlast,
+            S_AXIS_TLAST(51) => s_mac51_m_axis_tlast,
+            S_AXIS_TLAST(52) => s_mac52_m_axis_tlast,
+            S_AXIS_TLAST(53) => s_mac53_m_axis_tlast,
+            S_AXIS_TLAST(54) => s_mac54_m_axis_tlast,
+            S_AXIS_TLAST(55) => s_mac55_m_axis_tlast,
+            S_AXIS_TLAST(56) => s_mac56_m_axis_tlast,
+            S_AXIS_TLAST(57) => s_mac57_m_axis_tlast,
+            S_AXIS_TLAST(58) => s_mac58_m_axis_tlast,
+            S_AXIS_TLAST(59) => s_mac59_m_axis_tlast,
+            S_AXIS_TLAST(60) => s_mac60_m_axis_tlast,
+            S_AXIS_TLAST(61) => s_mac61_m_axis_tlast,
+            S_AXIS_TLAST(62) => s_mac62_m_axis_tlast,
             S_AXIS_TLAST(63) => s_mac63_m_axis_tlast,
+
+            S_AXIS_TVALID(0) => s_mac00_m_axis_tvalid,
+            S_AXIS_TVALID(1) => s_mac01_m_axis_tvalid,
+            S_AXIS_TVALID(2) => s_mac02_m_axis_tvalid,
+            S_AXIS_TVALID(3) => s_mac03_m_axis_tvalid,
+            S_AXIS_TVALID(4) => s_mac04_m_axis_tvalid,
+            S_AXIS_TVALID(5) => s_mac05_m_axis_tvalid,
+            S_AXIS_TVALID(6) => s_mac06_m_axis_tvalid,
+            S_AXIS_TVALID(7) => s_mac07_m_axis_tvalid,
+            S_AXIS_TVALID(8) => s_mac08_m_axis_tvalid,
+            S_AXIS_TVALID(9) => s_mac09_m_axis_tvalid,
+            S_AXIS_TVALID(10) => s_mac10_m_axis_tvalid,
+            S_AXIS_TVALID(11) => s_mac11_m_axis_tvalid,
+            S_AXIS_TVALID(12) => s_mac12_m_axis_tvalid,
+            S_AXIS_TVALID(13) => s_mac13_m_axis_tvalid,
+            S_AXIS_TVALID(14) => s_mac14_m_axis_tvalid,
+            S_AXIS_TVALID(15) => s_mac15_m_axis_tvalid,
+            S_AXIS_TVALID(16) => s_mac16_m_axis_tvalid,
+            S_AXIS_TVALID(17) => s_mac17_m_axis_tvalid,
+            S_AXIS_TVALID(18) => s_mac18_m_axis_tvalid,
+            S_AXIS_TVALID(19) => s_mac19_m_axis_tvalid,
+            S_AXIS_TVALID(20) => s_mac20_m_axis_tvalid,
+            S_AXIS_TVALID(21) => s_mac21_m_axis_tvalid,
+            S_AXIS_TVALID(22) => s_mac22_m_axis_tvalid,
+            S_AXIS_TVALID(23) => s_mac23_m_axis_tvalid,
+            S_AXIS_TVALID(24) => s_mac24_m_axis_tvalid,
+            S_AXIS_TVALID(25) => s_mac25_m_axis_tvalid,
+            S_AXIS_TVALID(26) => s_mac26_m_axis_tvalid,
+            S_AXIS_TVALID(27) => s_mac27_m_axis_tvalid,
+            S_AXIS_TVALID(28) => s_mac28_m_axis_tvalid,
+            S_AXIS_TVALID(29) => s_mac29_m_axis_tvalid,
+            S_AXIS_TVALID(30) => s_mac30_m_axis_tvalid,
+            S_AXIS_TVALID(31) => s_mac31_m_axis_tvalid,
+            S_AXIS_TVALID(32) => s_mac32_m_axis_tvalid,
+            S_AXIS_TVALID(33) => s_mac33_m_axis_tvalid,
+            S_AXIS_TVALID(34) => s_mac34_m_axis_tvalid,
+            S_AXIS_TVALID(35) => s_mac35_m_axis_tvalid,
+            S_AXIS_TVALID(36) => s_mac36_m_axis_tvalid,
+            S_AXIS_TVALID(37) => s_mac37_m_axis_tvalid,
+            S_AXIS_TVALID(38) => s_mac38_m_axis_tvalid,
+            S_AXIS_TVALID(39) => s_mac39_m_axis_tvalid,
+            S_AXIS_TVALID(40) => s_mac40_m_axis_tvalid,
+            S_AXIS_TVALID(41) => s_mac41_m_axis_tvalid,
+            S_AXIS_TVALID(42) => s_mac42_m_axis_tvalid,
+            S_AXIS_TVALID(43) => s_mac43_m_axis_tvalid,
+            S_AXIS_TVALID(44) => s_mac44_m_axis_tvalid,
+            S_AXIS_TVALID(45) => s_mac45_m_axis_tvalid,
+            S_AXIS_TVALID(46) => s_mac46_m_axis_tvalid,
+            S_AXIS_TVALID(47) => s_mac47_m_axis_tvalid,
+            S_AXIS_TVALID(48) => s_mac48_m_axis_tvalid,
+            S_AXIS_TVALID(49) => s_mac49_m_axis_tvalid,
+            S_AXIS_TVALID(50) => s_mac50_m_axis_tvalid,
+            S_AXIS_TVALID(51) => s_mac51_m_axis_tvalid,
+            S_AXIS_TVALID(52) => s_mac52_m_axis_tvalid,
+            S_AXIS_TVALID(53) => s_mac53_m_axis_tvalid,
+            S_AXIS_TVALID(54) => s_mac54_m_axis_tvalid,
+            S_AXIS_TVALID(55) => s_mac55_m_axis_tvalid,
+            S_AXIS_TVALID(56) => s_mac56_m_axis_tvalid,
+            S_AXIS_TVALID(57) => s_mac57_m_axis_tvalid,
+            S_AXIS_TVALID(58) => s_mac58_m_axis_tvalid,
+            S_AXIS_TVALID(59) => s_mac59_m_axis_tvalid,
+            S_AXIS_TVALID(60) => s_mac60_m_axis_tvalid,
+            S_AXIS_TVALID(61) => s_mac61_m_axis_tvalid,
+            S_AXIS_TVALID(62) => s_mac62_m_axis_tvalid,
             S_AXIS_TVALID(63) => s_mac63_m_axis_tvalid,
 
             M_AXIS_TREADY => s_out_combiner_m_axis_tready,
@@ -3778,6 +3712,7 @@ begin
             S_AXIS_TVALID => s_out_combiner_m_axis_tvalid,
 
             relu => relu,
+            skip_requantization => skip_requantization,
             q_scale => q_scale,
             q_zero => q_zero,
 
@@ -3801,6 +3736,7 @@ begin
             C_TID_WIDTH => 6
         )
         port map(
+            skip_requantization => skip_requantization,
             S_AXIS_TREADY => s_dequantization_m_axis_tready,
             S_AXIS_TDATA => s_dequantization_m_axis_tdata,
             S_AXIS_TLAST => s_dequantization_m_axis_tlast,
@@ -3817,8 +3753,6 @@ begin
 
             elements_per_channel => output_elements_per_channel,
             output_w => output_w,
-            output_h => output_h,
-            initial_offset => output_initial_offset,
             
             conv_complete => s_conv_complete,
             conv_idle => conv_idle,

@@ -110,14 +110,11 @@ def write_weights(name):
     """Write one weight tensor as raw int8, row-major.
 
     Conv weights are [filter][height = input channel][width = kernel tap].
-    Linear weights are [height = input][width = output], so that Y = X @ W and
-    columns 0-63 of q/k/v_proj produce head 0. (PyTorch stores the transpose.)
+    Linear weights are [height = output][width = input] (PyTorch's order), so
+    rows 0-63 of q/k/v_proj produce head 0.
     The last index changes fastest.
     """
     quantized, scale = quantize_weight(load_state_dict(), name)
-    if quantized.dim() == 2:
-        quantized = quantized.t()
-
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path = OUT_DIR / f"{name}_weights.bin"
     path.write_bytes(quantized.contiguous().numpy().tobytes())

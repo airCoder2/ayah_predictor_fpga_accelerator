@@ -6,7 +6,8 @@
       "name": "conv_accelerator_bd",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "None",
-      "tool_version": "2020.1"
+      "tool_version": "2020.1",
+      "validated": "true"
     },
     "design_tree": {
       "axi_cdma_0": "",
@@ -610,11 +611,67 @@
     "interface_ports": {
       "DDR": {
         "mode": "Master",
-        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0"
+        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          },
+          "TIMEPERIOD_PS": {
+            "value": "1250",
+            "value_src": "default"
+          },
+          "MEMORY_TYPE": {
+            "value": "COMPONENTS",
+            "value_src": "default"
+          },
+          "DATA_WIDTH": {
+            "value": "8",
+            "value_src": "default"
+          },
+          "CS_ENABLED": {
+            "value": "true",
+            "value_src": "default"
+          },
+          "DATA_MASK_ENABLED": {
+            "value": "true",
+            "value_src": "default"
+          },
+          "SLOT": {
+            "value": "Single",
+            "value_src": "default"
+          },
+          "MEM_ADDR_MAP": {
+            "value": "ROW_COLUMN_BANK",
+            "value_src": "default"
+          },
+          "BURST_LENGTH": {
+            "value": "8",
+            "value_src": "default"
+          },
+          "AXI_ARBITRATION_SCHEME": {
+            "value": "TDM",
+            "value_src": "default"
+          },
+          "CAS_LATENCY": {
+            "value": "11",
+            "value_src": "default"
+          },
+          "CAS_WRITE_LATENCY": {
+            "value": "11",
+            "value_src": "default"
+          }
+        }
       },
       "FIXED_IO": {
         "mode": "Master",
-        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0"
+        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          }
+        }
       }
     },
     "components": {
@@ -2357,10 +2414,10 @@
                                           "bram_switch_1/BRAM_PORT1"
                                         ]
                                       },
-                                      "bram_switch_0_BLK_MEM_PORTA0": {
+                                      "bram_switch_0_BLK_MEM_PORTA1": {
                                         "interface_ports": [
-                                          "blk_mem_gen_0/BRAM_PORTA",
-                                          "bram_switch_1/BLK_MEM_PORT0"
+                                          "blk_mem_gen_1/BRAM_PORTA",
+                                          "bram_switch_1/BLK_MEM_PORT1"
                                         ]
                                       },
                                       "Conn1": {
@@ -2369,10 +2426,10 @@
                                           "bram_switch_1/BRAM_PORT0"
                                         ]
                                       },
-                                      "bram_switch_0_BLK_MEM_PORTA1": {
+                                      "bram_switch_0_BLK_MEM_PORTA0": {
                                         "interface_ports": [
-                                          "blk_mem_gen_1/BRAM_PORTA",
-                                          "bram_switch_1/BLK_MEM_PORT1"
+                                          "blk_mem_gen_0/BRAM_PORTA",
+                                          "bram_switch_1/BLK_MEM_PORT0"
                                         ]
                                       }
                                     },
@@ -11815,6 +11872,24 @@
                               }
                             },
                             "interface_nets": {
+                              "BRAM_PORT_FILTER_2_1": {
+                                "interface_ports": [
+                                  "BRAM_PORT_FILTER_2",
+                                  "TWO_FILTERS1/BRAM_PORT_FILTER_0"
+                                ]
+                              },
+                              "BRAM_PORT_FILTER_0_1": {
+                                "interface_ports": [
+                                  "BRAM_PORT_FILTER_0",
+                                  "TWO_FILTERS/BRAM_PORT_FILTER_0"
+                                ]
+                              },
+                              "S_BRAM_2": {
+                                "interface_ports": [
+                                  "TWO_FILTERS1/S_BRAM",
+                                  "bram_connect_0/M_BRAM1"
+                                ]
+                              },
                               "BRAM_PORT_FILTER_3_1": {
                                 "interface_ports": [
                                   "BRAM_PORT_FILTER_3",
@@ -11837,24 +11912,6 @@
                                 "interface_ports": [
                                   "S_BRAM",
                                   "bram_connect_0/S_BRAM"
-                                ]
-                              },
-                              "BRAM_PORT_FILTER_2_1": {
-                                "interface_ports": [
-                                  "BRAM_PORT_FILTER_2",
-                                  "TWO_FILTERS1/BRAM_PORT_FILTER_0"
-                                ]
-                              },
-                              "BRAM_PORT_FILTER_0_1": {
-                                "interface_ports": [
-                                  "BRAM_PORT_FILTER_0",
-                                  "TWO_FILTERS/BRAM_PORT_FILTER_0"
-                                ]
-                              },
-                              "S_BRAM_2": {
-                                "interface_ports": [
-                                  "TWO_FILTERS1/S_BRAM",
-                                  "bram_connect_0/M_BRAM1"
                                 ]
                               }
                             },
@@ -12239,6 +12296,30 @@
                       }
                     },
                     "interface_nets": {
+                      "BRAM_PORT_FILTER_5_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_5",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_5"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_3_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_3",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_3"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_6_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_6",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_4_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_4",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_4"
+                        ]
+                      },
                       "BRAM_PORT_FILTER_9_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_9",
@@ -12315,30 +12396,6 @@
                         "interface_ports": [
                           "BRAM_PORT_FILTER_1",
                           "EIGHT_FILTERS/BRAM_PORT_FILTER_1"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_5_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_5",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_5"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_3_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_3",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_3"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_6_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_6",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_4_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_4",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_4"
                         ]
                       },
                       "BRAM_PORT_FILTER_10_1": {
@@ -22882,6 +22939,78 @@
                       }
                     },
                     "interface_nets": {
+                      "BRAM_PORT_FILTER_0_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_0",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_0"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_3_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_3",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_3"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_4_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_4",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_4"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_11_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_11",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_3"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_12_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_12",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_4"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_15_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_15",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_7"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_13_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_13",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_5"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_10_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_10",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_6_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_6",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
+                        ]
+                      },
+                      "S_BRAM_1": {
+                        "interface_ports": [
+                          "S_BRAM",
+                          "bram_connect_0/S_BRAM"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_8_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_8",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_0"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_9_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_9",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
+                        ]
+                      },
                       "BRAM_PORT_FILTER_5_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_5",
@@ -22912,12 +23041,6 @@
                           "EIGHT_FILTERS1/S_BRAM"
                         ]
                       },
-                      "BRAM_PORT_FILTER_0_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_0",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_0"
-                        ]
-                      },
                       "BRAM_PORT_FILTER_1_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_1",
@@ -22928,72 +23051,6 @@
                         "interface_ports": [
                           "BRAM_PORT_FILTER_2",
                           "EIGHT_FILTERS/BRAM_PORT_FILTER_2"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_3_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_3",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_3"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_4_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_4",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_4"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_11_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_11",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_3"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_13_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_13",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_5"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_12_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_12",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_4"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_15_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_15",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_7"
-                        ]
-                      },
-                      "S_BRAM_1": {
-                        "interface_ports": [
-                          "S_BRAM",
-                          "bram_connect_0/S_BRAM"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_10_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_10",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_6_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_6",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_8_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_8",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_0"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_9_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_9",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
                         ]
                       }
                     },
@@ -23009,6 +23066,30 @@
                   }
                 },
                 "interface_nets": {
+                  "BRAM_PORT_FILTER_27_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_27",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_11"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_24_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_24",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_8"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_13_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_13",
+                      "SIXTEEN_FILTERS/BRAM_PORT_FILTER_13"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_18_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_18",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_2"
+                    ]
+                  },
                   "BRAM_PORT_FILTER_21_1": {
                     "interface_ports": [
                       "BRAM_PORT_FILTER_21",
@@ -23085,30 +23166,6 @@
                     "interface_ports": [
                       "BRAM_PORT_FILTER_12",
                       "SIXTEEN_FILTERS/BRAM_PORT_FILTER_12"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_27_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_27",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_11"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_24_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_24",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_8"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_13_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_13",
-                      "SIXTEEN_FILTERS/BRAM_PORT_FILTER_13"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_18_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_18",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_2"
                     ]
                   },
                   "BRAM_PORT_FILTER_2_1": {
@@ -24493,6 +24550,12 @@
                                       }
                                     },
                                     "interface_nets": {
+                                      "bram_switch_0_BLK_MEM_PORTA1": {
+                                        "interface_ports": [
+                                          "blk_mem_gen_1/BRAM_PORTA",
+                                          "bram_switch_1/BLK_MEM_PORT1"
+                                        ]
+                                      },
                                       "bram_switch_0_BLK_MEM_PORTA0": {
                                         "interface_ports": [
                                           "blk_mem_gen_0/BRAM_PORTA",
@@ -24509,12 +24572,6 @@
                                         "interface_ports": [
                                           "BRAM_PORT",
                                           "bram_switch_1/BRAM_PORT1"
-                                        ]
-                                      },
-                                      "bram_switch_0_BLK_MEM_PORTA1": {
-                                        "interface_ports": [
-                                          "blk_mem_gen_1/BRAM_PORTA",
-                                          "bram_switch_1/BLK_MEM_PORT1"
                                         ]
                                       }
                                     },
@@ -27158,10 +27215,10 @@
                                   }
                                 },
                                 "interface_nets": {
-                                  "S_BRAM_1": {
+                                  "bram_read_delay_1_S_BRAM": {
                                     "interface_ports": [
-                                      "S_BRAM",
-                                      "bram_connect_0/S_BRAM"
+                                      "bram_read_delay_1/S_BRAM",
+                                      "bram_filter_1/BRAM_PORT0"
                                     ]
                                   },
                                   "bram_read_delay_0_S_BRAM": {
@@ -27170,16 +27227,16 @@
                                       "bram_filter_0/BRAM_PORT0"
                                     ]
                                   },
-                                  "bram_read_delay_1_S_BRAM": {
-                                    "interface_ports": [
-                                      "bram_read_delay_1/S_BRAM",
-                                      "bram_filter_1/BRAM_PORT0"
-                                    ]
-                                  },
                                   "bram_connect_0_M_BRAM1": {
                                     "interface_ports": [
                                       "bram_connect_0/M_BRAM1",
                                       "bram_read_delay_1/M_BRAM"
+                                    ]
+                                  },
+                                  "S_BRAM_1": {
+                                    "interface_ports": [
+                                      "S_BRAM",
+                                      "bram_connect_0/S_BRAM"
                                     ]
                                   },
                                   "bram_connect_0_M_BRAM0": {
@@ -33555,6 +33612,12 @@
                                   }
                                 },
                                 "interface_nets": {
+                                  "bram_read_delay_1_S_BRAM": {
+                                    "interface_ports": [
+                                      "bram_read_delay_1/S_BRAM",
+                                      "bram_filter_1/BRAM_PORT0"
+                                    ]
+                                  },
                                   "bram_connect_0_M_BRAM1": {
                                     "interface_ports": [
                                       "bram_connect_0/M_BRAM1",
@@ -33589,12 +33652,6 @@
                                     "interface_ports": [
                                       "bram_read_delay_0/S_BRAM",
                                       "bram_filter_0/BRAM_PORT0"
-                                    ]
-                                  },
-                                  "bram_read_delay_1_S_BRAM": {
-                                    "interface_ports": [
-                                      "bram_read_delay_1/S_BRAM",
-                                      "bram_filter_1/BRAM_PORT0"
                                     ]
                                   }
                                 },
@@ -33810,36 +33867,6 @@
                           }
                         },
                         "interface_nets": {
-                          "BRAM_PORT_FILTER_6_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_6",
-                              "FOUR_FILTERS1/BRAM_PORT_FILTER_2"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_7_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_7",
-                              "FOUR_FILTERS1/BRAM_PORT_FILTER_3"
-                            ]
-                          },
-                          "S_BRAM_3": {
-                            "interface_ports": [
-                              "S_BRAM",
-                              "bram_connect_0/S_BRAM"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_0_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_0",
-                              "FOUR_FILTERS/BRAM_PORT_FILTER_0"
-                            ]
-                          },
-                          "S_BRAM_2": {
-                            "interface_ports": [
-                              "FOUR_FILTERS1/S_BRAM",
-                              "bram_connect_0/M_BRAM1"
-                            ]
-                          },
                           "S_BRAM_1": {
                             "interface_ports": [
                               "FOUR_FILTERS/S_BRAM",
@@ -33874,6 +33901,36 @@
                             "interface_ports": [
                               "BRAM_PORT_FILTER_5",
                               "FOUR_FILTERS1/BRAM_PORT_FILTER_1"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_6_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_6",
+                              "FOUR_FILTERS1/BRAM_PORT_FILTER_2"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_7_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_7",
+                              "FOUR_FILTERS1/BRAM_PORT_FILTER_3"
+                            ]
+                          },
+                          "S_BRAM_3": {
+                            "interface_ports": [
+                              "S_BRAM",
+                              "bram_connect_0/S_BRAM"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_0_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_0",
+                              "FOUR_FILTERS/BRAM_PORT_FILTER_0"
+                            ]
+                          },
+                          "S_BRAM_2": {
+                            "interface_ports": [
+                              "FOUR_FILTERS1/S_BRAM",
+                              "bram_connect_0/M_BRAM1"
                             ]
                           }
                         },
@@ -34034,6 +34091,42 @@
                       }
                     },
                     "interface_nets": {
+                      "BRAM_PORT_FILTER_6_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_6",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_10_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_10",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
+                        ]
+                      },
+                      "S_BRAM_1": {
+                        "interface_ports": [
+                          "S_BRAM",
+                          "bram_connect_0/S_BRAM"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_9_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_9",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_8_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_8",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_0"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_7_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_7",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_7"
+                        ]
+                      },
                       "BRAM_PORT_FILTER_12_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_12",
@@ -34100,12 +34193,6 @@
                           "EIGHT_FILTERS/BRAM_PORT_FILTER_1"
                         ]
                       },
-                      "BRAM_PORT_FILTER_6_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_6",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_6"
-                        ]
-                      },
                       "BRAM_PORT_FILTER_5_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_5",
@@ -34116,36 +34203,6 @@
                         "interface_ports": [
                           "BRAM_PORT_FILTER_13",
                           "EIGHT_FILTERS1/BRAM_PORT_FILTER_5"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_9_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_9",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_8_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_8",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_0"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_7_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_7",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_7"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_10_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_10",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
-                        ]
-                      },
-                      "S_BRAM_1": {
-                        "interface_ports": [
-                          "S_BRAM",
-                          "bram_connect_0/S_BRAM"
                         ]
                       }
                     },
@@ -41814,24 +41871,6 @@
                               }
                             },
                             "interface_nets": {
-                              "BRAM_PORT_FILTER_2_1": {
-                                "interface_ports": [
-                                  "BRAM_PORT_FILTER_2",
-                                  "TWO_FILTERS1/BRAM_PORT_FILTER_0"
-                                ]
-                              },
-                              "S_BRAM_2": {
-                                "interface_ports": [
-                                  "TWO_FILTERS1/S_BRAM",
-                                  "bram_connect_0/M_BRAM1"
-                                ]
-                              },
-                              "BRAM_PORT_FILTER_1_1": {
-                                "interface_ports": [
-                                  "BRAM_PORT_FILTER_1",
-                                  "TWO_FILTERS/BRAM_PORT_FILTER_1"
-                                ]
-                              },
                               "BRAM_PORT_FILTER_0_1": {
                                 "interface_ports": [
                                   "BRAM_PORT_FILTER_0",
@@ -41854,6 +41893,24 @@
                                 "interface_ports": [
                                   "bram_connect_0/M_BRAM0",
                                   "TWO_FILTERS/S_BRAM"
+                                ]
+                              },
+                              "BRAM_PORT_FILTER_2_1": {
+                                "interface_ports": [
+                                  "BRAM_PORT_FILTER_2",
+                                  "TWO_FILTERS1/BRAM_PORT_FILTER_0"
+                                ]
+                              },
+                              "S_BRAM_2": {
+                                "interface_ports": [
+                                  "TWO_FILTERS1/S_BRAM",
+                                  "bram_connect_0/M_BRAM1"
+                                ]
+                              },
+                              "BRAM_PORT_FILTER_1_1": {
+                                "interface_ports": [
+                                  "BRAM_PORT_FILTER_1",
+                                  "TWO_FILTERS/BRAM_PORT_FILTER_1"
                                 ]
                               }
                             },
@@ -44453,6 +44510,36 @@
                           }
                         },
                         "interface_nets": {
+                          "BRAM_PORT_FILTER_2_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_2",
+                              "FOUR_FILTERS/BRAM_PORT_FILTER_2"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_5_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_5",
+                              "FOUR_FILTERS1/BRAM_PORT_FILTER_1"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_6_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_6",
+                              "FOUR_FILTERS1/BRAM_PORT_FILTER_2"
+                            ]
+                          },
+                          "BRAM_PORT_FILTER_7_1": {
+                            "interface_ports": [
+                              "BRAM_PORT_FILTER_7",
+                              "FOUR_FILTERS1/BRAM_PORT_FILTER_3"
+                            ]
+                          },
+                          "S_BRAM_3": {
+                            "interface_ports": [
+                              "S_BRAM",
+                              "bram_connect_0/S_BRAM"
+                            ]
+                          },
                           "BRAM_PORT_FILTER_1_1": {
                             "interface_ports": [
                               "BRAM_PORT_FILTER_1",
@@ -44487,36 +44574,6 @@
                             "interface_ports": [
                               "BRAM_PORT_FILTER_3",
                               "FOUR_FILTERS/BRAM_PORT_FILTER_3"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_2_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_2",
-                              "FOUR_FILTERS/BRAM_PORT_FILTER_2"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_5_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_5",
-                              "FOUR_FILTERS1/BRAM_PORT_FILTER_1"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_6_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_6",
-                              "FOUR_FILTERS1/BRAM_PORT_FILTER_2"
-                            ]
-                          },
-                          "BRAM_PORT_FILTER_7_1": {
-                            "interface_ports": [
-                              "BRAM_PORT_FILTER_7",
-                              "FOUR_FILTERS1/BRAM_PORT_FILTER_3"
-                            ]
-                          },
-                          "S_BRAM_3": {
-                            "interface_ports": [
-                              "S_BRAM",
-                              "bram_connect_0/S_BRAM"
                             ]
                           }
                         },
@@ -44677,6 +44734,30 @@
                       }
                     },
                     "interface_nets": {
+                      "BRAM_PORT_FILTER_2_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_2",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_2"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_5_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_5",
+                          "EIGHT_FILTERS/BRAM_PORT_FILTER_5"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_9_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_9",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
+                        ]
+                      },
+                      "BRAM_PORT_FILTER_10_1": {
+                        "interface_ports": [
+                          "BRAM_PORT_FILTER_10",
+                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
+                        ]
+                      },
                       "BRAM_PORT_FILTER_6_1": {
                         "interface_ports": [
                           "BRAM_PORT_FILTER_6",
@@ -44755,30 +44836,6 @@
                           "EIGHT_FILTERS/BRAM_PORT_FILTER_7"
                         ]
                       },
-                      "BRAM_PORT_FILTER_2_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_2",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_2"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_5_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_5",
-                          "EIGHT_FILTERS/BRAM_PORT_FILTER_5"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_9_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_9",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_1"
-                        ]
-                      },
-                      "BRAM_PORT_FILTER_10_1": {
-                        "interface_ports": [
-                          "BRAM_PORT_FILTER_10",
-                          "EIGHT_FILTERS1/BRAM_PORT_FILTER_2"
-                        ]
-                      },
                       "S_BRAM_1": {
                         "interface_ports": [
                           "S_BRAM",
@@ -44804,6 +44861,30 @@
                   }
                 },
                 "interface_nets": {
+                  "BRAM_PORT_FILTER_19_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_19",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_3"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_24_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_24",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_8"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_23_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_23",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_7"
+                    ]
+                  },
+                  "BRAM_PORT_FILTER_22_1": {
+                    "interface_ports": [
+                      "BRAM_PORT_FILTER_22",
+                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_6"
+                    ]
+                  },
                   "BRAM_PORT_FILTER_5_1": {
                     "interface_ports": [
                       "BRAM_PORT_FILTER_5",
@@ -44880,30 +44961,6 @@
                     "interface_ports": [
                       "BRAM_PORT_FILTER_20",
                       "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_4"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_19_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_19",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_3"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_24_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_24",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_8"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_23_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_23",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_7"
-                    ]
-                  },
-                  "BRAM_PORT_FILTER_22_1": {
-                    "interface_ports": [
-                      "BRAM_PORT_FILTER_22",
-                      "SIXTEEN_FILTERS1/BRAM_PORT_FILTER_6"
                     ]
                   },
                   "BRAM_PORT_FILTER_25_1": {
@@ -45027,6 +45084,216 @@
               }
             },
             "interface_nets": {
+              "BRAM_PORT_FILTER_40_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_40",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_8"
+                ]
+              },
+              "BRAM_PORT_FILTER_56_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_56",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_24"
+                ]
+              },
+              "BRAM_PORT_FILTER_57_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_57",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_25"
+                ]
+              },
+              "BRAM_PORT_FILTER_52_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_52",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_20"
+                ]
+              },
+              "BRAM_PORT_FILTER_59_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_59",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_27"
+                ]
+              },
+              "BRAM_PORT_FILTER_54_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_54",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_22"
+                ]
+              },
+              "BRAM_PORT_FILTER_55_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_55",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_23"
+                ]
+              },
+              "BRAM_PORT_FILTER_61_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_61",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_29"
+                ]
+              },
+              "BRAM_PORT_FILTER_62_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_62",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_30"
+                ]
+              },
+              "BRAM_PORT_FILTER_60_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_60",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_28"
+                ]
+              },
+              "BRAM_PORT_FILTER_21_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_21",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_21"
+                ]
+              },
+              "BRAM_PORT_FILTER_50_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_50",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_18"
+                ]
+              },
+              "BRAM_PORT_FILTER_44_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_44",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_12"
+                ]
+              },
+              "BRAM_PORT_FILTER_49_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_49",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_17"
+                ]
+              },
+              "BRAM_PORT_FILTER_47_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_47",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_15"
+                ]
+              },
+              "BRAM_PORT_FILTER_42_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_42",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_10"
+                ]
+              },
+              "BRAM_PORT_FILTER_48_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_48",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_16"
+                ]
+              },
+              "BRAM_PORT_FILTER_51_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_51",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_19"
+                ]
+              },
+              "BRAM_PORT_FILTER_58_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_58",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_26"
+                ]
+              },
+              "BRAM_PORT_FILTER_53_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_53",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_21"
+                ]
+              },
+              "BRAM_PORT_FILTER_16_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_16",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_16"
+                ]
+              },
+              "BRAM_PORT_FILTER_18_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_18",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_18"
+                ]
+              },
+              "BRAM_PORT_FILTER_32_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_32",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_0"
+                ]
+              },
+              "BRAM_PORT_FILTER_10_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_10",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_10"
+                ]
+              },
+              "BRAM_PORT_FILTER_12_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_12",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_12"
+                ]
+              },
+              "BRAM_PORT_FILTER_2_2": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_2",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_2"
+                ]
+              },
+              "BRAM_PORT_FILTER_15_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_15",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_15"
+                ]
+              },
+              "BRAM_PORT_FILTER_22_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_22",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_22"
+                ]
+              },
+              "BRAM_PORT_FILTER_19_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_19",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_19"
+                ]
+              },
+              "BRAM_PORT_FILTER_27_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_27",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_27"
+                ]
+              },
+              "BRAM_PORT_FILTER_33_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_33",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_1"
+                ]
+              },
+              "BRAM_PORT_FILTER_20_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_20",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_20"
+                ]
+              },
+              "BRAM_PORT_FILTER_26_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_26",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_26"
+                ]
+              },
+              "BRAM_PORT_FILTER_34_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_34",
+                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_2"
+                ]
+              },
+              "BRAM_PORT_FILTER_5_1": {
+                "interface_ports": [
+                  "BRAM_PORT_FILTER_5",
+                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_5"
+                ]
+              },
               "BRAM_PORT_FILTER_4_1": {
                 "interface_ports": [
                   "BRAM_PORT_FILTER_4",
@@ -45115,18 +45382,6 @@
                 "interface_ports": [
                   "BRAM_PORT_FILTER_46",
                   "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_14"
-                ]
-              },
-              "BRAM_PORT_FILTER_34_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_34",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_2"
-                ]
-              },
-              "BRAM_PORT_FILTER_5_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_5",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_5"
                 ]
               },
               "BRAM_PORT_FILTER_38_1": {
@@ -45229,204 +45484,6 @@
                 "interface_ports": [
                   "BRAM_PORT_FILTER_11",
                   "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_11"
-                ]
-              },
-              "BRAM_PORT_FILTER_16_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_16",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_16"
-                ]
-              },
-              "BRAM_PORT_FILTER_18_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_18",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_18"
-                ]
-              },
-              "BRAM_PORT_FILTER_32_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_32",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_0"
-                ]
-              },
-              "BRAM_PORT_FILTER_10_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_10",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_10"
-                ]
-              },
-              "BRAM_PORT_FILTER_12_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_12",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_12"
-                ]
-              },
-              "BRAM_PORT_FILTER_2_2": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_2",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_2"
-                ]
-              },
-              "BRAM_PORT_FILTER_15_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_15",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_15"
-                ]
-              },
-              "BRAM_PORT_FILTER_22_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_22",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_22"
-                ]
-              },
-              "BRAM_PORT_FILTER_19_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_19",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_19"
-                ]
-              },
-              "BRAM_PORT_FILTER_27_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_27",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_27"
-                ]
-              },
-              "BRAM_PORT_FILTER_33_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_33",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_1"
-                ]
-              },
-              "BRAM_PORT_FILTER_20_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_20",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_20"
-                ]
-              },
-              "BRAM_PORT_FILTER_26_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_26",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_26"
-                ]
-              },
-              "BRAM_PORT_FILTER_21_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_21",
-                  "THIRTY_TWO_FILTERS/BRAM_PORT_FILTER_21"
-                ]
-              },
-              "BRAM_PORT_FILTER_50_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_50",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_18"
-                ]
-              },
-              "BRAM_PORT_FILTER_44_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_44",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_12"
-                ]
-              },
-              "BRAM_PORT_FILTER_49_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_49",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_17"
-                ]
-              },
-              "BRAM_PORT_FILTER_47_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_47",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_15"
-                ]
-              },
-              "BRAM_PORT_FILTER_42_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_42",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_10"
-                ]
-              },
-              "BRAM_PORT_FILTER_48_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_48",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_16"
-                ]
-              },
-              "BRAM_PORT_FILTER_40_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_40",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_8"
-                ]
-              },
-              "BRAM_PORT_FILTER_56_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_56",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_24"
-                ]
-              },
-              "BRAM_PORT_FILTER_51_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_51",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_19"
-                ]
-              },
-              "BRAM_PORT_FILTER_58_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_58",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_26"
-                ]
-              },
-              "BRAM_PORT_FILTER_53_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_53",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_21"
-                ]
-              },
-              "BRAM_PORT_FILTER_57_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_57",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_25"
-                ]
-              },
-              "BRAM_PORT_FILTER_52_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_52",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_20"
-                ]
-              },
-              "BRAM_PORT_FILTER_59_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_59",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_27"
-                ]
-              },
-              "BRAM_PORT_FILTER_54_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_54",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_22"
-                ]
-              },
-              "BRAM_PORT_FILTER_55_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_55",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_23"
-                ]
-              },
-              "BRAM_PORT_FILTER_61_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_61",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_29"
-                ]
-              },
-              "BRAM_PORT_FILTER_62_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_62",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_30"
-                ]
-              },
-              "BRAM_PORT_FILTER_60_1": {
-                "interface_ports": [
-                  "BRAM_PORT_FILTER_60",
-                  "THIRTY_TWO_FILTERS1/BRAM_PORT_FILTER_28"
                 ]
               }
             },
@@ -45807,6 +45864,14 @@
               "bram_mux_0": {
                 "vlnv": "xilinx.com:module_ref:bram_mux:1.0",
                 "xci_name": "conv_accelerator_bd_bram_mux_0_1",
+                "parameters": {
+                  "ADDR_DEPTH": {
+                    "value": "32"
+                  },
+                  "DATA_WIDTH": {
+                    "value": "32"
+                  }
+                },
                 "reference_info": {
                   "ref_type": "hdl",
                   "ref_name": "bram_mux",
@@ -45824,25 +45889,25 @@
                       "DOUT": {
                         "physical_name": "BRAM_PORT0_dout",
                         "direction": "O",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "DIN": {
                         "physical_name": "BRAM_PORT0_din",
                         "direction": "I",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "WE": {
                         "physical_name": "BRAM_PORT0_we",
                         "direction": "I",
-                        "left": "7",
+                        "left": "3",
                         "right": "0"
                       },
                       "ADDR": {
                         "physical_name": "BRAM_PORT0_addr",
                         "direction": "I",
-                        "left": "12",
+                        "left": "31",
                         "right": "0"
                       },
                       "CLK": {
@@ -45866,25 +45931,25 @@
                       "DOUT": {
                         "physical_name": "BRAM_PORT1_dout",
                         "direction": "O",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "DIN": {
                         "physical_name": "BRAM_PORT1_din",
                         "direction": "I",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "WE": {
                         "physical_name": "BRAM_PORT1_we",
                         "direction": "I",
-                        "left": "7",
+                        "left": "3",
                         "right": "0"
                       },
                       "ADDR": {
                         "physical_name": "BRAM_PORT1_addr",
                         "direction": "I",
-                        "left": "12",
+                        "left": "31",
                         "right": "0"
                       },
                       "CLK": {
@@ -45908,25 +45973,25 @@
                       "DOUT": {
                         "physical_name": "BRAM_PORT_dout",
                         "direction": "I",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "DIN": {
                         "physical_name": "BRAM_PORT_din",
                         "direction": "O",
-                        "left": "63",
+                        "left": "31",
                         "right": "0"
                       },
                       "WE": {
                         "physical_name": "BRAM_PORT_we",
                         "direction": "O",
-                        "left": "7",
+                        "left": "3",
                         "right": "0"
                       },
                       "ADDR": {
                         "physical_name": "BRAM_PORT_addr",
                         "direction": "O",
-                        "left": "12",
+                        "left": "31",
                         "right": "0"
                       },
                       "CLK": {
@@ -46539,232 +46604,16 @@
           }
         },
         "interface_nets": {
-          "BRAM_PORT_FILTER_9_1": {
+          "bram_read_delay_0_S_BRAM": {
             "interface_ports": [
-              "BRAM_PORT_FILTER_09",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_9"
+              "bram_read_delay_0/S_BRAM",
+              "BRAM_INPUT_BANK/BRAM_INPUT_DMA_PORT"
             ]
           },
-          "BRAM_OUTPUT_ACCEL_PORT_1": {
+          "axi_bram_ctrl_0_BRAM_PORTA": {
             "interface_ports": [
-              "BRAM_OUTPUT_ACCEL_PORT",
-              "BRAM_OUTPUT_BANKS/BRAM_OUTPUT_ACCEL_PORT"
-            ]
-          },
-          "BRAM_INPUT_ACCEL_PORT_1": {
-            "interface_ports": [
-              "BRAM_INPUT_ACCEL_PORT",
-              "BRAM_INPUT_BANK/BRAM_INPUT_ACCEL_PORT"
-            ]
-          },
-          "BRAM_PORT_FILTER_38_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_38",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_38"
-            ]
-          },
-          "BRAM_PORT_FILTER_48_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_48",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_48"
-            ]
-          },
-          "BRAM_PORT_FILTER_50_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_50",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_50"
-            ]
-          },
-          "BRAM_PORT_FILTER_49_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_49",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_49"
-            ]
-          },
-          "BRAM_PORT_FILTER_7_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_07",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_7"
-            ]
-          },
-          "BRAM_PORT_FILTER_45_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_45",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_45"
-            ]
-          },
-          "BRAM_PORT_FILTER_47_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_47",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_47"
-            ]
-          },
-          "BRAM_PORT_FILTER_46_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_46",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_46"
-            ]
-          },
-          "BRAM_PORT_FILTER_32_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_32",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_32"
-            ]
-          },
-          "BRAM_PORT_FILTER_0_2": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_00",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_0"
-            ]
-          },
-          "BRAM_PORT_FILTER_10_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_10",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_10"
-            ]
-          },
-          "BRAM_PORT_FILTER_43_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_43",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_43"
-            ]
-          },
-          "BRAM_PORT_FILTER_42_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_42",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_42"
-            ]
-          },
-          "BRAM_PORT_FILTER_44_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_44",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_44"
-            ]
-          },
-          "BRAM_PORT_FILTER_8_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_08",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_8"
-            ]
-          },
-          "BRAM_PORT_FILTER_54_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_54",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_54"
-            ]
-          },
-          "BRAM_PORT_FILTER_37_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_37",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_37"
-            ]
-          },
-          "BRAM_PORT_FILTER_11_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_11",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_11"
-            ]
-          },
-          "BRAM_PORT_FILTER_14_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_14",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_14"
-            ]
-          },
-          "BRAM_PORT_FILTER_35_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_35",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_35"
-            ]
-          },
-          "BRAM_PORT_FILTER_36_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_36",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_36"
-            ]
-          },
-          "BRAM_PORT_FILTER_51_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_51",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_51"
-            ]
-          },
-          "BRAM_PORT_FILTER_52_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_52",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_52"
-            ]
-          },
-          "BRAM_PORT_FILTER_31_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_31",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_31"
-            ]
-          },
-          "BRAM_PORT_FILTER_4_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_04",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_4"
-            ]
-          },
-          "BRAM_PORT_FILTER_12_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_12",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_12"
-            ]
-          },
-          "BRAM_PORT_FILTER_39_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_39",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_39"
-            ]
-          },
-          "BRAM_PORT_FILTER_25_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_25",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_25"
-            ]
-          },
-          "BRAM_PORT_FILTER_23_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_23",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_23"
-            ]
-          },
-          "BRAM_PORT_FILTER_22_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_22",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_22"
-            ]
-          },
-          "BRAM_PORT_FILTER_17_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_17",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_17"
-            ]
-          },
-          "BRAM_PORT_FILTER_16_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_16",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_16"
-            ]
-          },
-          "BRAM_PORT_FILTER_1_2": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_01",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_1"
-            ]
-          },
-          "BRAM_PORT_FILTER_33_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_33",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_33"
-            ]
-          },
-          "BRAM_PORT_FILTER_58_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_58",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_58"
+              "axi_bram_ctrl_0/BRAM_PORTA",
+              "bram_connect_5/S_BRAM"
             ]
           },
           "BRAM_PORT_FILTER_6_1": {
@@ -46819,6 +46668,288 @@
             "interface_ports": [
               "BRAM_PORT_FILTER_41",
               "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_41"
+            ]
+          },
+          "BRAM_PORT_FILTER_35_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_35",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_35"
+            ]
+          },
+          "BRAM_PORT_FILTER_36_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_36",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_36"
+            ]
+          },
+          "BRAM_PORT_FILTER_51_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_51",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_51"
+            ]
+          },
+          "bram_connect_6_M_BRAM0": {
+            "interface_ports": [
+              "bram_read_delay_0/M_BRAM",
+              "bram_connect_6/M_BRAM0"
+            ]
+          },
+          "bram_read_delay_1_S_BRAM": {
+            "interface_ports": [
+              "bram_read_delay_1/S_BRAM",
+              "BRAM_OUTPUT_BANKS/BRAM_OUTPUT_DMA_PORT"
+            ]
+          },
+          "bram_connect_6_M_BRAM1": {
+            "interface_ports": [
+              "bram_read_delay_1/M_BRAM",
+              "bram_connect_6/M_BRAM1"
+            ]
+          },
+          "S_AXI_BRAM_1": {
+            "interface_ports": [
+              "S_AXI_BRAM",
+              "axi_bram_ctrl_0/S_AXI"
+            ]
+          },
+          "bram_connect_5_M_BRAM1": {
+            "interface_ports": [
+              "bram_connect_5/M_BRAM1",
+              "SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT"
+            ]
+          },
+          "bram_connect_5_M_BRAM0": {
+            "interface_ports": [
+              "bram_connect_5/M_BRAM0",
+              "bram_connect_6/S_BRAM"
+            ]
+          },
+          "BRAM_PORT_FILTER_31_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_31",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_31"
+            ]
+          },
+          "BRAM_PORT_FILTER_1_2": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_01",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_1"
+            ]
+          },
+          "BRAM_PORT_FILTER_33_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_33",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_33"
+            ]
+          },
+          "BRAM_PORT_FILTER_58_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_58",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_58"
+            ]
+          },
+          "BRAM_PORT_FILTER_52_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_52",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_52"
+            ]
+          },
+          "BRAM_PORT_FILTER_4_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_04",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_4"
+            ]
+          },
+          "BRAM_PORT_FILTER_12_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_12",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_12"
+            ]
+          },
+          "BRAM_PORT_FILTER_39_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_39",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_39"
+            ]
+          },
+          "BRAM_PORT_FILTER_25_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_25",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_25"
+            ]
+          },
+          "BRAM_PORT_FILTER_23_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_23",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_23"
+            ]
+          },
+          "BRAM_PORT_FILTER_22_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_22",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_22"
+            ]
+          },
+          "BRAM_PORT_FILTER_17_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_17",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_17"
+            ]
+          },
+          "BRAM_PORT_FILTER_16_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_16",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_16"
+            ]
+          },
+          "BRAM_PORT_FILTER_44_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_44",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_44"
+            ]
+          },
+          "BRAM_PORT_FILTER_9_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_09",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_9"
+            ]
+          },
+          "BRAM_OUTPUT_ACCEL_PORT_1": {
+            "interface_ports": [
+              "BRAM_OUTPUT_ACCEL_PORT",
+              "BRAM_OUTPUT_BANKS/BRAM_OUTPUT_ACCEL_PORT"
+            ]
+          },
+          "BRAM_PORT_FILTER_43_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_43",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_43"
+            ]
+          },
+          "BRAM_PORT_FILTER_42_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_42",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_42"
+            ]
+          },
+          "BRAM_PORT_FILTER_8_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_08",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_8"
+            ]
+          },
+          "BRAM_PORT_FILTER_54_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_54",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_54"
+            ]
+          },
+          "BRAM_PORT_FILTER_37_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_37",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_37"
+            ]
+          },
+          "BRAM_PORT_FILTER_11_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_11",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_11"
+            ]
+          },
+          "BRAM_PORT_FILTER_14_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_14",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_14"
+            ]
+          },
+          "BRAM_PORT_FILTER_18_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_18",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_18"
+            ]
+          },
+          "BRAM_PORT_FILTER_53_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_53",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_53"
+            ]
+          },
+          "BRAM_PORT_FILTER_57_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_57",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_57"
+            ]
+          },
+          "BRAM_PORT_FILTER_59_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_59",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_59"
+            ]
+          },
+          "BRAM_PORT_FILTER_60_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_60",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_60"
+            ]
+          },
+          "BRAM_PORT_FILTER_63_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_63",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_63"
+            ]
+          },
+          "BRAM_INPUT_ACCEL_PORT_1": {
+            "interface_ports": [
+              "BRAM_INPUT_ACCEL_PORT",
+              "BRAM_INPUT_BANK/BRAM_INPUT_ACCEL_PORT"
+            ]
+          },
+          "BRAM_PORT_FILTER_38_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_38",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_38"
+            ]
+          },
+          "BRAM_PORT_FILTER_48_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_48",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_48"
+            ]
+          },
+          "BRAM_PORT_FILTER_50_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_50",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_50"
+            ]
+          },
+          "BRAM_PORT_FILTER_49_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_49",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_49"
+            ]
+          },
+          "BRAM_PORT_FILTER_7_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_07",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_7"
+            ]
+          },
+          "BRAM_PORT_FILTER_45_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_45",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_45"
+            ]
+          },
+          "BRAM_PORT_FILTER_47_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_47",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_47"
+            ]
+          },
+          "BRAM_PORT_FILTER_46_1": {
+            "interface_ports": [
+              "BRAM_PORT_FILTER_46",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_46"
             ]
           },
           "BRAM_PORT_FILTER_34_1": {
@@ -46899,88 +47030,22 @@
               "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_19"
             ]
           },
-          "BRAM_PORT_FILTER_18_1": {
+          "BRAM_PORT_FILTER_32_1": {
             "interface_ports": [
-              "BRAM_PORT_FILTER_18",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_18"
+              "BRAM_PORT_FILTER_32",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_32"
             ]
           },
-          "BRAM_PORT_FILTER_53_1": {
+          "BRAM_PORT_FILTER_0_2": {
             "interface_ports": [
-              "BRAM_PORT_FILTER_53",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_53"
+              "BRAM_PORT_FILTER_00",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_0"
             ]
           },
-          "BRAM_PORT_FILTER_57_1": {
+          "BRAM_PORT_FILTER_10_1": {
             "interface_ports": [
-              "BRAM_PORT_FILTER_57",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_57"
-            ]
-          },
-          "BRAM_PORT_FILTER_59_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_59",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_59"
-            ]
-          },
-          "BRAM_PORT_FILTER_60_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_60",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_60"
-            ]
-          },
-          "BRAM_PORT_FILTER_63_1": {
-            "interface_ports": [
-              "BRAM_PORT_FILTER_63",
-              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_63"
-            ]
-          },
-          "bram_connect_6_M_BRAM0": {
-            "interface_ports": [
-              "bram_read_delay_0/M_BRAM",
-              "bram_connect_6/M_BRAM0"
-            ]
-          },
-          "bram_connect_5_M_BRAM1": {
-            "interface_ports": [
-              "bram_connect_5/M_BRAM1",
-              "bram_connect_6/S_BRAM"
-            ]
-          },
-          "bram_read_delay_1_S_BRAM": {
-            "interface_ports": [
-              "bram_read_delay_1/S_BRAM",
-              "BRAM_OUTPUT_BANKS/BRAM_OUTPUT_DMA_PORT"
-            ]
-          },
-          "bram_connect_6_M_BRAM1": {
-            "interface_ports": [
-              "bram_read_delay_1/M_BRAM",
-              "bram_connect_6/M_BRAM1"
-            ]
-          },
-          "bram_read_delay_0_S_BRAM": {
-            "interface_ports": [
-              "bram_read_delay_0/S_BRAM",
-              "BRAM_INPUT_BANK/BRAM_INPUT_DMA_PORT"
-            ]
-          },
-          "axi_bram_ctrl_0_BRAM_PORTA": {
-            "interface_ports": [
-              "axi_bram_ctrl_0/BRAM_PORTA",
-              "bram_connect_5/S_BRAM"
-            ]
-          },
-          "S_AXI_BRAM_1": {
-            "interface_ports": [
-              "S_AXI_BRAM",
-              "axi_bram_ctrl_0/S_AXI"
-            ]
-          },
-          "bram_connect_5_M_BRAM0": {
-            "interface_ports": [
-              "bram_connect_5/M_BRAM0",
-              "SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT"
+              "BRAM_PORT_FILTER_10",
+              "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_10"
             ]
           }
         },
@@ -51457,12 +51522,16 @@
                 "value": "AXI4LITE",
                 "value_src": "constant"
               },
+              "FREQ_HZ": {
+                "value": "50000000",
+                "value_src": "user_prop"
+              },
               "ID_WIDTH": {
                 "value": "0",
                 "value_src": "constant"
               },
               "ADDR_WIDTH": {
-                "value": "8",
+                "value": "9",
                 "value_src": "auto"
               },
               "AWUSER_WIDTH": {
@@ -51540,13 +51609,17 @@
               "MAX_BURST_LENGTH": {
                 "value": "1",
                 "value_src": "auto"
+              },
+              "CLK_DOMAIN": {
+                "value": "conv_accelerator_bd_processing_system7_0_0_FCLK_CLK0",
+                "value_src": "default_prop"
               }
             },
             "port_maps": {
               "AWADDR": {
                 "physical_name": "S_AXI_LITE_AWADDR",
                 "direction": "I",
-                "left": "7",
+                "left": "8",
                 "right": "0"
               },
               "AWPROT": {
@@ -51600,7 +51673,7 @@
               "ARADDR": {
                 "physical_name": "S_AXI_LITE_ARADDR",
                 "direction": "I",
-                "left": "7",
+                "left": "8",
                 "right": "0"
               },
               "ARPROT": {
@@ -51643,11 +51716,35 @@
         "ports": {
           "S_AXI_LITE_ACLK": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "S_AXI_LITE",
+                "value_src": "constant"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "S_AXI_LITE_ARESETN",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "conv_accelerator_bd_processing_system7_0_0_FCLK_CLK0",
+                "value_src": "default_prop"
+              },
+              "FREQ_HZ": {
+                "value": "50000000",
+                "value_src": "user_prop"
+              }
+            }
           },
           "S_AXI_LITE_ARESETN": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
           },
           "accelerator_controls_activation_bram": {
             "direction": "O"
@@ -51662,222 +51759,6 @@
       }
     },
     "interface_nets": {
-      "BRAM_INPUT_ACCEL_PORT_1": {
-        "interface_ports": [
-          "bram/BRAM_INPUT_ACCEL_PORT",
-          "conv_accelerator_wra_0/BRAM_INPUT"
-        ]
-      },
-      "BRAM_OUTPUT_ACCEL_PORT_1": {
-        "interface_ports": [
-          "bram/BRAM_OUTPUT_ACCEL_PORT",
-          "conv_accelerator_wra_0/BRAM_OUTPUT"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER39": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER39",
-          "bram/BRAM_PORT_FILTER_39"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER58": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER58",
-          "bram/BRAM_PORT_FILTER_58"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER56": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER56",
-          "bram/BRAM_PORT_FILTER_56"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER11": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER11",
-          "bram/BRAM_PORT_FILTER_11"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER37": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER37",
-          "bram/BRAM_PORT_FILTER_37"
-        ]
-      },
-      "BRAM_PORT_FILTER_06_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_06",
-          "conv_accelerator_wra_0/BRAM_FILTER06"
-        ]
-      },
-      "axi_crossbar_1_M00_AXI": {
-        "interface_ports": [
-          "axi_crossbar_1/M00_AXI",
-          "axi_protocol_convert_3/S_AXI"
-        ]
-      },
-      "processing_system7_0_FIXED_IO": {
-        "interface_ports": [
-          "FIXED_IO",
-          "processing_system7_0/FIXED_IO"
-        ]
-      },
-      "axi_protocol_convert_3_M_AXI": {
-        "interface_ports": [
-          "axi_protocol_convert_3/M_AXI",
-          "processing_system7_0/S_AXI_HP0"
-        ]
-      },
-      "processing_system7_0_M_AXI_GP0": {
-        "interface_ports": [
-          "axi_protocol_convert_0/S_AXI",
-          "processing_system7_0/M_AXI_GP0"
-        ]
-      },
-      "axi_cdma_0_M_AXI": {
-        "interface_ports": [
-          "axi_cdma_0/M_AXI",
-          "axi_crossbar_1/S00_AXI"
-        ]
-      },
-      "processing_system7_0_DDR": {
-        "interface_ports": [
-          "DDR",
-          "processing_system7_0/DDR"
-        ]
-      },
-      "axi_protocol_convert_0_M_AXI": {
-        "interface_ports": [
-          "axi_crossbar_0/S00_AXI",
-          "axi_protocol_convert_0/M_AXI"
-        ]
-      },
-      "axi_crossbar_0_M01_AXI": {
-        "interface_ports": [
-          "axi_cdma_0/S_AXI_LITE",
-          "axi_crossbar_0/M01_AXI"
-        ]
-      },
-      "axi_crossbar_0_M00_AXI": {
-        "interface_ports": [
-          "axi_crossbar_0/M00_AXI",
-          "conv_accelerator_wra_0/S_AXI_LITE"
-        ]
-      },
-      "axi_crossbar_1_M01_AXI": {
-        "interface_ports": [
-          "axi_crossbar_1/M01_AXI",
-          "bram/S_AXI_BRAM"
-        ]
-      },
-      "BRAM_PORT_FILTER_23_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_23",
-          "conv_accelerator_wra_0/BRAM_FILTER23"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER34": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER34",
-          "bram/BRAM_PORT_FILTER_34"
-        ]
-      },
-      "BRAM_PORT_FILTER_29_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_29",
-          "conv_accelerator_wra_0/BRAM_FILTER29"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER07": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER07",
-          "bram/BRAM_PORT_FILTER_07"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER22": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER22",
-          "bram/BRAM_PORT_FILTER_22"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER15": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER15",
-          "bram/BRAM_PORT_FILTER_15"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER51": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER51",
-          "bram/BRAM_PORT_FILTER_51"
-        ]
-      },
-      "BRAM_PORT_FILTER_59_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_59",
-          "conv_accelerator_wra_0/BRAM_FILTER59"
-        ]
-      },
-      "BRAM_PORT_FILTER_00_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_00",
-          "conv_accelerator_wra_0/BRAM_FILTER00"
-        ]
-      },
-      "BRAM_PORT_FILTER_01_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_01",
-          "conv_accelerator_wra_0/BRAM_FILTER01"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER21": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER21",
-          "bram/BRAM_PORT_FILTER_21"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER14": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER14",
-          "bram/BRAM_PORT_FILTER_14"
-        ]
-      },
-      "BRAM_PORT_FILTER_28_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_28",
-          "conv_accelerator_wra_0/BRAM_FILTER28"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER27": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER27",
-          "bram/BRAM_PORT_FILTER_27"
-        ]
-      },
-      "BRAM_PORT_FILTER_13_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_13",
-          "conv_accelerator_wra_0/BRAM_FILTER13"
-        ]
-      },
-      "BRAM_PORT_FILTER_25_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_25",
-          "conv_accelerator_wra_0/BRAM_FILTER25"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER41": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER41",
-          "bram/BRAM_PORT_FILTER_41"
-        ]
-      },
-      "BRAM_PORT_FILTER_20_1": {
-        "interface_ports": [
-          "bram/BRAM_PORT_FILTER_20",
-          "conv_accelerator_wra_0/BRAM_FILTER20"
-        ]
-      },
       "conv_accelerator_wra_0_BRAM_FILTER30": {
         "interface_ports": [
           "conv_accelerator_wra_0/BRAM_FILTER30",
@@ -51980,16 +51861,10 @@
           "bram/BRAM_PORT_FILTER_49"
         ]
       },
-      "conv_accelerator_wra_0_BRAM_FILTER45": {
+      "conv_accelerator_wra_0_BRAM_FILTER26": {
         "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER45",
-          "bram/BRAM_PORT_FILTER_45"
-        ]
-      },
-      "conv_accelerator_wra_0_BRAM_FILTER12": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER12",
-          "bram/BRAM_PORT_FILTER_12"
+          "conv_accelerator_wra_0/BRAM_FILTER26",
+          "bram/BRAM_PORT_FILTER_26"
         ]
       },
       "conv_accelerator_wra_0_BRAM_FILTER24": {
@@ -52004,10 +51879,148 @@
           "bram/BRAM_PORT_FILTER_48"
         ]
       },
-      "conv_accelerator_wra_0_BRAM_FILTER26": {
+      "axi_protocol_convert_0_M_AXI": {
         "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER26",
-          "bram/BRAM_PORT_FILTER_26"
+          "axi_crossbar_0/S00_AXI",
+          "axi_protocol_convert_0/M_AXI"
+        ]
+      },
+      "BRAM_PORT_FILTER_28_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_28",
+          "conv_accelerator_wra_0/BRAM_FILTER28"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER27": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER27",
+          "bram/BRAM_PORT_FILTER_27"
+        ]
+      },
+      "axi_crossbar_0_M01_AXI": {
+        "interface_ports": [
+          "axi_cdma_0/S_AXI_LITE",
+          "axi_crossbar_0/M01_AXI"
+        ]
+      },
+      "axi_crossbar_1_M01_AXI": {
+        "interface_ports": [
+          "axi_crossbar_1/M01_AXI",
+          "bram/S_AXI_BRAM"
+        ]
+      },
+      "BRAM_PORT_FILTER_23_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_23",
+          "conv_accelerator_wra_0/BRAM_FILTER23"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER34": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER34",
+          "bram/BRAM_PORT_FILTER_34"
+        ]
+      },
+      "BRAM_PORT_FILTER_29_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_29",
+          "conv_accelerator_wra_0/BRAM_FILTER29"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER07": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER07",
+          "bram/BRAM_PORT_FILTER_07"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER22": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER22",
+          "bram/BRAM_PORT_FILTER_22"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER15": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER15",
+          "bram/BRAM_PORT_FILTER_15"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER51": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER51",
+          "bram/BRAM_PORT_FILTER_51"
+        ]
+      },
+      "BRAM_PORT_FILTER_59_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_59",
+          "conv_accelerator_wra_0/BRAM_FILTER59"
+        ]
+      },
+      "BRAM_PORT_FILTER_00_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_00",
+          "conv_accelerator_wra_0/BRAM_FILTER00"
+        ]
+      },
+      "BRAM_PORT_FILTER_01_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_01",
+          "conv_accelerator_wra_0/BRAM_FILTER01"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER21": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER21",
+          "bram/BRAM_PORT_FILTER_21"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER14": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER14",
+          "bram/BRAM_PORT_FILTER_14"
+        ]
+      },
+      "BRAM_PORT_FILTER_13_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_13",
+          "conv_accelerator_wra_0/BRAM_FILTER13"
+        ]
+      },
+      "BRAM_PORT_FILTER_25_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_25",
+          "conv_accelerator_wra_0/BRAM_FILTER25"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER41": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER41",
+          "bram/BRAM_PORT_FILTER_41"
+        ]
+      },
+      "BRAM_PORT_FILTER_20_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_20",
+          "conv_accelerator_wra_0/BRAM_FILTER20"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER12": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER12",
+          "bram/BRAM_PORT_FILTER_12"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER38": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER38",
+          "bram/BRAM_PORT_FILTER_38"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER45": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER45",
+          "bram/BRAM_PORT_FILTER_45"
         ]
       },
       "BRAM_PORT_FILTER_09_1": {
@@ -52094,12 +52107,6 @@
           "bram/BRAM_PORT_FILTER_19"
         ]
       },
-      "conv_accelerator_wra_0_BRAM_FILTER38": {
-        "interface_ports": [
-          "conv_accelerator_wra_0/BRAM_FILTER38",
-          "bram/BRAM_PORT_FILTER_38"
-        ]
-      },
       "conv_accelerator_wra_0_BRAM_FILTER46": {
         "interface_ports": [
           "conv_accelerator_wra_0/BRAM_FILTER46",
@@ -52116,6 +52123,96 @@
         "interface_ports": [
           "bram/BRAM_PORT_FILTER_63",
           "conv_accelerator_wra_0/BRAM_FILTER63"
+        ]
+      },
+      "BRAM_INPUT_ACCEL_PORT_1": {
+        "interface_ports": [
+          "bram/BRAM_INPUT_ACCEL_PORT",
+          "conv_accelerator_wra_0/BRAM_INPUT"
+        ]
+      },
+      "axi_crossbar_0_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M00_AXI",
+          "conv_accelerator_wra_0/S_AXI_LITE"
+        ]
+      },
+      "BRAM_OUTPUT_ACCEL_PORT_1": {
+        "interface_ports": [
+          "bram/BRAM_OUTPUT_ACCEL_PORT",
+          "conv_accelerator_wra_0/BRAM_OUTPUT"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER39": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER39",
+          "bram/BRAM_PORT_FILTER_39"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER58": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER58",
+          "bram/BRAM_PORT_FILTER_58"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER56": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER56",
+          "bram/BRAM_PORT_FILTER_56"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER11": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER11",
+          "bram/BRAM_PORT_FILTER_11"
+        ]
+      },
+      "conv_accelerator_wra_0_BRAM_FILTER37": {
+        "interface_ports": [
+          "conv_accelerator_wra_0/BRAM_FILTER37",
+          "bram/BRAM_PORT_FILTER_37"
+        ]
+      },
+      "BRAM_PORT_FILTER_06_1": {
+        "interface_ports": [
+          "bram/BRAM_PORT_FILTER_06",
+          "conv_accelerator_wra_0/BRAM_FILTER06"
+        ]
+      },
+      "axi_crossbar_1_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_1/M00_AXI",
+          "axi_protocol_convert_3/S_AXI"
+        ]
+      },
+      "processing_system7_0_FIXED_IO": {
+        "interface_ports": [
+          "FIXED_IO",
+          "processing_system7_0/FIXED_IO"
+        ]
+      },
+      "axi_protocol_convert_3_M_AXI": {
+        "interface_ports": [
+          "axi_protocol_convert_3/M_AXI",
+          "processing_system7_0/S_AXI_HP0"
+        ]
+      },
+      "processing_system7_0_M_AXI_GP0": {
+        "interface_ports": [
+          "axi_protocol_convert_0/S_AXI",
+          "processing_system7_0/M_AXI_GP0"
+        ]
+      },
+      "axi_cdma_0_M_AXI": {
+        "interface_ports": [
+          "axi_cdma_0/M_AXI",
+          "axi_crossbar_1/S00_AXI"
+        ]
+      },
+      "processing_system7_0_DDR": {
+        "interface_ports": [
+          "DDR",
+          "processing_system7_0/DDR"
         ]
       }
     },

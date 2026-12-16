@@ -1208,17 +1208,14 @@ architecture Behavioral of conv_accelerator_wrapper is
     -- ME: These are all controlled by the config unit registers
     signal s_max_pooling : std_logic;
     signal s_relu : std_logic;
+    signal s_skip_requantization : std_logic;
     signal s_filter_w : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_filter_h : std_logic_vector(DIM_WIDTH-1 downto 0);
-    signal s_filter_c : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_output_w : std_logic_vector(DIM_WIDTH-1 downto 0);
-    signal s_output_h : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_input_end_diff_fw : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
     signal s_input_end_diff_fh : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-    signal s_input_end_diff_fc : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-    signal s_input_end_diff_ow : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
+    signal s_initial_input_offset : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
     signal s_output_elements_per_channel : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
-    signal s_output_initial_offset : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
     signal s_mac00_bias : std_logic_vector(31 downto 0);
     signal s_mac01_bias : std_logic_vector(31 downto 0);
     signal s_mac02_bias : std_logic_vector(31 downto 0);
@@ -1286,26 +1283,22 @@ architecture Behavioral of conv_accelerator_wrapper is
     signal s_q_scale : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_q_zero : std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
 
-    attribute mark_debug : string;
-    attribute mark_debug of s_max_pooling : signal is "true";
-    attribute mark_debug of s_relu : signal is "true";
-    attribute mark_debug of s_filter_w: signal is "true"; 
-    attribute mark_debug of s_filter_h: signal is "true"; 
-    attribute mark_debug of s_filter_c: signal is "true";
-    attribute mark_debug of s_output_w: signal is "true"; 
-    attribute mark_debug of s_output_h: signal is "true";
-    attribute mark_debug of s_input_end_diff_fw: signal is "true"; 
-    attribute mark_debug of s_input_end_diff_fh: signal is "true"; 
-    attribute mark_debug of s_input_end_diff_fc: signal is "true"; 
-    attribute mark_debug of s_input_end_diff_ow: signal is "true"; 
-    attribute mark_debug of s_output_elements_per_channel: signal is "true";
-    attribute mark_debug of s_output_initial_offset: signal is "true";
-    attribute mark_debug of s_mac00_bias: signal is "true";
-    attribute mark_debug of s_mac01_bias: signal is "true";
-    attribute mark_debug of s_mac02_bias: signal is "true";
-    attribute mark_debug of s_mac03_bias: signal is "true";
-    attribute mark_debug of s_q_scale: signal is "true";
-    attribute mark_debug of s_q_zero: signal is "true";
+    -- attribute mark_debug : string;
+    -- attribute mark_debug of s_max_pooling : signal is "true";
+    -- attribute mark_debug of s_relu : signal is "true";
+    -- attribute mark_debug of s_filter_w: signal is "true"; 
+    -- attribute mark_debug of s_filter_h: signal is "true"; 
+    -- attribute mark_debug of s_output_w: signal is "true"; 
+    -- attribute mark_debug of s_input_end_diff_fw: signal is "true"; 
+    -- attribute mark_debug of s_input_end_diff_fh: signal is "true"; 
+    -- attribute mark_debug of s_initial_input_offset: signal is "true";
+    -- attribute mark_debug of s_output_elements_per_channel: signal is "true";
+    -- attribute mark_debug of s_mac00_bias: signal is "true";
+    -- attribute mark_debug of s_mac01_bias: signal is "true";
+    -- attribute mark_debug of s_mac02_bias: signal is "true";
+    -- attribute mark_debug of s_mac03_bias: signal is "true";
+    -- attribute mark_debug of s_q_scale: signal is "true";
+    -- attribute mark_debug of s_q_zero: signal is "true";
 begin
 
     -- s_reset <= not S_AXI_LITE_ARESETN; 
@@ -1351,21 +1344,18 @@ begin
             -- Configuration signals
             conv_idle => s_conv_idle,
             accelerator_controls_activation_bram => accelerator_controls_activation_bram,
-            swap_activations => invert_output_banks,
-            swap_filters => invert_filter_banks,
+            invert_output_banks => invert_output_banks,
+            invert_filter_banks => invert_filter_banks,
             relu => s_relu,
+            skip_requantization => s_skip_requantization,
             max_pooling => s_max_pooling,
             filter_w => s_filter_w,
             filter_h => s_filter_h,
-            filter_c => s_filter_c,
             output_w => s_output_w,
-            output_h => s_output_h,
             input_end_diff_fw => s_input_end_diff_fw,
             input_end_diff_fh => s_input_end_diff_fh,
-            input_end_diff_fc => s_input_end_diff_fc,
-            input_end_diff_ow => s_input_end_diff_ow,
+            initial_input_offset => s_initial_input_offset,
             output_elements_per_channel => s_output_elements_per_channel,
-            output_initial_offset => s_output_initial_offset,
             mac00_bias => s_mac00_bias,
             mac02_bias => s_mac02_bias,
             mac01_bias => s_mac01_bias,
@@ -1455,18 +1445,15 @@ begin
         port map(
             -- Configuration values from conv_config unit
             relu => s_relu,
+            skip_requantization => s_skip_requantization,
             max_pooling => s_max_pooling,
             filter_w => s_filter_w,
             filter_h => s_filter_h,
-            filter_c => s_filter_c,
             output_w => s_output_w,
-            output_h => s_output_h,
             input_end_diff_fw => s_input_end_diff_fw,
             input_end_diff_fh => s_input_end_diff_fh,
-            input_end_diff_fc => s_input_end_diff_fc,
-            input_end_diff_ow => s_input_end_diff_ow,
+            initial_input_offset => s_initial_input_offset,
             output_elements_per_channel => s_output_elements_per_channel,
-            output_initial_offset => s_output_initial_offset,
             mac00_bias => s_mac00_bias,
             mac01_bias => s_mac01_bias,
             mac02_bias => s_mac02_bias,

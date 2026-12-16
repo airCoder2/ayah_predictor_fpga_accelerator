@@ -46,23 +46,19 @@ entity conv_config is
         S_AXI_LITE_RRESP : out std_logic_vector(1 downto 0);
         
         -- Configuration signals
-        swap_activations : out std_logic;
-        swap_filters : out std_logic;
+        invert_output_banks : out std_logic;
+        invert_filter_banks : out std_logic;
         accelerator_controls_activation_bram : out std_logic;
 
         max_pooling : out std_logic;
         relu : out std_logic;
         filter_w : out std_logic_vector(DIM_WIDTH-1 downto 0);
         filter_h : out std_logic_vector(DIM_WIDTH-1 downto 0);
-        filter_c : out std_logic_vector(DIM_WIDTH-1 downto 0);
         output_w : out std_logic_vector(DIM_WIDTH-1 downto 0);
-        output_h : out std_logic_vector(DIM_WIDTH-1 downto 0);
         input_end_diff_fw : out std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
         input_end_diff_fh : out std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-        input_end_diff_fc : out std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-        input_end_diff_ow : out std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
+        initial_input_offset : out std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
         output_elements_per_channel : out std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
-        output_initial_offset : out std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
         mac00_bias : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         mac01_bias : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         mac02_bias : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
@@ -129,6 +125,7 @@ entity conv_config is
         mac63_bias : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         q_scale : out std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
         q_zero : out std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
+        skip_requantization : out std_logic;
         
         conv_complete : in std_logic;
         conv_idle : out std_logic
@@ -154,19 +151,15 @@ architecture Behavioral of conv_config is
     signal s_conv_idle : std_logic;
     signal s_relu : std_logic;
     signal s_max_pooling : std_logic;
-    signal s_swap_activations : std_logic;
-    signal s_swap_filters : std_logic;
+    signal s_invert_output_banks : std_logic;
+    signal s_invert_filter_banks : std_logic;
     signal s_filter_w : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_filter_h : std_logic_vector(DIM_WIDTH-1 downto 0);
-    signal s_filter_c : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_output_w : std_logic_vector(DIM_WIDTH-1 downto 0);
-    signal s_output_h : std_logic_vector(DIM_WIDTH-1 downto 0);
     signal s_input_end_diff_fw : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
     signal s_input_end_diff_fh : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-    signal s_input_end_diff_fc : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
-    signal s_input_end_diff_ow : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
+    signal s_initial_input_offset : std_logic_vector(INPUT_ADDR_WIDTH-1 downto 0);
     signal s_output_elements_per_channel : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
-    signal s_output_initial_offset : std_logic_vector(OUTPUT_ADDR_WIDTH-1 downto 0);
     signal s_mac00_bias : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_mac01_bias : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_mac02_bias : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
@@ -233,6 +226,7 @@ architecture Behavioral of conv_config is
     signal s_mac63_bias : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_q_scale : std_logic_vector(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
     signal s_q_zero : std_logic_vector(MAC_DATA_WIDTH-1 downto 0);
+    signal s_skip_requantization : std_logic;
 
     -- MY SIGNAL
     signal s_start_timer : std_logic;
@@ -240,9 +234,9 @@ architecture Behavioral of conv_config is
     signal debug_timer : unsigned(63 downto 0);
     signal debug_layer_done : std_logic;
 
-    attribute mark_debug : string;
-    attribute mark_debug of debug_timer : signal is "true";
-    attribute mark_debug of debug_layer_done : signal is "true";
+    -- attribute mark_debug : string;
+    -- attribute mark_debug of debug_timer : signal is "true";
+    -- attribute mark_debug of debug_layer_done : signal is "true";
 
 begin
     -- TIMER. SO I can read how long has passed since an even in ILA
@@ -310,19 +304,15 @@ begin
             if (S_AXI_LITE_ARESETN = '0') then
                 s_conv_idle <= '1';
                 s_max_pooling <= '0';
-                s_swap_activations <= '0';
-                s_swap_filters <= '0';
+                s_invert_output_banks <= '0';
+                s_invert_filter_banks <= '0';
                 s_filter_w <= (others => '0');
                 s_filter_h <= (others => '0');
-                s_filter_c <= (others => '0');
                 s_output_w <= (others => '0');
-                s_output_h <= (others => '0');
                 s_input_end_diff_fw <= (others => '0');
                 s_input_end_diff_fh <= (others => '0');
-                s_input_end_diff_fc <= (others => '0');
-                s_input_end_diff_ow <= (others => '0');
+                s_initial_input_offset <= (others => '0');
                 s_output_elements_per_channel <= (others => '0');
-                s_output_initial_offset <= (others => '0');
                 s_mac00_bias <= (others => '0');
                 s_mac01_bias <= (others => '0');
                 s_mac02_bias <= (others => '0');
@@ -389,6 +379,7 @@ begin
                 s_mac63_bias <= (others => '0');
                 s_q_scale <= (others => '0');
                 s_q_zero <= (others => '0');
+                s_skip_requantization <= '0';
 
                 s_start_timer <= '0';
                 debug_layer_done <= '0';
@@ -408,35 +399,32 @@ begin
                     when "0000001" =>
                         s_relu <= S_AXI_LITE_WDATA(3);
                         s_max_pooling <= S_AXI_LITE_WDATA(2);
-                        s_swap_activations <= S_AXI_LITE_WDATA(1);
-                        s_swap_filters <= S_AXI_LITE_WDATA(0);
+                        s_invert_output_banks <= S_AXI_LITE_WDATA(1);
+                        s_invert_filter_banks <= S_AXI_LITE_WDATA(0);
 
                         -- When this is set, I start a free running timer. Starts out as 0
                         s_start_timer <= S_AXI_LITE_WDATA(4);
                         debug_layer_done <= S_AXI_LITE_WDATA(5);
+                        s_skip_requantization <= S_AXI_LITE_WDATA(6);
                     -- when "0000010" =>
                     when "0000011" =>
                         s_filter_w <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
                     when "0000100" =>
                         s_filter_h <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
-                    when "0000101" =>
-                        s_filter_c <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
+                    -- when "0000101" => reserved (was filter_c)
                     when "0000110" =>
                         s_output_w <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
-                    when "0000111" =>
-                        s_output_h <= S_AXI_LITE_WDATA(DIM_WIDTH-1 downto 0);
+                    -- when "0000111" => reserved (was output_h)
                     when "0001000" =>
                         s_input_end_diff_fw <= S_AXI_LITE_WDATA(INPUT_ADDR_WIDTH-1 downto 0);
                     when "0001001" =>
                         s_input_end_diff_fh <= S_AXI_LITE_WDATA(INPUT_ADDR_WIDTH-1 downto 0);
-                    when "0001010" =>
-                        s_input_end_diff_fc <= S_AXI_LITE_WDATA(INPUT_ADDR_WIDTH-1 downto 0);
-                    when "0001011" =>
-                        s_input_end_diff_ow <= S_AXI_LITE_WDATA(INPUT_ADDR_WIDTH-1 downto 0);
+                    -- when "0001010" => reserved (was input_end_diff_fc)
+                    -- when "0001011" => reserved (was input_end_diff_ow)
                     when "0001100" =>
                         s_output_elements_per_channel <= S_AXI_LITE_WDATA(OUTPUT_ADDR_WIDTH-1 downto 0);
                     when "0001101" =>
-                        s_output_initial_offset <= S_AXI_LITE_WDATA(OUTPUT_ADDR_WIDTH-1 downto 0);
+                        s_initial_input_offset <= S_AXI_LITE_WDATA(INPUT_ADDR_WIDTH-1 downto 0);
                     when "0001110" =>
                         s_mac00_bias <= S_AXI_LITE_WDATA(MAC_OUTPUT_DATA_WIDTH-1 downto 0);
                     when "0001111" =>
@@ -593,35 +581,32 @@ begin
                     when "0000001" =>
                         axil_read_data(3) <= s_relu;
                         axil_read_data(2) <= s_max_pooling;
-                        axil_read_data(1) <= s_swap_activations;
-                        axil_read_data(0) <= s_swap_filters;
+                        axil_read_data(1) <= s_invert_output_banks;
+                        axil_read_data(0) <= s_invert_filter_banks;
 
                         -- MINE
                         axil_read_data(4) <= s_start_timer;
                         axil_read_data(5) <= debug_layer_done;
+                        axil_read_data(6) <= s_skip_requantization;
                     -- when "0000010" =>
                     when "0000011" =>
                         axil_read_data(DIM_WIDTH-1 downto 0) <= s_filter_w;
                     when "0000100" =>
                         axil_read_data(DIM_WIDTH-1 downto 0) <= s_filter_h;
-                    when "0000101" =>
-                        axil_read_data(DIM_WIDTH-1 downto 0) <= s_filter_c;
+                    -- when "0000101" => reserved (was filter_c)
                     when "0000110" =>
                         axil_read_data(DIM_WIDTH-1 downto 0) <= s_output_w;
-                    when "0000111" =>
-                        axil_read_data(DIM_WIDTH-1 downto 0) <= s_output_h;
+                    -- when "0000111" => reserved (was output_h)
                     when "0001000" =>
                         axil_read_data(INPUT_ADDR_WIDTH-1 downto 0) <= s_input_end_diff_fw;
                     when "0001001" =>
                         axil_read_data(INPUT_ADDR_WIDTH-1 downto 0) <= s_input_end_diff_fh;
-                    when "0001010" =>
-                        axil_read_data(INPUT_ADDR_WIDTH-1 downto 0) <= s_input_end_diff_fc;
-                    when "0001011" =>
-                        axil_read_data(INPUT_ADDR_WIDTH-1 downto 0) <= s_input_end_diff_ow;
+                    -- when "0001010" => reserved (was input_end_diff_fc)
+                    -- when "0001011" => reserved (was input_end_diff_ow)
                     when "0001100" =>
                         axil_read_data(OUTPUT_ADDR_WIDTH-1 downto 0) <= s_output_elements_per_channel;
                     when "0001101" =>
-                        axil_read_data(OUTPUT_ADDR_WIDTH-1 downto 0) <= s_output_initial_offset;
+                        axil_read_data(INPUT_ADDR_WIDTH-1 downto 0) <= s_initial_input_offset;
                     when "0001110" =>
                         axil_read_data(MAC_OUTPUT_DATA_WIDTH-1 downto 0) <= s_mac00_bias;
                     when "0001111" =>
@@ -770,19 +755,15 @@ begin
     --  if we are not idle, let accelerator control acivaiton BRAM.
     -- while we are idle, DMA has acces to it.
     accelerator_controls_activation_bram <= not s_conv_idle;
-    swap_activations <= s_swap_activations;
-    swap_filters <= s_swap_filters;
+    invert_output_banks <= s_invert_output_banks;
+    invert_filter_banks <= s_invert_filter_banks;
     filter_w <= s_filter_w;
     filter_h <= s_filter_h;
-    filter_c <= s_filter_c;
     output_w <= s_output_w;
-    output_h <= s_output_h;
     input_end_diff_fw <= s_input_end_diff_fw;
     input_end_diff_fh <= s_input_end_diff_fh;
-    input_end_diff_fc <= s_input_end_diff_fc;
-    input_end_diff_ow <= s_input_end_diff_ow;
+    initial_input_offset <= s_initial_input_offset;
     output_elements_per_channel <= s_output_elements_per_channel;
-    output_initial_offset <= s_output_initial_offset;
     mac00_bias <= s_mac00_bias;
     mac01_bias <= s_mac01_bias;
     mac02_bias <= s_mac02_bias;
@@ -849,6 +830,7 @@ begin
     mac63_bias <= s_mac63_bias;
     q_scale <= s_q_scale;
     q_zero <= s_q_zero;
+    skip_requantization <= s_skip_requantization;
 
     conv_idle <= s_conv_idle;
 

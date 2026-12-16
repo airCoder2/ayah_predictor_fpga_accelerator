@@ -342,13 +342,13 @@ pagesize -pg 1 -db -bbox -sgen 0 0 2100 1570
 #  -string -flagsOSRD
 preplace port DDR -pg 1 -lvl 8 -x 2640 -y 150 -defaultsOSRD
 preplace port FIXED_IO -pg 1 -lvl 8 -x 2640 -y 170 -defaultsOSRD
-preplace inst axi_cdma_0 -pg 1 -lvl 4 -x 1280 -y 70 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 48 47 49 50} -defaultsOSRD -pinDir M_AXI right -pinY M_AXI 0R -pinDir S_AXI_LITE left -pinY S_AXI_LITE 0L -pinDir m_axi_aclk left -pinY m_axi_aclk 40L -pinDir s_axi_lite_aclk left -pinY s_axi_lite_aclk 20L -pinDir s_axi_lite_aresetn left -pinY s_axi_lite_aresetn 60L -pinDir cdma_introut right -pinY cdma_introut 20R
+preplace inst axi_cdma_0 -pg 1 -lvl 4 -x 1280 -y 70 -defaultsOSRD -pinDir M_AXI right -pinY M_AXI 0R -pinDir S_AXI_LITE left -pinY S_AXI_LITE 0L -pinDir m_axi_aclk left -pinY m_axi_aclk 20L -pinDir s_axi_lite_aclk left -pinY s_axi_lite_aclk 40L -pinDir s_axi_lite_aresetn left -pinY s_axi_lite_aresetn 60L -pinDir cdma_introut right -pinY cdma_introut 20R
 preplace inst axi_crossbar_0 -pg 1 -lvl 3 -x 840 -y 70 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 40 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 20 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61} -defaultsOSRD -pinDir S00_AXI left -pinY S00_AXI 20L -pinDir M00_AXI right -pinY M00_AXI 60R -pinDir M01_AXI right -pinY M01_AXI 0R -pinDir aclk left -pinY aclk 40L -pinDir aresetn left -pinY aresetn 60L
 preplace inst axi_crossbar_1 -pg 1 -lvl 5 -x 1680 -y 70 -defaultsOSRD -pinDir S00_AXI left -pinY S00_AXI 0L -pinDir M00_AXI right -pinY M00_AXI 20R -pinDir M01_AXI right -pinY M01_AXI 40R -pinDir aclk left -pinY aclk 20L -pinDir aresetn left -pinY aresetn 40L
 preplace inst axi_protocol_convert_0 -pg 1 -lvl 2 -x 530 -y 90 -swap {39 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 0 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60} -defaultsOSRD -pinDir S_AXI right -pinY S_AXI 120R -pinDir M_AXI right -pinY M_AXI 0R -pinDir aclk left -pinY aclk 0L -pinDir aresetn left -pinY aresetn 20L
 preplace inst axi_protocol_convert_3 -pg 1 -lvl 6 -x 2010 -y 90 -defaultsOSRD -pinDir S_AXI left -pinY S_AXI 0L -pinDir M_AXI right -pinY M_AXI 60R -pinDir aclk left -pinY aclk 40L -pinDir aresetn left -pinY aresetn 60L
 preplace inst bram -pg 1 -lvl 6 -x 2010 -y 310 -swap {16 1 2 3 4 5 6 7 24 9 10 11 12 13 14 15 32 17 18 19 20 21 22 23 40 25 26 27 28 29 30 31 48 33 34 35 36 37 38 39 56 41 42 43 44 45 46 47 64 49 50 51 52 53 54 55 72 57 58 59 60 61 62 63 80 65 66 67 68 69 70 71 88 73 74 75 76 77 78 79 96 81 82 83 84 85 86 87 104 89 90 91 92 93 94 95 112 97 98 99 100 101 102 103 120 105 106 107 108 109 110 111 128 113 114 115 116 117 118 119 136 121 122 123 124 125 126 127 144 129 130 131 132 133 134 135 152 137 138 139 140 141 142 143 160 145 146 147 148 149 150 151 168 153 154 155 156 157 158 159 176 161 162 163 164 165 166 167 184 169 170 171 172 173 174 175 192 177 178 179 180 181 182 183 200 185 186 187 188 189 190 191 208 193 194 195 196 197 198 199 216 201 202 203 204 205 206 207 224 209 210 211 212 213 214 215 232 217 218 219 220 221 222 223 240 225 226 227 228 229 230 231 248 233 234 235 236 237 238 239 256 241 242 243 244 245 246 247 264 249 250 251 252 253 254 255 272 257 258 259 260 261 262 263 280 265 266 267 268 269 270 271 288 273 274 275 276 277 278 279 296 281 282 283 284 285 286 287 304 289 290 291 292 293 294 295 312 297 298 299 300 301 302 303 320 305 306 307 308 309 310 311 328 313 314 315 316 317 318 319 336 321 322 323 324 325 326 327 344 329 330 331 332 333 334 335 352 337 338 339 340 341 342 343 360 345 346 347 348 349 350 351 368 353 354 355 356 357 358 359 376 361 362 363 364 365 366 367 384 369 370 371 372 373 374 375 392 377 378 379 380 381 382 383 400 385 386 387 388 389 390 391 408 393 394 395 396 397 398 399 416 401 402 403 404 405 406 407 424 409 410 411 412 413 414 415 432 417 418 419 420 421 422 423 440 425 426 427 428 429 430 431 448 433 434 435 436 437 438 439 456 441 442 443 444 445 446 447 464 449 450 451 452 453 454 455 472 457 458 459 460 461 462 463 480 465 466 467 468 469 470 471 488 473 474 475 476 477 478 479 496 481 482 483 484 485 486 487 504 489 490 491 492 493 494 495 512 497 498 499 500 501 502 503 520 505 506 507 508 509 510 511 528 513 514 515 516 517 518 519 8 521 522 523 524 525 526 527 0 529 530 531 532 533 534 535 536 537 538 539 540 541 542 543 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 559 564 563 562 560 561} -defaultsOSRD -pinDir BRAM_PORT_FILTER_00 left -pinY BRAM_PORT_FILTER_00 40L -pinDir BRAM_PORT_FILTER_01 left -pinY BRAM_PORT_FILTER_01 60L -pinDir BRAM_PORT_FILTER_02 left -pinY BRAM_PORT_FILTER_02 80L -pinDir BRAM_PORT_FILTER_03 left -pinY BRAM_PORT_FILTER_03 100L -pinDir BRAM_PORT_FILTER_04 left -pinY BRAM_PORT_FILTER_04 120L -pinDir BRAM_PORT_FILTER_05 left -pinY BRAM_PORT_FILTER_05 140L -pinDir BRAM_PORT_FILTER_06 left -pinY BRAM_PORT_FILTER_06 160L -pinDir BRAM_PORT_FILTER_07 left -pinY BRAM_PORT_FILTER_07 180L -pinDir BRAM_PORT_FILTER_08 left -pinY BRAM_PORT_FILTER_08 200L -pinDir BRAM_PORT_FILTER_09 left -pinY BRAM_PORT_FILTER_09 220L -pinDir BRAM_PORT_FILTER_10 left -pinY BRAM_PORT_FILTER_10 240L -pinDir BRAM_PORT_FILTER_11 left -pinY BRAM_PORT_FILTER_11 260L -pinDir BRAM_PORT_FILTER_12 left -pinY BRAM_PORT_FILTER_12 280L -pinDir BRAM_PORT_FILTER_13 left -pinY BRAM_PORT_FILTER_13 300L -pinDir BRAM_PORT_FILTER_14 left -pinY BRAM_PORT_FILTER_14 320L -pinDir BRAM_PORT_FILTER_15 left -pinY BRAM_PORT_FILTER_15 340L -pinDir BRAM_PORT_FILTER_16 left -pinY BRAM_PORT_FILTER_16 360L -pinDir BRAM_PORT_FILTER_17 left -pinY BRAM_PORT_FILTER_17 380L -pinDir BRAM_PORT_FILTER_18 left -pinY BRAM_PORT_FILTER_18 400L -pinDir BRAM_PORT_FILTER_19 left -pinY BRAM_PORT_FILTER_19 420L -pinDir BRAM_PORT_FILTER_20 left -pinY BRAM_PORT_FILTER_20 440L -pinDir BRAM_PORT_FILTER_21 left -pinY BRAM_PORT_FILTER_21 460L -pinDir BRAM_PORT_FILTER_22 left -pinY BRAM_PORT_FILTER_22 480L -pinDir BRAM_PORT_FILTER_23 left -pinY BRAM_PORT_FILTER_23 500L -pinDir BRAM_PORT_FILTER_24 left -pinY BRAM_PORT_FILTER_24 520L -pinDir BRAM_PORT_FILTER_25 left -pinY BRAM_PORT_FILTER_25 540L -pinDir BRAM_PORT_FILTER_26 left -pinY BRAM_PORT_FILTER_26 560L -pinDir BRAM_PORT_FILTER_27 left -pinY BRAM_PORT_FILTER_27 580L -pinDir BRAM_PORT_FILTER_28 left -pinY BRAM_PORT_FILTER_28 600L -pinDir BRAM_PORT_FILTER_29 left -pinY BRAM_PORT_FILTER_29 620L -pinDir BRAM_PORT_FILTER_30 left -pinY BRAM_PORT_FILTER_30 640L -pinDir BRAM_PORT_FILTER_31 left -pinY BRAM_PORT_FILTER_31 660L -pinDir BRAM_PORT_FILTER_32 left -pinY BRAM_PORT_FILTER_32 680L -pinDir BRAM_PORT_FILTER_33 left -pinY BRAM_PORT_FILTER_33 700L -pinDir BRAM_PORT_FILTER_34 left -pinY BRAM_PORT_FILTER_34 720L -pinDir BRAM_PORT_FILTER_35 left -pinY BRAM_PORT_FILTER_35 740L -pinDir BRAM_PORT_FILTER_36 left -pinY BRAM_PORT_FILTER_36 760L -pinDir BRAM_PORT_FILTER_37 left -pinY BRAM_PORT_FILTER_37 780L -pinDir BRAM_PORT_FILTER_38 left -pinY BRAM_PORT_FILTER_38 800L -pinDir BRAM_PORT_FILTER_39 left -pinY BRAM_PORT_FILTER_39 820L -pinDir BRAM_PORT_FILTER_40 left -pinY BRAM_PORT_FILTER_40 840L -pinDir BRAM_PORT_FILTER_41 left -pinY BRAM_PORT_FILTER_41 860L -pinDir BRAM_PORT_FILTER_42 left -pinY BRAM_PORT_FILTER_42 880L -pinDir BRAM_PORT_FILTER_43 left -pinY BRAM_PORT_FILTER_43 900L -pinDir BRAM_PORT_FILTER_44 left -pinY BRAM_PORT_FILTER_44 920L -pinDir BRAM_PORT_FILTER_45 left -pinY BRAM_PORT_FILTER_45 940L -pinDir BRAM_PORT_FILTER_46 left -pinY BRAM_PORT_FILTER_46 960L -pinDir BRAM_PORT_FILTER_47 left -pinY BRAM_PORT_FILTER_47 980L -pinDir BRAM_PORT_FILTER_48 left -pinY BRAM_PORT_FILTER_48 1000L -pinDir BRAM_PORT_FILTER_49 left -pinY BRAM_PORT_FILTER_49 1020L -pinDir BRAM_PORT_FILTER_50 left -pinY BRAM_PORT_FILTER_50 1040L -pinDir BRAM_PORT_FILTER_51 left -pinY BRAM_PORT_FILTER_51 1060L -pinDir BRAM_PORT_FILTER_52 left -pinY BRAM_PORT_FILTER_52 1080L -pinDir BRAM_PORT_FILTER_53 left -pinY BRAM_PORT_FILTER_53 1100L -pinDir BRAM_PORT_FILTER_54 left -pinY BRAM_PORT_FILTER_54 1120L -pinDir BRAM_PORT_FILTER_55 left -pinY BRAM_PORT_FILTER_55 1140L -pinDir BRAM_PORT_FILTER_56 left -pinY BRAM_PORT_FILTER_56 1160L -pinDir BRAM_PORT_FILTER_57 left -pinY BRAM_PORT_FILTER_57 1180L -pinDir BRAM_PORT_FILTER_58 left -pinY BRAM_PORT_FILTER_58 1200L -pinDir BRAM_PORT_FILTER_59 left -pinY BRAM_PORT_FILTER_59 1220L -pinDir BRAM_PORT_FILTER_60 left -pinY BRAM_PORT_FILTER_60 1240L -pinDir BRAM_PORT_FILTER_61 left -pinY BRAM_PORT_FILTER_61 1260L -pinDir BRAM_PORT_FILTER_62 left -pinY BRAM_PORT_FILTER_62 1280L -pinDir BRAM_PORT_FILTER_63 left -pinY BRAM_PORT_FILTER_63 1300L -pinDir BRAM_OUTPUT_ACCEL_PORT left -pinY BRAM_OUTPUT_ACCEL_PORT 1320L -pinDir BRAM_INPUT_ACCEL_PORT left -pinY BRAM_INPUT_ACCEL_PORT 20L -pinDir S_AXI_BRAM left -pinY S_AXI_BRAM 0L -pinDir invert_filter_banks left -pinY invert_filter_banks 1420L -pinDir invert_output_banks left -pinY invert_output_banks 1400L -pinDir accelerator_controls_input_bram left -pinY accelerator_controls_input_bram 1380L -pinDir aclk_0 left -pinY aclk_0 1340L -pinDir aresetn_0 left -pinY aresetn_0 1360L
-preplace inst processing_system7_0 -pg 1 -lvl 7 -x 2390 -y 150 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 69 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 30 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 111 109 110 108} -defaultsOSRD -pinDir DDR right -pinY DDR 0R -pinDir FIXED_IO right -pinY FIXED_IO 20R -pinDir S_AXI_HP0_FIFO_CTRL right -pinY S_AXI_HP0_FIFO_CTRL 40R -pinDir M_AXI_GP0 left -pinY M_AXI_GP0 60L -pinDir S_AXI_HP0 left -pinY S_AXI_HP0 0L -pinDir M_AXI_GP0_ACLK left -pinY M_AXI_GP0_ACLK 140L -pinDir S_AXI_HP0_ACLK left -pinY S_AXI_HP0_ACLK 100L -pinDir FCLK_CLK0 left -pinY FCLK_CLK0 120L -pinDir FCLK_RESET0_N left -pinY FCLK_RESET0_N 80L
+preplace inst processing_system7_0 -pg 1 -lvl 7 -x 2390 -y 150 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 69 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 30 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 110 109 111 108} -defaultsOSRD -pinDir DDR right -pinY DDR 0R -pinDir FIXED_IO right -pinY FIXED_IO 20R -pinDir S_AXI_HP0_FIFO_CTRL right -pinY S_AXI_HP0_FIFO_CTRL 40R -pinDir M_AXI_GP0 left -pinY M_AXI_GP0 60L -pinDir S_AXI_HP0 left -pinY S_AXI_HP0 0L -pinDir M_AXI_GP0_ACLK left -pinY M_AXI_GP0_ACLK 120L -pinDir S_AXI_HP0_ACLK left -pinY S_AXI_HP0_ACLK 100L -pinDir FCLK_CLK0 left -pinY FCLK_CLK0 140L -pinDir FCLK_RESET0_N left -pinY FCLK_RESET0_N 80L
 preplace inst rst_ps7_0_200M -pg 1 -lvl 1 -x 180 -y 90 -swap {0 9 2 3 4 5 6 7 8 1} -defaultsOSRD -pinDir slowest_sync_clk right -pinY slowest_sync_clk 0R -pinDir ext_reset_in right -pinY ext_reset_in 180R -pinDir aux_reset_in left -pinY aux_reset_in 0L -pinDir mb_debug_sys_rst left -pinY mb_debug_sys_rst 20L -pinDir dcm_locked left -pinY dcm_locked 40L -pinDir mb_reset right -pinY mb_reset 40R -pinBusDir bus_struct_reset right -pinBusY bus_struct_reset 60R -pinBusDir peripheral_reset right -pinBusY peripheral_reset 80R -pinBusDir interconnect_aresetn right -pinBusY interconnect_aresetn 100R -pinBusDir peripheral_aresetn right -pinBusY peripheral_aresetn 20R
 preplace inst conv_accelerator_wra_0 -pg 1 -lvl 4 -x 1280 -y 290 -defaultsOSRD -pinDir BRAM_INPUT right -pinY BRAM_INPUT 40R -pinDir BRAM_FILTER00 right -pinY BRAM_FILTER00 60R -pinDir BRAM_FILTER01 right -pinY BRAM_FILTER01 80R -pinDir BRAM_FILTER02 right -pinY BRAM_FILTER02 100R -pinDir BRAM_FILTER03 right -pinY BRAM_FILTER03 120R -pinDir BRAM_FILTER04 right -pinY BRAM_FILTER04 140R -pinDir BRAM_FILTER05 right -pinY BRAM_FILTER05 160R -pinDir BRAM_FILTER06 right -pinY BRAM_FILTER06 180R -pinDir BRAM_FILTER07 right -pinY BRAM_FILTER07 200R -pinDir BRAM_FILTER08 right -pinY BRAM_FILTER08 220R -pinDir BRAM_FILTER09 right -pinY BRAM_FILTER09 240R -pinDir BRAM_FILTER10 right -pinY BRAM_FILTER10 260R -pinDir BRAM_FILTER11 right -pinY BRAM_FILTER11 280R -pinDir BRAM_FILTER12 right -pinY BRAM_FILTER12 300R -pinDir BRAM_FILTER13 right -pinY BRAM_FILTER13 320R -pinDir BRAM_FILTER14 right -pinY BRAM_FILTER14 340R -pinDir BRAM_FILTER15 right -pinY BRAM_FILTER15 360R -pinDir BRAM_FILTER16 right -pinY BRAM_FILTER16 380R -pinDir BRAM_FILTER17 right -pinY BRAM_FILTER17 400R -pinDir BRAM_FILTER18 right -pinY BRAM_FILTER18 420R -pinDir BRAM_FILTER19 right -pinY BRAM_FILTER19 440R -pinDir BRAM_FILTER20 right -pinY BRAM_FILTER20 460R -pinDir BRAM_FILTER21 right -pinY BRAM_FILTER21 480R -pinDir BRAM_FILTER22 right -pinY BRAM_FILTER22 500R -pinDir BRAM_FILTER23 right -pinY BRAM_FILTER23 520R -pinDir BRAM_FILTER24 right -pinY BRAM_FILTER24 540R -pinDir BRAM_FILTER25 right -pinY BRAM_FILTER25 560R -pinDir BRAM_FILTER26 right -pinY BRAM_FILTER26 580R -pinDir BRAM_FILTER27 right -pinY BRAM_FILTER27 600R -pinDir BRAM_FILTER28 right -pinY BRAM_FILTER28 620R -pinDir BRAM_FILTER29 right -pinY BRAM_FILTER29 640R -pinDir BRAM_FILTER30 right -pinY BRAM_FILTER30 660R -pinDir BRAM_FILTER31 right -pinY BRAM_FILTER31 680R -pinDir BRAM_FILTER32 right -pinY BRAM_FILTER32 700R -pinDir BRAM_FILTER33 right -pinY BRAM_FILTER33 720R -pinDir BRAM_FILTER34 right -pinY BRAM_FILTER34 740R -pinDir BRAM_FILTER35 right -pinY BRAM_FILTER35 760R -pinDir BRAM_FILTER36 right -pinY BRAM_FILTER36 780R -pinDir BRAM_FILTER37 right -pinY BRAM_FILTER37 800R -pinDir BRAM_FILTER38 right -pinY BRAM_FILTER38 820R -pinDir BRAM_FILTER39 right -pinY BRAM_FILTER39 840R -pinDir BRAM_FILTER40 right -pinY BRAM_FILTER40 860R -pinDir BRAM_FILTER41 right -pinY BRAM_FILTER41 880R -pinDir BRAM_FILTER42 right -pinY BRAM_FILTER42 900R -pinDir BRAM_FILTER43 right -pinY BRAM_FILTER43 920R -pinDir BRAM_FILTER44 right -pinY BRAM_FILTER44 940R -pinDir BRAM_FILTER45 right -pinY BRAM_FILTER45 960R -pinDir BRAM_FILTER46 right -pinY BRAM_FILTER46 980R -pinDir BRAM_FILTER47 right -pinY BRAM_FILTER47 1000R -pinDir BRAM_FILTER48 right -pinY BRAM_FILTER48 1020R -pinDir BRAM_FILTER49 right -pinY BRAM_FILTER49 1040R -pinDir BRAM_FILTER50 right -pinY BRAM_FILTER50 1060R -pinDir BRAM_FILTER51 right -pinY BRAM_FILTER51 1080R -pinDir BRAM_FILTER52 right -pinY BRAM_FILTER52 1100R -pinDir BRAM_FILTER53 right -pinY BRAM_FILTER53 1120R -pinDir BRAM_FILTER54 right -pinY BRAM_FILTER54 1140R -pinDir BRAM_FILTER55 right -pinY BRAM_FILTER55 1160R -pinDir BRAM_FILTER56 right -pinY BRAM_FILTER56 1180R -pinDir BRAM_FILTER57 right -pinY BRAM_FILTER57 1200R -pinDir BRAM_FILTER58 right -pinY BRAM_FILTER58 1220R -pinDir BRAM_FILTER59 right -pinY BRAM_FILTER59 1240R -pinDir BRAM_FILTER60 right -pinY BRAM_FILTER60 1260R -pinDir BRAM_FILTER61 right -pinY BRAM_FILTER61 1280R -pinDir BRAM_FILTER62 right -pinY BRAM_FILTER62 1300R -pinDir BRAM_FILTER63 right -pinY BRAM_FILTER63 1320R -pinDir BRAM_OUTPUT right -pinY BRAM_OUTPUT 1340R -pinDir S_AXI_LITE left -pinY S_AXI_LITE 0L -pinDir S_AXI_LITE_ACLK left -pinY S_AXI_LITE_ACLK 20L -pinDir S_AXI_LITE_ARESETN left -pinY S_AXI_LITE_ARESETN 40L -pinDir accelerator_controls_activation_bram right -pinY accelerator_controls_activation_bram 1400R -pinDir invert_output_banks right -pinY invert_output_banks 1420R -pinDir invert_filter_banks right -pinY invert_filter_banks 1440R
 preplace netloc processing_system7_0_FCLK_CLK0 1 1 6 360 10 700 10 1000 10 1520 170 1840 250 2160
@@ -357,7 +357,31 @@ preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 5 380 30 680 190 1020 190 
 preplace netloc conv_accelerator_wra_0_accelerator_controls_activation_bram 1 4 2 NJ 1690 N
 preplace netloc invert_filter_banks_1 1 4 2 NJ 1730 N
 preplace netloc invert_output_banks_1 1 4 2 NJ 1710 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER12 1 4 2 NJ 590 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER45 1 4 2 NJ 1250 N
+preplace netloc BRAM_PORT_FILTER_09_1 1 4 2 NJ 530 N
+preplace netloc BRAM_PORT_FILTER_04_1 1 4 2 NJ 430 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER54 1 4 2 NJ 1430 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER35 1 4 2 NJ 1050 N
+preplace netloc BRAM_PORT_FILTER_16_1 1 4 2 NJ 670 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER17 1 4 2 NJ 690 N
+preplace netloc BRAM_PORT_FILTER_18_1 1 4 2 NJ 710 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER40 1 4 2 NJ 1150 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER60 1 4 2 NJ 1550 N
+preplace netloc BRAM_PORT_FILTER_57_1 1 4 2 NJ 1490 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER62 1 4 2 NJ 1590 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER53 1 4 2 NJ 1410 N
+preplace netloc BRAM_PORT_FILTER_10_1 1 4 2 NJ 550 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER19 1 4 2 NJ 730 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER38 1 4 2 NJ 1110 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER46 1 4 2 NJ 1270 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER36 1 4 2 NJ 1070 N
+preplace netloc BRAM_PORT_FILTER_63_1 1 4 2 NJ 1610 N
+preplace netloc BRAM_INPUT_ACCEL_PORT_1 1 4 2 NJ 330 N
+preplace netloc axi_crossbar_0_M00_AXI 1 3 1 980 130n
+preplace netloc BRAM_OUTPUT_ACCEL_PORT_1 1 4 2 NJ 1630 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER39 1 4 2 NJ 1130 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER58 1 4 2 NJ 1510 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER56 1 4 2 NJ 1470 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER11 1 4 2 NJ 570 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER37 1 4 2 NJ 1090 N
@@ -368,12 +392,15 @@ preplace netloc axi_protocol_convert_3_M_AXI 1 6 1 N 150
 preplace netloc processing_system7_0_M_AXI_GP0 1 2 5 NJ 210 NJ 210 NJ 210 NJ 210 N
 preplace netloc axi_cdma_0_M_AXI 1 4 1 N 70
 preplace netloc processing_system7_0_DDR 1 7 1 NJ 150
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER26 1 4 2 NJ 870 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER24 1 4 2 NJ 830 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER48 1 4 2 NJ 1310 N
 preplace netloc axi_protocol_convert_0_M_AXI 1 2 1 N 90
+preplace netloc BRAM_PORT_FILTER_28_1 1 4 2 NJ 910 N
+preplace netloc conv_accelerator_wra_0_BRAM_FILTER27 1 4 2 NJ 890 N
 preplace netloc axi_crossbar_0_M01_AXI 1 3 1 N 70
-preplace netloc axi_crossbar_0_M00_AXI 1 3 1 980 130n
 preplace netloc axi_crossbar_1_M01_AXI 1 5 1 1820 110n
 preplace netloc BRAM_PORT_FILTER_23_1 1 4 2 NJ 810 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER58 1 4 2 NJ 1510 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER34 1 4 2 NJ 1030 N
 preplace netloc BRAM_PORT_FILTER_29_1 1 4 2 NJ 930 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER07 1 4 2 NJ 490 N
@@ -385,8 +412,6 @@ preplace netloc BRAM_PORT_FILTER_00_1 1 4 2 NJ 350 N
 preplace netloc BRAM_PORT_FILTER_01_1 1 4 2 NJ 370 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER21 1 4 2 NJ 770 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER14 1 4 2 NJ 630 N
-preplace netloc BRAM_PORT_FILTER_28_1 1 4 2 NJ 910 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER27 1 4 2 NJ 890 N
 preplace netloc BRAM_PORT_FILTER_13_1 1 4 2 NJ 610 N
 preplace netloc BRAM_PORT_FILTER_25_1 1 4 2 NJ 850 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER41 1 4 2 NJ 1170 N
@@ -408,38 +433,13 @@ preplace netloc conv_accelerator_wra_0_BRAM_FILTER32 1 4 2 NJ 990 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER42 1 4 2 NJ 1190 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER43 1 4 2 NJ 1210 N
 preplace netloc conv_accelerator_wra_0_BRAM_FILTER49 1 4 2 NJ 1330 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER45 1 4 2 NJ 1250 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER12 1 4 2 NJ 590 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER24 1 4 2 NJ 830 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER48 1 4 2 NJ 1310 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER26 1 4 2 NJ 870 N
-preplace netloc BRAM_PORT_FILTER_09_1 1 4 2 NJ 530 N
-preplace netloc BRAM_PORT_FILTER_04_1 1 4 2 NJ 430 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER54 1 4 2 NJ 1430 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER35 1 4 2 NJ 1050 N
-preplace netloc BRAM_PORT_FILTER_16_1 1 4 2 NJ 670 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER17 1 4 2 NJ 690 N
-preplace netloc BRAM_PORT_FILTER_18_1 1 4 2 NJ 710 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER40 1 4 2 NJ 1150 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER60 1 4 2 NJ 1550 N
-preplace netloc BRAM_PORT_FILTER_57_1 1 4 2 NJ 1490 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER62 1 4 2 NJ 1590 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER53 1 4 2 NJ 1410 N
-preplace netloc BRAM_PORT_FILTER_10_1 1 4 2 NJ 550 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER19 1 4 2 NJ 730 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER38 1 4 2 NJ 1110 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER46 1 4 2 NJ 1270 N
-preplace netloc conv_accelerator_wra_0_BRAM_FILTER36 1 4 2 NJ 1070 N
-preplace netloc BRAM_PORT_FILTER_63_1 1 4 2 NJ 1610 N
-preplace netloc BRAM_INPUT_ACCEL_PORT_1 1 4 2 NJ 330 N
-preplace netloc BRAM_OUTPUT_ACCEL_PORT_1 1 4 2 NJ 1630 N
 preplace cgraphic comment_1 place left 0 0 textcolor 4 linecolor 3
 preplace cgraphic comment_0 place top 0 0 textcolor 4 linecolor 3
 levelinfo -pg 1 0 180 530 840 1280 1680 2010 2390 2640
 pagesize -pg 1 -db -bbox -sgen 0 0 2760 1790
 ",
-   "No Loops_ScaleFactor":"0.454798",
-   "No Loops_TopLeft":"310,18",
+   "No Loops_ScaleFactor":"0.909595",
+   "No Loops_TopLeft":"1239,1154",
    "Reduced Jogs_ExpandedHierarchyInLayout":"",
    "Reduced Jogs_Layers":"/processing_system7_0_FCLK_CLK0:true|/processing_system7_0_FCLK_RESET0_N:true|/rst_ps7_0_100M_peripheral_aresetn:true|",
    "Reduced Jogs_Layout":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
@@ -657,7 +657,7 @@ pagesize -pg 1 -db -bbox -sgen 0 0 2890 1730
    "textcolor_comment_0":""
 }
 {
-   """"""da_clkrst_cnt"""""":"3"
+   """"""""""da_clkrst_cnt"""""""""":"3"
 }
 {
    "/bram/bram_connect_6/comment_4":"comment_0",

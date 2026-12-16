@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.901099",
-   "Default View_TopLeft":"-698,0",
+   "Default View_TopLeft":"-699,1",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:9.0 TLS
 #  -string -flagsOSRD
@@ -43,6 +43,7 @@ preplace inst bram_connect_0 -pg 1 -lvl 1 -x 160 -y 450 -defaultsOSRD
 preplace inst SIXTEEN_FILTERS -pg 1 -lvl 2 -x 450 -y 230 -defaultsOSRD
 preplace inst SIXTEEN_FILTERS1 -pg 1 -lvl 2 -x 450 -y 690 -defaultsOSRD
 preplace netloc invert_banks_1 1 0 2 NJ 380 310
+preplace netloc BRAM_PORT_FILTER_21_1 1 0 2 NJ 620 NJ
 preplace netloc BRAM_PORT_FILTER_23_1 1 0 2 NJ 660 NJ
 preplace netloc BRAM_PORT_FILTER_20_1 1 0 2 NJ 600 NJ
 preplace netloc BRAM_PORT_FILTER_22_1 1 0 2 NJ 640 NJ
@@ -59,7 +60,6 @@ preplace netloc BRAM_PORT_FILTER_27_1 1 0 2 NJ 740 NJ
 preplace netloc BRAM_PORT_FILTER_24_1 1 0 2 NJ 680 NJ
 preplace netloc BRAM_PORT_FILTER_13_1 1 0 2 NJ 320 NJ
 preplace netloc BRAM_PORT_FILTER_18_1 1 0 2 NJ 560 NJ
-preplace netloc BRAM_PORT_FILTER_21_1 1 0 2 NJ 620 NJ
 preplace netloc BRAM_PORT_FILTER_2_1 1 0 2 NJ 100 NJ
 preplace netloc BRAM_PORT_FILTER_3_1 1 0 2 NJ 120 NJ
 preplace netloc BRAM_PORT_FILTER_8_1 1 0 2 NJ 220 NJ

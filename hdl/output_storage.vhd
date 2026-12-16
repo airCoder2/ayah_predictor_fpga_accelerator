@@ -20,7 +20,7 @@ entity output_storage is
     );
     port(
         S_AXIS_TREADY : out std_logic;
-        S_AXIS_TDATA  : in  std_logic_vector(DATA_WIDTH-1 downto 0);
+        S_AXIS_TDATA  : in  std_logic_vector(BRAM_DATA_WIDTH-1 downto 0);
         S_AXIS_TLAST  : in  std_logic; -- always 1
         S_AXIS_TID    : in  std_logic_vector(C_TID_WIDTH-1 downto 0);
         S_AXIS_TVALID : in  std_logic;
@@ -33,10 +33,9 @@ entity output_storage is
         BRAM_rst : out std_logic;
         BRAM_clk : out std_logic;
 
+        skip_requantization : in std_logic;
         elements_per_channel : in std_logic_vector(ADDR_WIDTH-1 downto 0);
         output_w : in std_logic_vector(DIM_WIDTH-1 downto 0);
-        output_h : in std_logic_vector(DIM_WIDTH-1 downto 0);
-        initial_offset : in std_logic_vector(ADDR_WIDTH-1 downto 0);
         
         conv_complete : out std_logic;
         conv_idle : in std_logic;
@@ -66,7 +65,6 @@ architecture Behavioral of output_storage is
     signal current_state, next_state : state_type;
 
     signal s_ow : unsigned(DIM_WIDTH-1 downto 0);
-    signal s_oh : unsigned(DIM_WIDTH-1 downto 0);
     signal s_output_idx : unsigned(DIM_WIDTH-1 downto 0);
 
     signal s_tid  :  std_logic_vector(C_TID_WIDTH-1 downto 0); -- latched tid
@@ -85,138 +83,74 @@ architecture Behavioral of output_storage is
     signal output_storage_debug_BRAM_din  : std_logic_vector(BRAM_DATA_WIDTH-1 downto 0);
     signal output_storage_debug_BRAM_we   : std_logic_vector((BRAM_DATA_WIDTH/8)-1 downto 0);
 
-    attribute mark_debug : string;
-    attribute mark_debug of output_storage_debug_BRAM_addr : signal is "true";
-    attribute mark_debug of output_storage_debug_BRAM_din  : signal is "true";
-    attribute mark_debug of output_storage_debug_BRAM_we   : signal is "true";
+    -- attribute mark_debug : string;
+    -- attribute mark_debug of output_storage_debug_BRAM_addr : signal is "true";
+    -- attribute mark_debug of output_storage_debug_BRAM_din  : signal is "true";
+    -- attribute mark_debug of output_storage_debug_BRAM_we   : signal is "true";
 
 begin
-
-    -- debug signals
-    output_storage_debug_BRAM_addr <= s_debug_addr_high & BRAM_addr(18 downto 2) & s_debug_addr_low;
-
-    process(clk)
-    begin
-        if rising_edge(clk) then
-            s_debug_addr_low  <= BRAM_addr(1 downto 0);
-            s_debug_addr_high <= BRAM_addr(31 downto 19);
-        end if;
-    end process;
-    output_storage_debug_BRAM_din  <= BRAM_din;
-    output_storage_debug_BRAM_we   <= BRAM_we;
-
     BRAM_clk <= clk;
-
-    -- combinational next state logic
-    process(all)
-
-        variable BRAM_byte_addr : std_logic_vector(31 downto 0);
-
-    begin
-        next_state    <= IDLE;
-        S_AXIS_TREADY <= '0';
-        BRAM_we <= (others => '0'); -- normally we are not writing to bram
-        BRAM_en  <= '1';
-        BRAM_addr <= (others => '0');
-        BRAM_din <= (others => '0');
-
-
-        case current_state is
-            when IDLE =>
-                S_AXIS_TREADY   <= '1';
-                BRAM_en  <= '0';
-                if S_AXIS_TVALID = '1' then
-                    next_state <= READ;
-                end if;
-
-            when READ =>
-                S_AXIS_TREADY <= '0';
-                -- we are just adding s_output_idx rather than leaving out the last 2 bits, because BRAM is set to byte supporting mode
-                -- this is the address in bytes
-                BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                  s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
-
-                -- the way that the testbench wants me to output stuff
-                -- it wants address to be the first byte of the word that I am trying to acess
-                BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-                                           
-                next_state <= WRITE;
-
-            when WRITE =>
-                -- since we are writing the entire thing back, we can safely put all of them to 1
-                BRAM_we <= "1111";
-
-                -- this is the address in bytes
-                BRAM_byte_addr := std_logic_vector(resize(unsigned(s_tid) * unsigned(elements_per_channel) + 
-                                  s_output_idx + unsigned(initial_offset), BRAM_byte_addr'length));
-
-                -- the way that the testbench wants me to output stuff
-                -- it wants address to be the first byte of the word that I am trying to acess
-                BRAM_addr  <= BRAM_byte_addr(31 downto 2) & 0b"00"; 
-
-                -- This tells us which byte we should be modifying
-                case s_output_idx(1 downto 0) is
-                    when "00"   => BRAM_din <= BRAM_dout(31 downto 8)  & s_data;
-                    when "01"   => BRAM_din <= BRAM_dout(31 downto 16) & s_data & BRAM_dout(7 downto 0);
-                    when "10"   => BRAM_din <= BRAM_dout(31 downto 24) & s_data & BRAM_dout(15 downto 0);
-                    when others => BRAM_din <= s_data & BRAM_dout(23 downto 0);
-                end case;
-
-                next_state <= IDLE;
-
-        end case;
-    end process;
 
     -- synchronous state updates and transtion actions
     process(clk)
     begin
         if rising_edge(clk) then
             if (rst = '0' or conv_idle = '1') then
+
                 s_ow <= (others => '0');        
-                s_oh <= (others => '0');        
-
-                s_output_idx  <= (others => '0');
-
-                s_tid  <= (others => '0');
-                s_data <= (others => '0');
-                current_state    <= IDLE;
-
                 conv_complete <= '0';
 
                 BRAM_rst <= '1'; -- BRAM RST pin is active high
+                S_AXIS_TREADY <= '0';
+                BRAM_en <= '0';
             else
                 BRAM_rst <= '0';
-                -- Update state register
-                current_state <= next_state;
+                S_AXIS_TREADY <= '1'; -- we are allways ready
+                BRAM_we <= "0000";
+                BRAM_en <= '0';
 
-                -- action on accept. This runs when transitioning from IDLE to READ. we register AXIS values
-                if (current_state = IDLE and next_state = READ) then
-                    s_data <= S_AXIS_TDATA;
-                    s_tid  <= S_AXIS_TID;
-                end if;
+                if (S_AXIS_TVALID = '1') then
 
-                -- Action on BUSY -> IDLE transition (Count increments once)
-                if (current_state = WRITE and next_state = IDLE and s_tid = "111111") then
+                    BRAM_en <= '1';
 
-                    -- I have to think about this. Because it might be possible that I have to set it 
-                    -- when transitioning from READ to WRITE with tid = 111111 if I want mark complete to be 1
-                    -- during the last write
-                    if (s_oh = unsigned(output_h) - 1) then
+                    -- so if we are skipping dequant, then store int32. Otherwise store int8
+                    if (skip_requantization = '0') then
+
+                        case s_ow(1 downto 0) is
+                            when "00"   => BRAM_din <= (31 downto 8  => '0') & S_AXIS_TDATA(DATA_WIDTH-1 downto 0);
+                            when "01"   => BRAM_din <= (31 downto 16 => '0') & S_AXIS_TDATA(DATA_WIDTH-1 downto 0) & (7 downto 0  => '0');
+                            when "10"   => BRAM_din <= (31 downto 24 => '0') & S_AXIS_TDATA(DATA_WIDTH-1 downto 0) & (15 downto 0 => '0');
+                            when others => BRAM_din <= S_AXIS_TDATA(DATA_WIDTH-1 downto 0) & (23 downto 0 => '0');
+                        end case;
+
+                        case s_ow(1 downto 0) is
+                            when "00"   => BRAM_we <= "0001";
+                            when "01"   => BRAM_we <= "0010";
+                            when "10"   => BRAM_we <= "0100";
+                            when others => BRAM_we <= "1000";
+                        end case;
+
+                        BRAM_addr <= std_logic_vector(resize(unsigned(S_AXIS_TID) * unsigned(elements_per_channel) + unsigned(s_ow), 32));
+
+                    else
+                        BRAM_we   <= "1111";
+                        BRAM_din  <= S_AXIS_TDATA;
+                        BRAM_addr <= std_logic_vector(resize((unsigned(S_AXIS_TID) * unsigned(elements_per_channel) + unsigned(s_ow)) * 4, 32));
+
+                    end if;
+
+                    -- if this is the output of the last MAC (63), then increment s_ow += 1
+                    -- if this is the last output of this tile, then trigger conv_complete. 
+                    -- in software then we would need to switch output buffers, filters and possibly 
+                    -- inputs. But its up to the software do deside that.
+                    if (S_AXIS_TID = "111111") then
+                        s_ow <= s_ow + 1; -- increae s_ow after all 64 MACS written
+
                         if (s_ow = unsigned(output_w) - 1) then
-                                conv_complete <= '1';
+                            s_ow <= (others => '0');
+                            conv_complete <= '1';
                         end if;
                     end if;
-                    
-                    s_ow <= s_ow + 1;
-                    s_output_idx <= s_output_idx + 1; 
-
-                    -- when a row is finished, increment the height, and reset width
-                    if(s_ow = unsigned(output_w) - 1) then
-                        s_ow <= (others => '0');
-                        s_oh <= s_oh + 1;
-                    end if;
-
-
                 end if;
             end if;
         end if;

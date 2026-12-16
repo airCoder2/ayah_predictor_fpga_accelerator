@@ -1,0 +1,33 @@
+#include "FileIO.h"
+
+#include <ff.h>
+
+#include <stdexcept>
+
+#include "../Utils.h"
+
+namespace ML {
+
+void mountSdCard() {
+    static FATFS fatfs;
+    if (f_mount(&fatfs, "/", 1) != FR_OK)
+        throw std::runtime_error("Failed to mount SD card. Is it plugged in?");
+}
+
+void readFile(const std::string& path, void* dest, std::size_t bytes) {
+    FIL file;
+    FRESULT result = f_open(&file, path.c_str(), FA_OPEN_EXISTING | FA_READ);
+    if (result != FR_OK)
+        throw std::runtime_error("Failed to open " + path + " (FRESULT " + std::to_string((int)result) + ")");
+
+    const bool sizeOk = f_size(&file) == bytes;
+    UINT bytesRead = 0;
+    if (sizeOk) result = f_read(&file, dest, bytes, &bytesRead);
+    f_close(&file);
+
+    if (!sizeOk || result != FR_OK || bytesRead != bytes)
+        throw std::runtime_error("Wrong size or read error: " + path + " (expected " + std::to_string(bytes) + " bytes)");
+    logInfo("Loaded " + path);
+}
+
+}  // namespace ML

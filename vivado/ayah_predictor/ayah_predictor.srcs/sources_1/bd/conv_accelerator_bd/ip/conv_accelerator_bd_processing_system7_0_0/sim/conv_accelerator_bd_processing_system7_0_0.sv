@@ -467,7 +467,7 @@
       bit  [1 : 0] S_AXI_HP2_RRESP;
       bit  [5 : 0] S_AXI_HP2_BID;
       bit  [5 : 0] S_AXI_HP2_RID;
-      bit  [63 : 0] S_AXI_HP2_RDATA;
+      bit  [31 : 0] S_AXI_HP2_RDATA;
       bit  [7 : 0] S_AXI_HP2_RCOUNT;
       bit  [7 : 0] S_AXI_HP2_WCOUNT;
       bit  [2 : 0] S_AXI_HP2_RACOUNT;
@@ -500,8 +500,8 @@
       bit  [5 : 0] S_AXI_HP2_ARID;
       bit  [5 : 0] S_AXI_HP2_AWID;
       bit  [5 : 0] S_AXI_HP2_WID;
-      bit  [63 : 0] S_AXI_HP2_WDATA;
-      bit  [7 : 0] S_AXI_HP2_WSTRB;
+      bit  [31 : 0] S_AXI_HP2_WDATA;
+      bit  [3 : 0] S_AXI_HP2_WSTRB;
       bit  S_AXI_HP3_ARREADY;
       bit  S_AXI_HP3_AWREADY;
       bit  S_AXI_HP3_BVALID;
@@ -814,7 +814,7 @@
       parameter C_S_AXI_HP1_ID_WIDTH = 6;
       parameter C_S_AXI_HP1_DATA_WIDTH = 64;
       parameter C_S_AXI_HP2_ID_WIDTH = 6;
-      parameter C_S_AXI_HP2_DATA_WIDTH = 64;
+      parameter C_S_AXI_HP2_DATA_WIDTH = 32;
       parameter C_S_AXI_HP3_ID_WIDTH = 6;
       parameter C_S_AXI_HP3_DATA_WIDTH = 64;
       parameter C_M_AXI_GP0_THREAD_ID_WIDTH = 12;
