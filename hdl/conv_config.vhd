@@ -16,7 +16,7 @@ entity conv_config is
         C_AXI_ADDR_WIDTH : integer := 9; -- 2^(C_AXI_ADDR_WIDTH-2) registers
         C_AXI_DATA_WIDTH : integer := 32; -- Fixed by AXI-lite spec
         DIM_WIDTH : integer := 12;
-        INPUT_ADDR_WIDTH : integer := 17;
+        INPUT_ADDR_WIDTH : integer := 18;
         FILTER_ADDR_WIDTH : integer := 10;
         OUTPUT_ADDR_WIDTH : integer := 17;
         MAC_OUTPUT_DATA_WIDTH : integer := 32;

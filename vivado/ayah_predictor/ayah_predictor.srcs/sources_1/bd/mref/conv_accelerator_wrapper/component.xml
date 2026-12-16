@@ -4463,7 +4463,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>cd77f14d</spirit:value>
+            <spirit:value>2269b970</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -4476,7 +4476,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>cd77f14d</spirit:value>
+            <spirit:value>2269b970</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -12151,7 +12151,7 @@
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>INPUT_ADDR_WIDTH</spirit:name>
         <spirit:displayName>Input Addr Width</spirit:displayName>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.INPUT_ADDR_WIDTH">17</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.INPUT_ADDR_WIDTH">18</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>FILTER_ADDR_WIDTH</spirit:name>
@@ -12166,7 +12166,7 @@
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>INPUT_BRAM_ADDR_WIDTH</spirit:name>
         <spirit:displayName>Input Bram Addr Width</spirit:displayName>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.INPUT_BRAM_ADDR_WIDTH">15</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.INPUT_BRAM_ADDR_WIDTH">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>FILTER_BRAM_ADDR_WIDTH</spirit:name>
@@ -12233,7 +12233,7 @@
     <spirit:parameter>
       <spirit:name>INPUT_ADDR_WIDTH</spirit:name>
       <spirit:displayName>Input Addr Width</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.INPUT_ADDR_WIDTH">17</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.INPUT_ADDR_WIDTH">18</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>FILTER_ADDR_WIDTH</spirit:name>
@@ -12248,7 +12248,7 @@
     <spirit:parameter>
       <spirit:name>INPUT_BRAM_ADDR_WIDTH</spirit:name>
       <spirit:displayName>Input Bram Addr Width</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.INPUT_BRAM_ADDR_WIDTH">15</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.INPUT_BRAM_ADDR_WIDTH">16</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>FILTER_BRAM_ADDR_WIDTH</spirit:name>
@@ -12296,7 +12296,7 @@
         <xilinx:designToolContext>IPI</xilinx:designToolContext>
       </xilinx:designToolContexts>
       <xilinx:coreRevision>1</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-16T18:57:35Z</xilinx:coreCreationDateTime>
+      <xilinx:coreCreationDateTime>2026-12-16T20:56:57Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2020.1</xilinx:xilinxVersion>

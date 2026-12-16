@@ -2,6 +2,7 @@
 
 #include <ff.h>
 
+#include <cstring>
 #include <stdexcept>
 
 #include "../Utils.h"
@@ -22,7 +23,16 @@ void readFile(const std::string& path, void* dest, std::size_t bytes) {
 
     const bool sizeOk = f_size(&file) == bytes;
     UINT bytesRead = 0;
-    if (sizeOk) result = f_read(&file, dest, bytes, &bytesRead);
+    // the SD driver does DMA into the buffer, so read through a cache line aligned one
+    alignas(32) static char chunk[32768];
+    while (sizeOk && result == FR_OK && bytesRead < bytes) {
+        const UINT want = bytes - bytesRead < sizeof(chunk) ? bytes - bytesRead : sizeof(chunk);
+        UINT got = 0;
+        result = f_read(&file, chunk, want, &got);
+        std::memcpy(static_cast<char*>(dest) + bytesRead, chunk, got);
+        bytesRead += got;
+        if (got != want) break;
+    }
     f_close(&file);
 
     if (!sizeOk || result != FR_OK || bytesRead != bytes)

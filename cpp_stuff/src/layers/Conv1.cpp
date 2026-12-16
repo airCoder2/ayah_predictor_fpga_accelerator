@@ -7,13 +7,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstring>
-#include <stdexcept>
 
-#include "../Utils.h"
-#include "../hw/Accelerator.h"
-#include "../hw/Dma.h"
 #include "Layers.h"
+#include "Tiling.h"
 #include "scales.h"
 
 namespace ML {
@@ -35,45 +31,6 @@ static_assert(H * (TILE_STRIDE + KW - 1) <= Accel::INPUT_BYTES, "input tile does
 static_assert(MACS * TILE_W <= Accel::OUTPUT_BYTES, "output tile does not fit");
 static_assert(FILTER_BYTES <= Accel::FILTER_SLOT_BYTES, "filter does not fit");
 
-// A finished output tile that still has to be read out of BRAM
-struct OutputTile {
-    std::size_t batch, column, width;
-};
-
-// Cuts `width` columns starting at padded column `first` out of the input, padding with the input zero point
-std::vector<std::int8_t> buildInputTile(const std::vector<std::int8_t>& input, std::size_t first, std::size_t width) {
-    std::vector<std::int8_t> tile(H * width, SZ_VALS[0]);
-    const std::size_t begin = std::max<std::size_t>(first, 1);  // padded column 0 is padding
-    const std::size_t end = std::min(first + width, W + 1);     // so is padded column W + 1
-    for (std::size_t row = 0; row < H; row++)
-        std::memcpy(&tile[row * width + (begin - first)], &input[row * W + (begin - 1)], end - begin);
-    return tile;
-}
-
-// Goes to the filter bank the accelerator is not using
-void loadFilters(const Conv1Data& data, std::size_t batch) {
-    for (std::size_t mac = 0; mac < MACS; mac++) {
-        const std::int8_t* filter = &data.weights[(batch * MACS + mac) * FILTER_BYTES];
-        Dma::copy(Accel::filterAddr(mac), Dma::address(filter), FILTER_BYTES);
-    }
-}
-
-// Reads a tile (MACS rows of tile.width) and places it in the FILTERS x W output
-void readOutputTile(const OutputTile& tile, std::vector<std::int8_t>& staging, std::vector<std::int8_t>& output) {
-    Dma::copy(Dma::address(staging.data()), Accel::OUTPUT_ADDR, MACS * tile.width);
-    for (std::size_t mac = 0; mac < MACS; mac++)
-        std::memcpy(&output[(tile.batch * MACS + mac) * W + tile.column], &staging[mac * tile.width], tile.width);
-}
-
-void waitForTile() {
-    Timer timer("tile");
-    timer.start();
-    while (!Accel::read(Accel::CONV_IDLE)) {
-        timer.stop();
-        if (timer.milliseconds > 1000) throw std::runtime_error("conv1: accelerator never became idle");
-    }
-}
-
 }  // namespace
 
 bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
@@ -81,10 +38,11 @@ bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
     const double multiplier = SI_VALS[1] / (SW_VALS[0] * SI_VALS[0]);
     const auto qScale = static_cast<std::uint32_t>(std::llround(multiplier * 4294967296.0));
 
-    std::vector<std::int8_t> staging(MACS * TILE_W);
+    DmaBuffer<std::int8_t> staging(MACS * TILE_W);
     std::uint32_t ctrl = Accel::CTRL_RELU | Accel::CTRL_TIMER_START;
     OutputTile pending{};
     bool havePending = false;
+    Dma::Ticket filtersLoaded = 0;
 
     Accel::holdIdle();
     Accel::write(Accel::CTRL, ctrl);
@@ -94,12 +52,12 @@ bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
         const std::size_t firstColumn = inputTile * TILE_STRIDE;
         const std::size_t outputColumns = std::min(TILE_STRIDE, W - firstColumn);
         const std::size_t inputW = outputColumns + KW - 1;
-        const std::vector<std::int8_t> input = buildInputTile(data.input, firstColumn, inputW);
+        const std::vector<std::int8_t> input = buildInputTile(data.input, H, W, firstColumn, inputW, SZ_VALS[0]);
 
         // the input BRAM is only reachable while the accelerator is idle
         waitForTile();
         Dma::copy(Accel::INPUT_ADDR, Dma::address(input.data()), input.size());
-        if (inputTile == 0) loadFilters(data, 0);
+        if (inputTile == 0) filtersLoaded = loadFilters(data.weights, 0, FILTER_BYTES);
 
         for (std::size_t batch = 0; batch < BATCHES; batch++) {
             for (std::size_t column = 0; column < COLUMN_TILES; column++) {
@@ -107,6 +65,7 @@ bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
                 const std::size_t width = std::min(TILE_W, outputColumns - offset);
 
                 waitForTile();
+                Dma::wait(filtersLoaded);
                 if (column == 0) ctrl ^= Accel::CTRL_INVERT_FILTER_BANKS;  // use the filters just loaded
                 if (havePending) ctrl ^= Accel::CTRL_INVERT_OUTPUT_BANKS;  // hand the finished output to DMA
                 Accel::write(Accel::CTRL, ctrl);
@@ -128,12 +87,16 @@ bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
                 Accel::startTile();
 
                 // while this tile computes: read the previous output and load the next filters
-                if (havePending) readOutputTile(pending, staging, output);
+                const Dma::Ticket outputRead = havePending ? readOutputTile(pending, staging) : 0;
+                const bool lastBatch = inputTile == INPUT_TILES - 1 && batch == BATCHES - 1;
+                if (column == 0 && !lastBatch)
+                    filtersLoaded = loadFilters(data.weights, (batch + 1) % BATCHES, FILTER_BYTES);
+                if (havePending) {
+                    Dma::wait(outputRead);
+                    placeOutputTile(pending, W, staging, output);
+                }
                 pending = {batch, firstColumn + offset, width};
                 havePending = true;
-
-                const bool lastBatch = inputTile == INPUT_TILES - 1 && batch == BATCHES - 1;
-                if (column == 0 && !lastBatch) loadFilters(data, (batch + 1) % BATCHES);
             }
         }
     }
@@ -141,7 +104,8 @@ bool runConv1(const Conv1Data& data, std::vector<std::int8_t>& output) {
     waitForTile();
     ctrl ^= Accel::CTRL_INVERT_OUTPUT_BANKS;
     Accel::write(Accel::CTRL, ctrl | Accel::CTRL_LAYER_DONE);
-    readOutputTile(pending, staging, output);
+    Dma::wait(readOutputTile(pending, staging));
+    placeOutputTile(pending, W, staging, output);
     return true;
 }
 

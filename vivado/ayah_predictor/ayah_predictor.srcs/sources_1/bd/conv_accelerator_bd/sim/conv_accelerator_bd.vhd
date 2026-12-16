@@ -1,7 +1,7 @@
 --Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2020.1 (lin64) Build 2902540 Wed May 27 19:54:35 MDT 2020
---Date        : Wed Dec 16 13:02:31 2026
+--Date        : Wed Dec 16 14:57:25 2026
 --Host        : co2050-06.ece.iastate.edu running 64-bit unknown
 --Command     : generate_target conv_accelerator_bd.bd
 --Design      : conv_accelerator_bd
@@ -34498,13 +34498,13 @@ BRAM_OUTPUT_BANKS: entity work.BRAM_OUTPUT_BANKS_imp_M8GFF
     );
 SIXTY_FOUR_FILTERS: entity work.SIXTY_FOUR_FILTERS_imp_1H9G43D
      port map (
-      BRAM_FILTER_DMA_PORT_addr(31 downto 0) => bram_connect_5_M_BRAM1_ADDR(31 downto 0),
-      BRAM_FILTER_DMA_PORT_clk => bram_connect_5_M_BRAM1_CLK,
-      BRAM_FILTER_DMA_PORT_din(31 downto 0) => bram_connect_5_M_BRAM1_DIN(31 downto 0),
-      BRAM_FILTER_DMA_PORT_dout(31 downto 0) => bram_connect_5_M_BRAM1_DOUT(31 downto 0),
-      BRAM_FILTER_DMA_PORT_en => bram_connect_5_M_BRAM1_EN,
-      BRAM_FILTER_DMA_PORT_rst => bram_connect_5_M_BRAM1_RST,
-      BRAM_FILTER_DMA_PORT_we(3 downto 0) => bram_connect_5_M_BRAM1_WE(3 downto 0),
+      BRAM_FILTER_DMA_PORT_addr(31 downto 0) => bram_connect_6_M_BRAM0_ADDR(31 downto 0),
+      BRAM_FILTER_DMA_PORT_clk => bram_connect_6_M_BRAM0_CLK,
+      BRAM_FILTER_DMA_PORT_din(31 downto 0) => bram_connect_6_M_BRAM0_DIN(31 downto 0),
+      BRAM_FILTER_DMA_PORT_dout(31 downto 0) => bram_connect_6_M_BRAM0_DOUT(31 downto 0),
+      BRAM_FILTER_DMA_PORT_en => bram_connect_6_M_BRAM0_EN,
+      BRAM_FILTER_DMA_PORT_rst => bram_connect_6_M_BRAM0_RST,
+      BRAM_FILTER_DMA_PORT_we(3 downto 0) => bram_connect_6_M_BRAM0_WE(3 downto 0),
       BRAM_PORT_FILTER_0_addr(31 downto 0) => BRAM_PORT_FILTER_0_2_ADDR(31 downto 0),
       BRAM_PORT_FILTER_0_clk => BRAM_PORT_FILTER_0_2_CLK,
       BRAM_PORT_FILTER_0_din(31 downto 0) => BRAM_PORT_FILTER_0_2_DIN(31 downto 0),
@@ -35052,13 +35052,13 @@ bram_connect_5: component conv_accelerator_bd_bram_connect_5_0
     );
 bram_read_delay_0: component conv_accelerator_bd_bram_read_delay_0_79
      port map (
-      M_BRAM_addr(31 downto 0) => bram_connect_6_M_BRAM0_ADDR(31 downto 0),
-      M_BRAM_clk => bram_connect_6_M_BRAM0_CLK,
-      M_BRAM_din(31 downto 0) => bram_connect_6_M_BRAM0_DIN(31 downto 0),
-      M_BRAM_dout(31 downto 0) => bram_connect_6_M_BRAM0_DOUT(31 downto 0),
-      M_BRAM_en => bram_connect_6_M_BRAM0_EN,
-      M_BRAM_rst => bram_connect_6_M_BRAM0_RST,
-      M_BRAM_we(3 downto 0) => bram_connect_6_M_BRAM0_WE(3 downto 0),
+      M_BRAM_addr(31 downto 0) => bram_connect_5_M_BRAM1_ADDR(31 downto 0),
+      M_BRAM_clk => bram_connect_5_M_BRAM1_CLK,
+      M_BRAM_din(31 downto 0) => bram_connect_5_M_BRAM1_DIN(31 downto 0),
+      M_BRAM_dout(31 downto 0) => bram_connect_5_M_BRAM1_DOUT(31 downto 0),
+      M_BRAM_en => bram_connect_5_M_BRAM1_EN,
+      M_BRAM_rst => bram_connect_5_M_BRAM1_RST,
+      M_BRAM_we(3 downto 0) => bram_connect_5_M_BRAM1_WE(3 downto 0),
       S_BRAM_addr(31 downto 0) => bram_read_delay_0_S_BRAM_ADDR(31 downto 0),
       S_BRAM_clk => bram_read_delay_0_S_BRAM_CLK,
       S_BRAM_din(31 downto 0) => bram_read_delay_0_S_BRAM_DIN(31 downto 0),
@@ -35514,6 +35514,7 @@ architecture STRUCTURE of conv_accelerator_bd is
     S_AXI_HP0_WID : in STD_LOGIC_VECTOR ( 5 downto 0 );
     S_AXI_HP0_WDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
     S_AXI_HP0_WSTRB : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    IRQ_F2P : in STD_LOGIC_VECTOR ( 0 to 0 );
     FCLK_CLK0 : out STD_LOGIC;
     FCLK_RESET0_N : out STD_LOGIC;
     MIO : inout STD_LOGIC_VECTOR ( 53 downto 0 );
@@ -36254,6 +36255,7 @@ architecture STRUCTURE of conv_accelerator_bd is
   signal axi_cdma_0_M_AXI_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
   signal axi_cdma_0_M_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal axi_cdma_0_M_AXI_WVALID : STD_LOGIC;
+  signal axi_cdma_0_cdma_introut : STD_LOGIC;
   signal axi_crossbar_0_M00_AXI_ARADDR : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal axi_crossbar_0_M00_AXI_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal axi_crossbar_0_M00_AXI_ARREADY : STD_LOGIC;
@@ -36752,7 +36754,6 @@ architecture STRUCTURE of conv_accelerator_bd is
   signal processing_system7_0_M_AXI_GP0_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal processing_system7_0_M_AXI_GP0_WVALID : STD_LOGIC;
   signal rst_ps7_0_100M_peripheral_aresetn : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal NLW_axi_cdma_0_cdma_introut_UNCONNECTED : STD_LOGIC;
   signal NLW_axi_crossbar_0_m_axi_arprot_UNCONNECTED : STD_LOGIC_VECTOR ( 5 downto 3 );
   signal NLW_axi_crossbar_0_m_axi_awprot_UNCONNECTED : STD_LOGIC_VECTOR ( 5 downto 3 );
   signal NLW_axi_crossbar_0_m_axi_wstrb_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 4 );
@@ -36798,7 +36799,7 @@ architecture STRUCTURE of conv_accelerator_bd is
 begin
 axi_cdma_0: component conv_accelerator_bd_axi_cdma_0_0
      port map (
-      cdma_introut => NLW_axi_cdma_0_cdma_introut_UNCONNECTED,
+      cdma_introut => axi_cdma_0_cdma_introut,
       m_axi_aclk => processing_system7_0_FCLK_CLK0,
       m_axi_araddr(31 downto 0) => axi_cdma_0_M_AXI_ARADDR(31 downto 0),
       m_axi_arburst(1 downto 0) => axi_cdma_0_M_AXI_ARBURST(1 downto 0),
@@ -38164,6 +38165,7 @@ processing_system7_0: component conv_accelerator_bd_processing_system7_0_0
       DDR_WEB => DDR_we_n,
       FCLK_CLK0 => processing_system7_0_FCLK_CLK0,
       FCLK_RESET0_N => processing_system7_0_FCLK_RESET0_N,
+      IRQ_F2P(0) => axi_cdma_0_cdma_introut,
       MIO(53 downto 0) => FIXED_IO_mio(53 downto 0),
       M_AXI_GP0_ACLK => processing_system7_0_FCLK_CLK0,
       M_AXI_GP0_ARADDR(31 downto 0) => processing_system7_0_M_AXI_GP0_ARADDR(31 downto 0),

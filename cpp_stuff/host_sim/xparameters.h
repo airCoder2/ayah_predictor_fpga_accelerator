@@ -1,0 +1,3 @@
+#pragma once
+#define XPAR_AXICDMA_0_DEVICE_ID 0
+#define XPAR_SCUGIC_SINGLE_DEVICE_ID 0

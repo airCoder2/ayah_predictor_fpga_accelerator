@@ -15,10 +15,10 @@ entity conv_accelerator is
 
 
         DIM_WIDTH : integer := 12; -- Max dim size is 2048 in a dense layer. Sure that's a 1D array
-        INPUT_ADDR_WIDTH : integer := 17; -- Max input size is 60*60*32 < 2^17. Makes sense. 64x64x3 is way smaller than this. This is flat index
+        INPUT_ADDR_WIDTH : integer := 18; -- Max input size is 36864 words * 4 bytes < 2^18
         FILTER_ADDR_WIDTH : integer := 11; -- Max filter size is 2048 = 2^11
         OUTPUT_ADDR_WIDTH : integer := 17; -- Max output size is 60*60*32 < 2^17
-        INPUT_BRAM_ADDR_WIDTH : integer := 15; -- Word address width to the BRAM interfaces, must be kept in sync with ADDR_WIDTH, BRAM_DATA_WIDTH, and MAC_DATA_WIDTH!!!
+        INPUT_BRAM_ADDR_WIDTH : integer := 16; -- Word address width to the BRAM interfaces, must be kept in sync with ADDR_WIDTH, BRAM_DATA_WIDTH, and MAC_DATA_WIDTH!!!
         FILTER_BRAM_ADDR_WIDTH : integer := 9; -- Word address width to the BRAM interfaces, must be kept in sync with ADDR_WIDTH, BRAM_DATA_WIDTH, and MAC_DATA_WIDTH!!!
         OUTPUT_BRAM_ADDR_WIDTH : integer := 12; -- Word address width to the BRAM interfaces, must be kept in sync with ADDR_WIDTH, BRAM_DATA_WIDTH, and MAC_DATA_WIDTH!!!
         BRAM_DATA_WIDTH : integer := 32; -- Data width of raw BRAM interface

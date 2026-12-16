@@ -2,6 +2,8 @@
 
     python quantize.py                  print the scales and zero points
     python quantize.py weights conv1    write int8 weights to ../quantized_data/
+    python quantize.py block_weights    weights of blocks 1-3 (files end _blockN)
+    python quantize.py classifier       int8 classifier + fp32 final LayerNorm
     python quantize.py biases conv1     write int32 effective biases b'
     python quantize.py pos_embedding    write the fp32 positional embedding
     python quantize.py ln_weights       write the fp32 LayerNorm weights
@@ -548,6 +550,87 @@ def write_fc2_features():
     print(f"S_w {s_w!r} S_in {s_in!r} S_w*S_in {s_w * s_in!r}")
 
 
+def write_block_weights(blocks=(1, 2, 3)):
+    """Same format as block 0: int8 [output][input] and fp32 LayerNorm weights."""
+    state_dict = load_state_dict()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for block in blocks:
+        for name in ("q_proj", "k_proj", "v_proj", "out_proj", "fc1", "fc2"):
+            key = WEIGHTS[name].replace("layers.0.", f"layers.{block}.")
+            weight = state_dict[key]
+            scale = 127 / weight.abs().max().item()
+            quantized = torch.clamp(torch.round(scale * weight), -127, 127).to(torch.int8)
+            path = OUT_DIR / f"{name}_weights_block{block}.bin"
+            path.write_bytes(quantized.contiguous().numpy().tobytes())
+            print(f"{path.name}: shape {tuple(quantized.shape)}, {path.stat().st_size} bytes, S_w = {scale!r}")
+        for name, prefix in LAYER_NORMS.items():
+            values = state_dict[prefix.replace("layers.0.", f"layers.{block}.") + ".weight"]
+            path = OUT_DIR / f"{name}_block{block}.bin"
+            path.write_bytes(values.contiguous().numpy().astype("<f4").tobytes())
+            print(f"{path.name}: {values.numel()} x float32, {path.stat().st_size} bytes")
+
+
+def write_classifier():
+    """int8 classifier weights [6236 classes][1536], int32 biases.
+
+    Input: pooled vector, quantized with S_in and z = 0, calibrated like the
+    other signed activations. acc = W @ x + b'; argmax(acc) is the prediction.
+    The final LayerNorm stays fp32 (runs in software).
+    """
+    state_dict = load_state_dict()
+    weight = state_dict["classifier.weight"]
+    s_w = 127 / weight.abs().max().item()
+    quantized = torch.clamp(torch.round(s_w * weight), -127, 127).to(torch.int8)
+
+    limits = []
+    processor = WhisperProcessor.from_pretrained(MODEL_ID)
+    model = AyahClassifier(weight.size(0))
+    model.load_state_dict(state_dict)
+    model.eval()
+
+    def record(module, inputs):
+        values = inputs[0].flatten()
+        limits.append(tuple(values.kthvalue(max(1, int(p * values.numel())))[0].item()
+                            for p in (LOW_Q, HIGH_Q)))
+
+    model.classifier.register_forward_pre_hook(record)
+    files = download_samples(
+        NUM_CALIB, CALIB_SEED,
+        HERE / "test_samples" / f"calib_n{NUM_CALIB}_seed{CALIB_SEED}",
+    )
+    eval_names = {p.name for p in EVAL_DIR.glob("*.flac")}
+    for path in files:
+        if path.name in eval_names:
+            continue
+        try:
+            waveform = load_audio(path)
+        except Exception as error:
+            print(f"skipped unreadable clip {path.name} ({type(error).__name__})")
+            continue
+        features = processor(waveform, sampling_rate=16000, return_tensors="pt").input_features
+        length = torch.tensor([min(1500, max(1, (len(waveform) + 319) // 320))])
+        with torch.inference_mode():
+            model(features, length)
+
+    low, high = (sum(column) / len(limits) for column in zip(*limits))
+    s_in = 127 / max(abs(low), abs(high))
+    bias = torch.round(s_w * s_in * state_dict["classifier.bias"].double())
+    assert bias.abs().max() < 2**31
+
+    for folder, name, data in (
+        (OUT_DIR, "classifier_weights", quantized.contiguous().numpy()),
+        (BIAS_DIR, "classifier_biases", bias.numpy().astype("<i4")),
+        (OUT_DIR, "final_LN", state_dict["encoder.layer_norm.weight"].numpy().astype("<f4")),
+        (BIAS_DIR, "final_LN", state_dict["encoder.layer_norm.bias"].numpy().astype("<f4")),
+    ):
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / f"{name}.bin"
+        path.write_bytes(data.tobytes())
+        print(f"{path}: shape {data.shape}, {data.dtype}, {path.stat().st_size} bytes")
+    print(f"calibrated on {len(limits)} clips: lo {low:.4f} hi {high:.4f}")
+    print(f"S_w {s_w!r} S_in {s_in!r} z_in 0")
+
+
 def calibration_stats():
     """Per activation point: (low, high) percentiles for each clip."""
     files = download_samples(
@@ -626,6 +709,14 @@ def activation_scales(stats):
 
 
 def main():
+    if sys.argv[1:] == ["classifier"]:
+        write_classifier()
+        return
+
+    if sys.argv[1:] == ["block_weights"]:
+        write_block_weights()
+        return
+
     if sys.argv[1:] == ["fc2_features"]:
         write_fc2_features()
         return

@@ -46688,40 +46688,16 @@
               "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_51"
             ]
           },
-          "bram_connect_6_M_BRAM0": {
-            "interface_ports": [
-              "bram_read_delay_0/M_BRAM",
-              "bram_connect_6/M_BRAM0"
-            ]
-          },
           "bram_read_delay_1_S_BRAM": {
             "interface_ports": [
               "bram_read_delay_1/S_BRAM",
               "BRAM_OUTPUT_BANKS/BRAM_OUTPUT_DMA_PORT"
             ]
           },
-          "bram_connect_6_M_BRAM1": {
-            "interface_ports": [
-              "bram_read_delay_1/M_BRAM",
-              "bram_connect_6/M_BRAM1"
-            ]
-          },
           "S_AXI_BRAM_1": {
             "interface_ports": [
               "S_AXI_BRAM",
               "axi_bram_ctrl_0/S_AXI"
-            ]
-          },
-          "bram_connect_5_M_BRAM1": {
-            "interface_ports": [
-              "bram_connect_5/M_BRAM1",
-              "SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT"
-            ]
-          },
-          "bram_connect_5_M_BRAM0": {
-            "interface_ports": [
-              "bram_connect_5/M_BRAM0",
-              "bram_connect_6/S_BRAM"
             ]
           },
           "BRAM_PORT_FILTER_31_1": {
@@ -47047,6 +47023,30 @@
               "BRAM_PORT_FILTER_10",
               "SIXTY_FOUR_FILTERS/BRAM_PORT_FILTER_10"
             ]
+          },
+          "bram_connect_5_M_BRAM1": {
+            "interface_ports": [
+              "bram_connect_5/M_BRAM1",
+              "bram_read_delay_0/M_BRAM"
+            ]
+          },
+          "bram_connect_6_M_BRAM0": {
+            "interface_ports": [
+              "bram_connect_6/M_BRAM0",
+              "SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT"
+            ]
+          },
+          "bram_connect_5_M_BRAM0": {
+            "interface_ports": [
+              "bram_connect_5/M_BRAM0",
+              "bram_connect_6/S_BRAM"
+            ]
+          },
+          "bram_connect_6_M_BRAM1": {
+            "interface_ports": [
+              "bram_connect_6/M_BRAM1",
+              "bram_read_delay_1/M_BRAM"
+            ]
           }
         },
         "nets": {
@@ -47208,6 +47208,18 @@
           },
           "PCW_CLK3_FREQ": {
             "value": "10000000"
+          },
+          "PCW_CORE0_FIQ_INTR": {
+            "value": "0"
+          },
+          "PCW_CORE0_IRQ_INTR": {
+            "value": "0"
+          },
+          "PCW_CORE1_FIQ_INTR": {
+            "value": "0"
+          },
+          "PCW_CORE1_IRQ_INTR": {
+            "value": "0"
           },
           "PCW_CPU_CPU_6X4X_MAX_RANGE": {
             "value": "667"
@@ -47562,6 +47574,9 @@
           },
           "PCW_INCLUDE_ACP_TRANS_CHECK": {
             "value": "0"
+          },
+          "PCW_IRQ_F2P_INTR": {
+            "value": "1"
           },
           "PCW_IRQ_F2P_MODE": {
             "value": "DIRECT"
@@ -48160,6 +48175,21 @@
           "PCW_OVERRIDE_BASIC_CLOCK": {
             "value": "0"
           },
+          "PCW_P2F_ENET0_INTR": {
+            "value": "0"
+          },
+          "PCW_P2F_GPIO_INTR": {
+            "value": "0"
+          },
+          "PCW_P2F_QSPI_INTR": {
+            "value": "0"
+          },
+          "PCW_P2F_SDIO0_INTR": {
+            "value": "0"
+          },
+          "PCW_P2F_UART1_INTR": {
+            "value": "0"
+          },
           "PCW_PACKAGE_DDR_BOARD_DELAY0": {
             "value": "0.063"
           },
@@ -48330,6 +48360,9 @@
           },
           "PCW_S_AXI_HP1_DATA_WIDTH": {
             "value": "64"
+          },
+          "PCW_S_AXI_HP2_DATA_WIDTH": {
+            "value": "32"
           },
           "PCW_S_AXI_HP3_DATA_WIDTH": {
             "value": "64"
@@ -48644,7 +48677,7 @@
             "value": "0"
           },
           "PCW_USE_FABRIC_INTERRUPT": {
-            "value": "0"
+            "value": "1"
           },
           "PCW_USE_HIGH_OCM": {
             "value": "0"
@@ -52267,6 +52300,12 @@
         "ports": [
           "conv_accelerator_wra_0/invert_output_banks",
           "bram/invert_output_banks"
+        ]
+      },
+      "axi_cdma_0_cdma_introut": {
+        "ports": [
+          "axi_cdma_0/cdma_introut",
+          "processing_system7_0/IRQ_F2P"
         ]
       }
     },

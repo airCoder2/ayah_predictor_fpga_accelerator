@@ -17,13 +17,14 @@ namespace Accel {
 constexpr std::size_t NUM_MACS = 64;
 
 // --- BRAMs (reached by DMA) ---
+// DMA address map: 1 << 17 of filters, then 1 << 17 of outputs, then 1 << 18 of inputs
 constexpr std::uintptr_t BRAM_BASE = 0x40000000;
-constexpr std::uintptr_t INPUT_ADDR = BRAM_BASE + (0 << 17);
 constexpr std::uintptr_t OUTPUT_ADDR = BRAM_BASE + (1 << 17);
-constexpr std::size_t INPUT_BYTES = 1 << 17;
-constexpr std::size_t OUTPUT_BYTES = 1 << 17;
+constexpr std::uintptr_t INPUT_ADDR = BRAM_BASE + (1 << 18);
+constexpr std::size_t INPUT_BYTES = 36864 * 4;  // size of the input BRAM (needs 18 bit input addresses)
+constexpr std::size_t OUTPUT_BYTES = 49152;     // one bank
 constexpr std::size_t FILTER_SLOT_BYTES = 1 << 11;
-constexpr std::uintptr_t filterAddr(std::size_t mac) { return BRAM_BASE + (1 << 18) + mac * FILTER_SLOT_BYTES; }
+constexpr std::uintptr_t filterAddr(std::size_t mac) { return BRAM_BASE + mac * FILTER_SLOT_BYTES; }
 
 // --- Registers ---
 constexpr std::uintptr_t REG_BASE = 0x4C000000;

@@ -1056,7 +1056,7 @@ ARCHITECTURE conv_accelerator_bd_conv_accelerator_wra_0_0_arch OF conv_accelerat
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF conv_accelerator_bd_conv_accelerator_wra_0_0_arch : ARCHITECTURE IS "conv_accelerator_bd_conv_accelerator_wra_0_0,conv_accelerator_wrapper,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF conv_accelerator_bd_conv_accelerator_wra_0_0_arch: ARCHITECTURE IS "conv_accelerator_bd_conv_accelerator_wra_0_0,conv_accelerator_wrapper,{x_ipProduct=Vivado 2020.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=conv_accelerator_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_AXI_ADDR_WIDTH=9,C_AXI_DATA_WIDTH=32,DIM_WIDTH=12,INPUT_ADDR_WIDTH=17,FILTER_ADDR_WIDTH=11,OUTPUT_ADDR_WIDTH=17,INPUT_BRAM_ADDR_WIDTH=15,FILTER_BRAM_ADDR_WIDTH=9,OUTPUT_BRAM_ADDR_WIDTH=15,BRAM_DATA_WIDTH=32,MAC_DATA_WIDTH=8,MAC_OUTPUT_DATA_WIDTH=3" & 
+  ATTRIBUTE CORE_GENERATION_INFO OF conv_accelerator_bd_conv_accelerator_wra_0_0_arch: ARCHITECTURE IS "conv_accelerator_bd_conv_accelerator_wra_0_0,conv_accelerator_wrapper,{x_ipProduct=Vivado 2020.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=conv_accelerator_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_AXI_ADDR_WIDTH=9,C_AXI_DATA_WIDTH=32,DIM_WIDTH=12,INPUT_ADDR_WIDTH=18,FILTER_ADDR_WIDTH=11,OUTPUT_ADDR_WIDTH=17,INPUT_BRAM_ADDR_WIDTH=16,FILTER_BRAM_ADDR_WIDTH=9,OUTPUT_BRAM_ADDR_WIDTH=15,BRAM_DATA_WIDTH=32,MAC_DATA_WIDTH=8,MAC_OUTPUT_DATA_WIDTH=3" & 
 "2}";
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
   ATTRIBUTE IP_DEFINITION_SOURCE OF conv_accelerator_bd_conv_accelerator_wra_0_0_arch: ARCHITECTURE IS "module_ref";
@@ -1621,10 +1621,10 @@ BEGIN
       C_AXI_ADDR_WIDTH => 9,
       C_AXI_DATA_WIDTH => 32,
       DIM_WIDTH => 12,
-      INPUT_ADDR_WIDTH => 17,
+      INPUT_ADDR_WIDTH => 18,
       FILTER_ADDR_WIDTH => 11,
       OUTPUT_ADDR_WIDTH => 17,
-      INPUT_BRAM_ADDR_WIDTH => 15,
+      INPUT_BRAM_ADDR_WIDTH => 16,
       FILTER_BRAM_ADDR_WIDTH => 9,
       OUTPUT_BRAM_ADDR_WIDTH => 15,
       BRAM_DATA_WIDTH => 32,

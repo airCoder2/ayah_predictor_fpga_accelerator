@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 13:02:32 2026" VIVADOVERSION="2020.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 14:57:40 2026" VIVADOVERSION="2020.1">
 
   <SYSTEMINFO ARCH="zynq" BOARD="em.avnet.com:zed:part0:1.4" DEVICE="7z020" NAME="conv_accelerator_bd" PACKAGE="clg484" SPEEDGRADE="-1"/>
 
@@ -649,7 +649,11 @@
             <CONNECTION INSTANCE="rst_ps7_0_200M" PORT="peripheral_aresetn"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="cdma_introut" SENSITIVITY="LEVEL_HIGH" SIGIS="INTERRUPT"/>
+        <PORT DIR="O" NAME="cdma_introut" SENSITIVITY="LEVEL_HIGH" SIGIS="INTERRUPT" SIGNAME="axi_cdma_0_cdma_introut">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="processing_system7_0" PORT="IRQ_F2P"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" NAME="s_axi_lite_awready" SIGIS="undef" SIGNAME="axi_cdma_0_s_axi_lite_awready">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_crossbar_0" PORT="m_axi_awready"/>
@@ -66136,37 +66140,37 @@
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="S_BRAM_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_addr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_addr"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_addr"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="S_BRAM_clk" SIGIS="clk" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_clk">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_clk"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="S_BRAM_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_din">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_din"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_din"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="S_BRAM_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_dout"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_dout"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="S_BRAM_en" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_en">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_en"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_en"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="3" NAME="S_BRAM_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_we">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_we"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_we"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="S_BRAM_rst" SIGIS="rst" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_rst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_rst"/>
+            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_rst"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -66205,7 +66209,7 @@
             <PORTMAP LOGICAL="RST" PHYSICAL="M_BRAM1_rst"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="bram_bram_connect_5_M_BRAM1" NAME="S_BRAM" TYPE="TARGET" VLNV="xilinx.com:interface:bram:1.0">
+        <BUSINTERFACE BUSNAME="bram_bram_connect_6_M_BRAM0" NAME="S_BRAM" TYPE="TARGET" VLNV="xilinx.com:interface:bram:1.0">
           <PARAMETER NAME="MEM_SIZE" VALUE="8192"/>
           <PARAMETER NAME="MEM_WIDTH" VALUE="32"/>
           <PARAMETER NAME="MEM_ECC" VALUE="NONE"/>
@@ -66905,39 +66909,39 @@
             <CONNECTION INSTANCE="bram_bram_connect_6" PORT="S_BRAM_rst"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="M_BRAM1_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_addr">
+        <PORT DIR="O" LEFT="31" NAME="M_BRAM1_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_addr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_addr"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_addr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM1_clk" SIGIS="clk" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_clk">
+        <PORT DIR="O" NAME="M_BRAM1_clk" SIGIS="clk" SIGNAME="bram_bram_connect_5_M_BRAM1_clk">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_clk"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="M_BRAM1_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_din">
+        <PORT DIR="O" LEFT="31" NAME="M_BRAM1_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_din">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_din"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_din"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="M_BRAM1_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_dout">
+        <PORT DIR="I" LEFT="31" NAME="M_BRAM1_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_dout"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_dout"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM1_en" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_en">
+        <PORT DIR="O" NAME="M_BRAM1_en" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_en">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_en"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_en"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="3" NAME="M_BRAM1_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_we">
+        <PORT DIR="O" LEFT="3" NAME="M_BRAM1_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_we">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_we"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_we"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM1_rst" SIGIS="rst" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_rst">
+        <PORT DIR="O" NAME="M_BRAM1_rst" SIGIS="rst" SIGNAME="bram_bram_connect_5_M_BRAM1_rst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_rst"/>
+            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_rst"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="S_BRAM_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_axi_bram_ctrl_0_bram_addr_a">
@@ -67040,39 +67044,39 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="O" LEFT="31" NAME="M_BRAM0_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_addr">
+        <PORT DIR="O" LEFT="31" NAME="M_BRAM0_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_addr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_addr"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_addr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM0_clk" SIGIS="clk" SIGNAME="bram_bram_connect_6_M_BRAM0_clk">
+        <PORT DIR="O" NAME="M_BRAM0_clk" SIGIS="clk" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_clk">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_clk"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="M_BRAM0_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_din">
+        <PORT DIR="O" LEFT="31" NAME="M_BRAM0_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_din">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_din"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_din"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="M_BRAM0_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_dout">
+        <PORT DIR="I" LEFT="31" NAME="M_BRAM0_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_dout"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_dout"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM0_en" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_en">
+        <PORT DIR="O" NAME="M_BRAM0_en" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_en">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_en"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_en"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="3" NAME="M_BRAM0_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_we">
+        <PORT DIR="O" LEFT="3" NAME="M_BRAM0_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_we">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_we"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_we"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M_BRAM0_rst" SIGIS="rst" SIGNAME="bram_bram_connect_6_M_BRAM0_rst">
+        <PORT DIR="O" NAME="M_BRAM0_rst" SIGIS="rst" SIGNAME="bram_SIXTY_FOUR_FILTERS_bram_connect_5_S_BRAM_rst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_read_delay_0" PORT="M_BRAM_rst"/>
+            <CONNECTION INSTANCE="bram_SIXTY_FOUR_FILTERS_bram_connect_5" PORT="S_BRAM_rst"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="M_BRAM1_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM1_addr">
@@ -67209,39 +67213,39 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" LEFT="31" NAME="M_BRAM_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_addr">
+        <PORT DIR="I" LEFT="31" NAME="M_BRAM_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_addr">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_addr"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_addr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M_BRAM_clk" SIGIS="clk" SIGNAME="bram_bram_connect_6_M_BRAM0_clk">
+        <PORT DIR="I" NAME="M_BRAM_clk" SIGIS="clk" SIGNAME="bram_bram_connect_5_M_BRAM1_clk">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_clk"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_clk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="M_BRAM_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_din">
+        <PORT DIR="I" LEFT="31" NAME="M_BRAM_din" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_din">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_din"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_din"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="M_BRAM_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_dout">
+        <PORT DIR="O" LEFT="31" NAME="M_BRAM_dout" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_dout"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_dout"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M_BRAM_en" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_en">
+        <PORT DIR="I" NAME="M_BRAM_en" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_en">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_en"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_en"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="M_BRAM_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_6_M_BRAM0_we">
+        <PORT DIR="I" LEFT="3" NAME="M_BRAM_we" RIGHT="0" SIGIS="undef" SIGNAME="bram_bram_connect_5_M_BRAM1_we">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_we"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_we"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M_BRAM_rst" SIGIS="rst" SIGNAME="bram_bram_connect_6_M_BRAM0_rst">
+        <PORT DIR="I" NAME="M_BRAM_rst" SIGIS="rst" SIGNAME="bram_bram_connect_5_M_BRAM1_rst">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="bram_bram_connect_6" PORT="M_BRAM0_rst"/>
+            <CONNECTION INSTANCE="bram_bram_connect_5" PORT="M_BRAM1_rst"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="S_BRAM_addr" RIGHT="0" SIGIS="undef" SIGNAME="bram_BRAM_INPUT_BANK_bram_mux_0_BRAM_PORT0_addr">
@@ -67281,7 +67285,7 @@
         </PORT>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="bram_bram_connect_6_M_BRAM0" NAME="M_BRAM" TYPE="TARGET" VLNV="xilinx.com:interface:bram:1.0">
+        <BUSINTERFACE BUSNAME="bram_bram_connect_5_M_BRAM1" NAME="M_BRAM" TYPE="TARGET" VLNV="xilinx.com:interface:bram:1.0">
           <PARAMETER NAME="MEM_SIZE" VALUE="8192"/>
           <PARAMETER NAME="MEM_WIDTH" VALUE="32"/>
           <PARAMETER NAME="MEM_ECC" VALUE="NONE"/>
@@ -67443,10 +67447,10 @@
         <PARAMETER NAME="C_AXI_ADDR_WIDTH" VALUE="9"/>
         <PARAMETER NAME="C_AXI_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="DIM_WIDTH" VALUE="12"/>
-        <PARAMETER NAME="INPUT_ADDR_WIDTH" VALUE="17"/>
+        <PARAMETER NAME="INPUT_ADDR_WIDTH" VALUE="18"/>
         <PARAMETER NAME="FILTER_ADDR_WIDTH" VALUE="11"/>
         <PARAMETER NAME="OUTPUT_ADDR_WIDTH" VALUE="17"/>
-        <PARAMETER NAME="INPUT_BRAM_ADDR_WIDTH" VALUE="15"/>
+        <PARAMETER NAME="INPUT_BRAM_ADDR_WIDTH" VALUE="16"/>
         <PARAMETER NAME="FILTER_BRAM_ADDR_WIDTH" VALUE="9"/>
         <PARAMETER NAME="OUTPUT_BRAM_ADDR_WIDTH" VALUE="15"/>
         <PARAMETER NAME="BRAM_DATA_WIDTH" VALUE="32"/>
@@ -71474,7 +71478,7 @@
         <PARAMETER NAME="PCW_USE_CR_FABRIC" VALUE="1"/>
         <PARAMETER NAME="PCW_USE_AXI_FABRIC_IDLE" VALUE="0"/>
         <PARAMETER NAME="PCW_USE_DDR_BYPASS" VALUE="0"/>
-        <PARAMETER NAME="PCW_USE_FABRIC_INTERRUPT" VALUE="0"/>
+        <PARAMETER NAME="PCW_USE_FABRIC_INTERRUPT" VALUE="1"/>
         <PARAMETER NAME="PCW_USE_PROC_EVENT_BUS" VALUE="0"/>
         <PARAMETER NAME="PCW_USE_EXPANDED_IOP" VALUE="0"/>
         <PARAMETER NAME="PCW_USE_HIGH_OCM" VALUE="0"/>
@@ -71582,7 +71586,7 @@
         <PARAMETER NAME="PCW_P2F_SPI1_INTR" VALUE="0"/>
         <PARAMETER NAME="PCW_P2F_UART1_INTR" VALUE="0"/>
         <PARAMETER NAME="PCW_P2F_CAN1_INTR" VALUE="0"/>
-        <PARAMETER NAME="PCW_IRQ_F2P_INTR" VALUE="0"/>
+        <PARAMETER NAME="PCW_IRQ_F2P_INTR" VALUE="1"/>
         <PARAMETER NAME="PCW_IRQ_F2P_MODE" VALUE="DIRECT"/>
         <PARAMETER NAME="PCW_CORE0_FIQ_INTR" VALUE="0"/>
         <PARAMETER NAME="PCW_CORE0_IRQ_INTR" VALUE="0"/>
@@ -72452,6 +72456,11 @@
         <PORT DIR="I" LEFT="3" NAME="S_AXI_HP0_WSTRB" RIGHT="0" SIGIS="undef" SIGNAME="axi_protocol_convert_3_m_axi_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_protocol_convert_3" PORT="m_axi_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="IRQ_F2P" RIGHT="0" SENSITIVITY="LEVEL_HIGH" SIGIS="INTERRUPT" SIGNAME="axi_cdma_0_cdma_introut">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_cdma_0" PORT="cdma_introut"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="50000000" DIR="O" NAME="FCLK_CLK0" SIGIS="clk" SIGNAME="processing_system7_0_FCLK_CLK0">

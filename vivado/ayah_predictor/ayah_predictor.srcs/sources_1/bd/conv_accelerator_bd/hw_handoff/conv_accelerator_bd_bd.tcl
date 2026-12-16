@@ -15643,8 +15643,8 @@ BIT_18:  OUTPUT(1) OR INPUT(0)" [get_bd_cells /bram/bram_connect_6]
   connect_bd_intf_net -intf_net S_AXI_BRAM_1 [get_bd_intf_pins S_AXI_BRAM] [get_bd_intf_pins axi_bram_ctrl_0/S_AXI]
   connect_bd_intf_net -intf_net axi_bram_ctrl_0_BRAM_PORTA [get_bd_intf_pins axi_bram_ctrl_0/BRAM_PORTA] [get_bd_intf_pins bram_connect_5/S_BRAM]
   connect_bd_intf_net -intf_net bram_connect_5_M_BRAM0 [get_bd_intf_pins bram_connect_5/M_BRAM0] [get_bd_intf_pins bram_connect_6/S_BRAM]
-  connect_bd_intf_net -intf_net bram_connect_5_M_BRAM1 [get_bd_intf_pins SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT] [get_bd_intf_pins bram_connect_5/M_BRAM1]
-  connect_bd_intf_net -intf_net bram_connect_6_M_BRAM0 [get_bd_intf_pins bram_connect_6/M_BRAM0] [get_bd_intf_pins bram_read_delay_0/M_BRAM]
+  connect_bd_intf_net -intf_net bram_connect_5_M_BRAM1 [get_bd_intf_pins bram_connect_5/M_BRAM1] [get_bd_intf_pins bram_read_delay_0/M_BRAM]
+  connect_bd_intf_net -intf_net bram_connect_6_M_BRAM0 [get_bd_intf_pins SIXTY_FOUR_FILTERS/BRAM_FILTER_DMA_PORT] [get_bd_intf_pins bram_connect_6/M_BRAM0]
   connect_bd_intf_net -intf_net bram_connect_6_M_BRAM1 [get_bd_intf_pins bram_connect_6/M_BRAM1] [get_bd_intf_pins bram_read_delay_1/M_BRAM]
   connect_bd_intf_net -intf_net bram_read_delay_0_S_BRAM [get_bd_intf_pins BRAM_INPUT_BANK/BRAM_INPUT_DMA_PORT] [get_bd_intf_pins bram_read_delay_0/S_BRAM]
   connect_bd_intf_net -intf_net bram_read_delay_1_S_BRAM [get_bd_intf_pins BRAM_OUTPUT_BANKS/BRAM_OUTPUT_DMA_PORT] [get_bd_intf_pins bram_read_delay_1/S_BRAM]
@@ -15974,7 +15974,7 @@ proc create_root_design { parentCell } {
    CONFIG.PCW_INCLUDE_TRACE_BUFFER {0} \
    CONFIG.PCW_IOPLL_CTRL_FBDIV {30} \
    CONFIG.PCW_IO_IO_PLL_FREQMHZ {1000.000} \
-   CONFIG.PCW_IRQ_F2P_INTR {0} \
+   CONFIG.PCW_IRQ_F2P_INTR {1} \
    CONFIG.PCW_IRQ_F2P_MODE {DIRECT} \
    CONFIG.PCW_MIO_0_DIRECTION {inout} \
    CONFIG.PCW_MIO_0_IOTYPE {LVCMOS 3.3V} \
@@ -16520,7 +16520,7 @@ proc create_root_design { parentCell } {
    CONFIG.PCW_USE_DMA3 {0} \
    CONFIG.PCW_USE_EXPANDED_IOP {0} \
    CONFIG.PCW_USE_EXPANDED_PS_SLCR_REGISTERS {0} \
-   CONFIG.PCW_USE_FABRIC_INTERRUPT {0} \
+   CONFIG.PCW_USE_FABRIC_INTERRUPT {1} \
    CONFIG.PCW_USE_HIGH_OCM {0} \
    CONFIG.PCW_USE_M_AXI_GP0 {1} \
    CONFIG.PCW_USE_M_AXI_GP1 {0} \
@@ -16625,6 +16625,7 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net processing_system7_0_M_AXI_GP0 [get_bd_intf_pins axi_protocol_convert_0/S_AXI] [get_bd_intf_pins processing_system7_0/M_AXI_GP0]
 
   # Create port connections
+  connect_bd_net -net axi_cdma_0_cdma_introut [get_bd_pins axi_cdma_0/cdma_introut] [get_bd_pins processing_system7_0/IRQ_F2P]
   connect_bd_net -net conv_accelerator_wra_0_accelerator_controls_activation_bram [get_bd_pins bram/accelerator_controls_input_bram] [get_bd_pins conv_accelerator_wra_0/accelerator_controls_activation_bram]
   connect_bd_net -net invert_filter_banks_1 [get_bd_pins bram/invert_filter_banks] [get_bd_pins conv_accelerator_wra_0/invert_filter_banks]
   connect_bd_net -net invert_output_banks_1 [get_bd_pins bram/invert_output_banks] [get_bd_pins conv_accelerator_wra_0/invert_output_banks]
